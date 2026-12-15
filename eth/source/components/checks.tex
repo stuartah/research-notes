@@ -1,23 +1,18 @@
 \section{Source comparison and finite checks}\label{app:checks}
-The points of comparison are the pinned OpenAI manuscript
+We compare with the pinned OpenAI manuscript
 \cite[Lemma 3.3, Eq.~(3.14) and Appendix B]{openai} and Kintali's
-26 October exposition, accessed on 10 December 2026.
-Kintali's Proposition 2.1 contains the nested subset cost.
-Section 2.3 derives the coefficient expansion and Section 4.1 controls
-rational arithmetic. The present note replaces those two local steps.
-The spectral construction, conditional-expectation placement,
-bounded-occurrence reduction and use of ordinary decision sparsification
-are retained and attributed. The OpenAI source is pinned to the commit
-in the bibliography. Source checksums and the comparison record are
-included with the editable source.
+26 October exposition~\cite{kintali} (accessed 10 December 2026).
+Kintali gives the nested cost in Proposition 2.1, the coefficient
+expansion in Section 2.3 and rational arithmetic in Section 4.1.
+We retain the swaps and decision sparsification, regroup the subsets
+as in Subbarao~\cite[Section~11]{subbarao} and work over one residue ring. Cyclic assignment and a greedy rule
+control loads, singleton measurements handle high degrees and a
+centered interval reduces the degree of the parity approximation.
 
-The source ZIP contains the original checking scripts, their exact
-result files, and SHA-256 checksums in
-\texttt{source/source\_manifest.json}. The counts below refer to those checks.
-
-The accompanying standard-library Python checks use exact integers
-and explicitly specified residue rings. The retained recovery suite
-covers the cases in Table~\ref{tab:checks}.
+The \href{https://github.com/stuartah/research-notes/tree/main/eth}{accompanying source} includes scripts and results.
+Run \texttt{python3 source/verify.py} in its manuscript directory
+to verify the SHA-256 manifest and repeat the tests. A copy of the
+manifest is embedded in this PDF\IfFileExists{ETH-v1.1-Source.zip}{ along with the source archive}{}.
 \begin{table}[H]
 \centering\small
 \begin{tabular}{@{}lr@{}}
@@ -35,16 +30,70 @@ Small CNFs counted by exhaustive search & 2,482\\
 note. The CNF tests check the count-to-residue interface.}
 \label{tab:checks}
 \end{table}
-A further differential check implements the weighted group sum on 36
-small supplied deformation configurations and compares 180 recovered
-node jets and 36 full reconstructions with direct exact-rational
-summation. It includes
-nontrivial inter-group measurements, non-Boolean rational values and
-jet lengths larger than the residue characteristic.
+The grouped algorithm also matches direct rational summation on
+36 small deformations (180 jets and 36 reconstructions). The tests
+include signed measurements, nonintegral coefficients and jet
+lengths above the residue characteristic.
 
-These computations check local formulas and arithmetic on finite examples.
-They do not implement the full spectral construction at its
-asymptotic threshold, prove sparsification, certify the complete SAT
-algorithm or establish novelty. The mathematical proofs above carry
-the general statements. No Lean development or independent human
-referee certification is supplied by this note.
+The script \texttt{source/check\_refinements.py} checks 240 bounded-degree
+placements, 97,973 group restrictions of basis vectors, 44 triangular
+minors and 116,508 monomial evaluations with signed weights.
+Only the numerical rate comparisons use floating point.
+
+A separate test in that script uses $r=2$, $Q=4$, $R=3$ and $N=8$.
+It verifies all 65,536 entries in the spectral decomposition. The
+ten incidences have distinct assigned slots. Using the actual degree
+bound $M(R-1)=20$ gives $J=6$ at each of four nodes. All four jets
+modulo $5^4$ match exhaustive rational summation, and Hermite
+reconstruction recovers the count $120$, which vanishes modulo five.
+This example tests the algebra outside the concentration regime.
+
+The script \texttt{source/check\_sparse.py} tests 240 sparse placements
+with 904,374 incidences, including 173 cases with a heavy variable.
+For $N=2$, $q=1$ over $\mathbb F_2$ it enumerates 4,096 multilinear
+families for each of the 64 ordered pairs of linear queries.
+The target is uniform on all 11,089 transcripts, including
+all 3,136 transcripts for the 16 pairs of point evaluations.
+
+The additional recovery tests cover 5,250 integer binomial identities
+and 48 grouped examples with 4,092 joint evaluation pairs over six
+residue rings. Exact matrix tests check 294 face ranks and 172 source
+blocks across 28 arrays, including degenerate cases. A separate forest
+test compares conditional expectations with 51,931 enumerated completions,
+checks 84 placements and compares 17,040 assignments at $T=0$. These
+small examples use scaled part sizes and include discarded occurrences.
+The rate script tests the finite tail estimates on 234,960 triples
+and evaluates the first four rows of Table~\ref{tab:better} using 55-digit decimal arithmetic.
+Two small regular configurations give 38,985 checks of the local
+incidence bound including separate bits. The joint count is compared
+to its upper and lower bounds in 29,220 cases.
+
+The script \texttt{source/check\_intervals.py} checks 5,630 face
+entries and 171,699 residue cases. A shortest-path computation
+over all feasible gaps checks the minimum cut cost for
+$1\le n\le99$, $1\le R\le n+1$. For two copies of a four-coordinate
+binary orbit, it compares the direct jets with joint interpolation
+after combining proportional rows on occupied slots. Hermite
+reconstruction modulo $5^3$ gives nine satisfying assignments to
+$(x_0\lor x_1)\land(\neg x_2\lor x_3)$ for both $R=2$ and $R=3$.
+These small tests exercise the identities outside the asymptotic
+parameter schedule. The last two rows of Table~\ref{tab:better}
+use 60-digit decimal arithmetic.
+
+The script \texttt{source/check\_actual.py} checks 5,120 group
+colorings for 80 small polynomial systems with repeated variables.
+It tests the inactive-column bound, determinant degree budget and
+node imbalances. For two groups the minimum completion rank equals
+the larger off-diagonal block rank. Indeed, factor each block
+through that common dimension and use the two row and two column
+factors to fill the diagonal blocks.
+
+For the rotating model, \texttt{check\_rotation.py} tests 5,184
+principal restrictions and 32,768 mask choices, including rank
+budgets lowered artificially to exercise the maximization.
+The script \texttt{check\_attain.py} checks 40 dimensions of joint
+function spaces, 33 diagonal degrees, 1,622 positive eigenvalues
+and 166 occupied face restrictions with nonconsecutive nodes.
+
+These finite tests check local identities and arithmetic. They do not
+reach the asymptotic threshold or certify the general arguments.

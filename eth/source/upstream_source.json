@@ -21,5 +21,18 @@
     "Local_changes": "Coalesce the subset loop with Hamming-weight coefficients, factor those weights through a generating variable, and perform exact arithmetic with Hasse jets in one prime-power ring.",
     "Novelty": "Source-specific comparison only; the algebraic ingredients are standard and global priority is not established."
   },
-  "redistribution": "External source papers are not bundled; URLs, identities and an upstream license are retained."
+  "redistribution": "External source papers are not bundled; URLs, identities and an upstream license are retained.",
+  "comparison_2026_12_15": {
+    "Subbarao": {
+      "commit": "1155630a66ce6ef51c2ec76ad618b530dcc8e740",
+      "file": "Ram-Calculus-Exponential-Time-Hypothesis-v7.pdf",
+      "sha256": "3555792fa11e4c4872c8cc5b7f9762af8038612ca7075eec70ccfe5b643c5659",
+      "overlap": "Theorem 11.1, Section 11.1 and Corollary 11.2 give the same weights, grouped computation and call count."
+    },
+    "Ding": {
+      "commit": "b0e5a51b41714475d5a4bef18e943c335a31e4c4",
+      "scope": "Selected statements and models across papers 1 through 8, in particular Paper 5 (F.A4). No full proof or Lean audit."
+    },
+    "ODonnell": "CMU copy dated October 30, Lemma 4.1. The numbering differs from Hexagon v1."
+  }
 }

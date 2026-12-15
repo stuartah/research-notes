@@ -1,0 +1,45 @@
+\paragraph{Leading constant for the boundary estimate.}
+For fixed $B$ and $C$ as in Theorem~\ref{thm:improved}, minimize
+\eqref{eq:forest-rate} with $\beta=\beta_{\rm bd}$ under that
+theorem's parameter conditions and $r^{2Q}\le s^{2s^4}$, taking
+$N\ge s^{2s^4+16}$. The minimum is
+\[
+ \left(\frac{2\sqrt2\,C}{\ln 2}
+  \min_{a>0}\{a+G(a)\}+o(1)\right)\frac{\ln s}{s^2},
+ \qquad G(a)=2\sqrt{\frac2\pi}
+ \sum_{j\ge0}\exp\bigl(-(2j+1)^2a^2/2\bigr).
+\]
+This constant concerns the displayed estimate with the worst orbit
+size in the measurement allowance.
+
+Indeed the normalized residue masses at $n$ decrease weakly with
+cyclic distance from $n/2$. This holds at zero. Averaging neighbors
+preserves the ordering around the new center, since a point at
+distance $x$ averages the two previous values at offsets $x\pm1/2$.
+Consecutive distances share one term, and at either endpoint the
+other term reflects by symmetry. Thus at $n=Q-1$ the residue
+$\lfloor(n+R)/2\rfloor\bmod R$ minimizes the mass. If
+$R/\sqrt Q\to a\in(0,\infty)$, Stirling's formula on each side of
+the center gives $\sqrt Q\,\beta_{\rm bd}\to G(a)$, since for the
+$j$th point on either side, starting at zero,
+$|2k-n|/\sqrt n\to(2j+1)a$. The pointwise majorants in the proof
+of \eqref{eq:bandbound}, multiplied by $\sqrt Q$, are bounded by
+$O_a(\exp(-c_a j^2))$ for some $c_a>0$. The minimum exists by
+continuity and divergence of $a+G(a)$ at both ends.
+
+Take $r=s^2$, $Q=\lfloor s^4/2\rfloor$ and
+$R=\lceil a\sqrt Q\rceil$ for the upper bound. Conversely, writing
+$u=\ln s$, a competing cost $O_B(u/s^2)$ implies
+$\ln r\ge2u-O(\ln u)$ and $Q\le(1+o(1))s^4/2$.
+The two entropy terms force $(R-1)/Q,\beta_{\rm bd}=O_B(s^{-2})$
+by monotonicity near zero. In particular $Q\to\infty$ since
+$R\le Q/6$ and all residue masses at $Q-1$ are positive.
+If $R\le\sqrt Q$, each residue meets the central block
+$|k-n/2|\le\sqrt Q$ in $\Omega(\sqrt Q/R)$ points, each of mass
+$\Omega(1/\sqrt Q)$. Thus $R=\Omega_B(s^2)$ in this case.
+If $R>\sqrt Q$, the degree bound $(R-1)/Q=O_B(s^{-2})$ first
+gives $Q=\Omega_B(s^4)$. In either case $Q=\Theta_B(s^4)$ and
+$R=\Theta_B(s^2)$. Along any subsequence with $R/\sqrt Q\to a$,
+the two entropy terms sum to
+$(2C/\ln 2)(a+G(a)+o(1))u/\sqrt Q$. The bound on $Q$ gives the
+claimed lower constant, attained by the choices above.

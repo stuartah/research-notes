@@ -1,0 +1,26 @@
+{
+  "double_cover": {
+    "folded_labelings": 256,
+    "perturbations": 4,
+    "ordered_pairs_times_perturbations": 262144
+  },
+  "clouds": {
+    "walsh_blocks": 104,
+    "exhaustive_slot_labeling_cases": 262144,
+    "weighted_parallel_checks": 24,
+    "seed": 136550,
+    "weighted_normalization": 262144,
+    "retained_fractions": [
+      "1",
+      "5/8"
+    ]
+  },
+  "high_detection": {
+    "scalar_cases": 2108,
+    "sufficient_ranks": [
+      33,
+      1495
+    ],
+    "error_budget_cases": 125
+  }
+}

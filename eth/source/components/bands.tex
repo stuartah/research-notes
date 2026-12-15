@@ -1,0 +1,118 @@
+\subsection{Measuring the boundaries between intervals}\label{sec:bands}
+
+The earlier construction uses a single residual $I-K$ at all nodes,
+although the rows measured to supply it can vary. We now let the
+nonlocal contribution itself depend on the node.
+Use Ding's edge polynomials~\cite[Lemma~2 and Eq.~(9)]{ding1}.
+In his shared construction, deleting a Walsh layer separates the
+retained intervals. Here we keep all layers and measure a face
+character only where the two weights paired at the current node lie
+in different intervals.
+
+\begin{proposition}[Measurements at interval boundaries]\label{prop:bands}
+For $1\le R\le Q/6$ there is a rational matrix polynomial $P(T)$
+on the full array with $P(0)=I$, degree at most $R-1$ and the same
+source and target words as in Appendix~\ref{app:design}. At every
+node, local variables and at most $D\beta_{\rm bd}$ group-supported
+integer measurements suffice to compute $P(t)\zeta$, where
+\[
+ \beta_{\rm bd}=\max_{0\le n<Q}\ \min_{0\le b<R}
+  2^{-n}\!\sum_{\substack{0\le j\le n\\ j\equiv b\pmod R}}\binom nj
+ \ \le\ 1/R .
+\]
+The measurement norms and denominator primes satisfy the bounds of
+Theorem~\ref{thm:faces}.
+\end{proposition}
+\begin{proof}
+On a swap orbit let $J\subseteq[Q]$ list the $m$ unequal positions.
+For $m=0$ use the identity. Otherwise take a minimizing residue $b$
+for $n=m-1$. Partition $0,\ldots,m$ into intervals by cutting
+between $j$ and $j+1$ whenever $j\equiv b\pmod R$. Each interval
+$I$ contains at most $R$ integers. Interpolate $f_I(j)=(-1)^j$
+on $I$ in degree at most $|I|-1$, with one convention.
+If there is a cut, extend the final interval on the right to
+length $R$ for interpolation, using the same parity values beyond
+$m$. This padding ensures positivity on the cut characters
+(Section~\ref{sec:attain}). It changes neither the cut set nor
+the degree cap. For $S\subseteq J$ let
+$\chi_S$ denote its Walsh character on the orientation cube.
+On this orbit put
+\[
+ p_S(T)=(-1)^{|S|}f_{I(|S|)}
+    \left(\sum_{i\in S}(1-T/i)\right),\qquad
+ P(T)=2^{-m}\sum_{S\subseteq J}p_S(T)\chi_S\chi_S^{\mathsf T},
+\]
+where $I(j)$ contains $j$. Since $p_S(0)=1$, Walsh orthogonality
+gives the identity at zero. Only powers of two, node indices and
+nonzero differences within an interval enter the denominators.
+
+If $t\notin J$, the whole orbit is local. Otherwise each orientation
+face at $t$ supplies inputs to the opposite face locally. On either
+same-face block the character indexed by $S\subseteq J\setminus\{t\}$
+has eigenvalue
+\[
+ \tfrac12\bigl(p_S(t)+p_{S\cup\{t\}}(t)\bigr).
+\]
+Indeed the two full characters coincide up to sign on that face.
+The term $1-t/t$ vanishes, so the eigenvalue is zero whenever the
+two weights share an interval. For each cut weight $j$ measure the
+$\binom{m-1}j$ corresponding signed sums on each face. Each sum
+uses one source group and has norm at most $2^{m-1}$ even after
+repeated symbols and zeros are substituted. The number divided by
+$2^m$ is exactly the residue mass displayed above. Summing over
+orbits proves the bound, and averaging over residues gives $1/R$.
+Breaking ties by the largest residue, the cuts depend on $m$ alone, so one polynomial works at every node.
+\end{proof}
+
+\paragraph{What the boundary rule saves.}
+The order $O(1/R)$ already follows by adapting Ding's layer
+deletion~\cite[Theorem~A and Eq.~(9)]{ding1}. On each $m$-cube
+delete a least-mass residue of the weights modulo $R+1$.
+This deletes at most $2^m/(R+1)$ characters and leaves runs of
+at most $R$ weights. Use $p_S=1$ on deleted layers and the
+interval polynomial elsewhere. Every pair of retained endpoints
+cancels as before. Each deleted character touches only one pair
+in the current direction, which can be supplied by two face
+sums. The resulting charge is at most $2/(R+1)$ per entry.
+Thus this alternative also gives the order in
+Corollary~\ref{cor:bands} with the same enumeration.
+The boundary rule improves the uniform allowance to $1/R$.
+These are upper bounds, not a factor-two separation of ranks.
+
+\paragraph{Which cuts minimize the charge?}
+For $n=m-1$ adjoin virtual cuts $-1,n+1$ to any partition into
+intervals of at most $R$ weights. Consecutive cuts have gaps at
+most $R$. Let $a$ be the last cut at or below $n/2$. Replace the
+real cuts by all integers in $[0,n]$ congruent to $a$ modulo $R$.
+Starting at $a$ and moving left, each new cut is at or to the left
+of the corresponding old one. Starting just above $a$ and moving
+right, each is at or to the right of its counterpart. The virtual
+endpoints ensure that every new real cut has a real counterpart.
+Unimodality of $\binom nj$ shows that this cannot increase the sum.
+Thus the minimum residue mass gives the exact minimum for the rule
+that pays for every boundary character. For the padded block every cut
+eigenvalue is positive by Section~\ref{sec:attain}. Substitution
+can still reduce rank.
+
+\paragraph{A finite bound.}
+Pascal's identity makes each normalized residue mass at $n+1$
+the average of two neighboring masses at $n$, so the minimum
+is nondecreasing. It suffices to evaluate it at $n=Q-1$.
+Put $z=R-((n+R)\bmod 2)$. For $R\ge2$,
+\begin{equation}\label{eq:bandbound}
+ \beta_{\rm bd}\le
+ 2\sqrt{\frac{2}{\pi n}}\,
+ \frac{\exp(-(z^2-1)/(2Q))}{1-\exp(-4z^2/Q)} .
+\end{equation}
+Indeed choose $b\equiv\lfloor(n+R)/2\rfloor\pmod R$.
+On either side the successive distances $|2j-n|$ are at least
+$z+2iR$, $i\ge0$. The central mass is at most $\sqrt{2/(\pi n)}$.
+For even $n$ integrate $\cos^n x\le e^{-nx^2/2}$ on $[0,\pi/2]$
+and multiply by $2/\pi$ (integration by parts gives the central
+mass). For odd $n$ the central mass equals that at $n+1$.
+The successive binomial ratios as in \eqref{eq:ratio-bound} give
+a further factor at most $\exp(-((2j-n)^2-1)/(2Q))$.
+Since $R\ge z$, the majorants on each side decrease by a factor
+at most $\exp(-4z^2/Q)$ per step. Sum the two geometric series.
+
+\input{source/components/constant}

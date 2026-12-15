@@ -1,0 +1,9 @@
+{
+  "seed_field": 2,
+  "port_field": 256,
+  "rotations": 224,
+  "disjoint_and_inverse_checks": 524288,
+  "squared_operator_checks": 256,
+  "nonconstant_character_checks": 255,
+  "scope": "Small seed outside mixing regime"
+}

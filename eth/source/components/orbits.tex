@@ -1,0 +1,254 @@
+\section{How many measurements must cross groups?}\label{app:orbits}
+
+\subsection{The rank required at one node}
+
+The bound $2hc$ can charge for a measurement even when the target
+group could have computed its contribution locally. We first remove
+this redundancy on one full auxiliary array, before substituting the
+actual variables. Throughout, array entries are independent rational
+inputs. Each measurement is a linear form supported on one source
+group and is available to every target. Reconstruction is linear.
+
+At node $t$, sources with $a_w(t)=g$ are free to the targets with
+$d_u(t)=g$. The minimum number of additional measurements to supply
+$(I-K)\zeta$ is therefore
+\begin{equation}\label{eq:rankcost}
+ k_t(K)=\sum_{g=1}^r\operatorname{rank}_{\Q}
+ (I-K)[\{u:d_u(t)\ne g\},\{w:a_w(t)=g\}].
+\end{equation}
+Indeed, vary only sources in $g$. The measurements there must span
+all the displayed rows. Conversely a row basis for each group suffices
+by linearity. At this node the other part of \eqref{eq:auxdeform} is
+already local. Repeated variables, unused slots or relations after
+substitution can reduce the actual cost further.
+
+Partition the array into orbits by fixing the unordered pair of
+letters at every position. An orbit with $m$ unequal pairs is a
+binary cube of dimension $m$, with bits specifying their orientations.
+Allow $K$ to be any rational matrix supported within orbits, with
+\[
+ K[u,w]=0\quad\text{unless the orientation distance is at least }m-R+1 .
+\]
+This is exactly $|E_{u,w}|\le R-1$ within each orbit. It permits
+nonsymmetric entries and different rules on different orbits.
+In particular the deformation still has degree at most $R-1$.
+We refer to these as the allowed orbit matrices. This restriction is
+stronger than the general disagreement condition in
+Appendix~\ref{app:design}.
+
+\begin{theorem}[Simultaneous bounds at every node]\label{thm:faces}
+For a fixed $t$ ignore orbits in which the pair at $t$ is equal.
+For each remaining orbit set
+\[
+ B_m=\sum_{0\le j\le (m-R)/2}\binom{m-1}{j},\qquad
+ L_t=\sum_{\text{remaining orbits}}2B_m.
+\]
+An empty sum is zero. Every allowed orbit matrix has $k_t(K)\ge L_t$.
+One explicit matrix satisfies $k_t(K)\le2L_t$ for all $t$ at once.
+Its measurements have integer coefficients of $\ell_1$ norm at most
+$2^{Q-1}$, and every base denominator has prime factors at most $Q$.
+\end{theorem}
+\begin{proof}
+In \eqref{eq:rankcost} the blocks from distinct orbits have disjoint
+row and column sets. Within one remaining orbit, fixing a source letter
+at $t$ selects one orientation face. Precisely the targets in that
+same face require information from this source group. The two faces
+therefore contribute the two principal ranks of $I-K$.
+On either face a ball of radius $\lfloor(m-R)/2\rfloor$ has diameter
+at most $m-R$, so the corresponding principal submatrix of $I-K$ is
+the identity. This proves the lower bound when $m\ge R$, and otherwise
+the bound is zero.
+
+For the upper bound use the Walsh basis on each orbit. A character
+indexed by a set $S$ of unequal positions has eigenvalue
+$(-1)^{|S|}f_m(|S|)$ for $K=Vf_m(W)$ on that orbit. The expansion in
+Appendix~\ref{app:design} allows any $f_m$ of degree below $R$.
+We may use different polynomials because the swaps preserve the
+orbits. Set $K=I$ on orbits with $m<R$.
+On a face fixed at $t$, a character of weight $j$ on the other $m-1$
+bits gives the average of the two eigenvalues, one with $t$ in $S$
+and one without. Indeed the zero extension of a face character is
+half the sum or difference of the corresponding full characters.
+The principal block of $I-K$ thus has eigenvalues
+\[
+ 1-(-1)^j g_m(j),\qquad
+ g_m(j)=\tfrac12(f_m(j)-f_m(j+1)).
+\]
+For $m\ge R$, interpolate parity by $f_m$ on $R$ consecutive levels
+starting at $\lfloor(m-R+1)/2\rfloor$. Then $g_m$ agrees with parity
+on the first $R-1$ of these levels. The two remaining tails among the
+$m-1$ free bits each have size at most $B_m$ by symmetry. This also
+works for $R=1$, when $g_m=0$. Measuring the corresponding face
+characters suffices on both faces, for every choice of $t$.
+Only powers of two and differences between interpolation nodes enter
+the denominators. Each character reads at most $2^{m-1}$ entries.
+\end{proof}
+
+Write $\beta=\max_t k_t(K)/D$. For each node the conditional
+distribution of the number $n$ of other unequal pairs, given an
+unequal pair at $t$, is $\operatorname{Bin}(Q-1,1-1/r)$ under a
+uniform array position. The preceding construction uses at most
+a fraction
+\begin{equation}\label{eq:face-beta}
+ b_R=2\exp\big(-(R-1)^2/(2(Q-1))\big)
+\end{equation}
+of $D$ measurements per node. Indeed the normalized lower ball size
+is $\Pr[\operatorname{Bin}(n,1/2)\le(n+1-R)/2]$, bounded by the
+one-sided tail estimate of Appendix~\ref{app:design}. For $n=0$ use
+the trivial count directly. All operations are polynomial in $D,Q$.
+In particular this bound is also valid if we measure both indicated
+tails without testing the eigenvalues for zero.
+
+\paragraph{A sharper finite estimate.}
+For $\ell=R-1\ge1$, let $n_*$ be the largest integer at most $Q$ of
+the same parity as $\ell$. The bound $\beta\le b_R$ can be supplemented by
+\begin{equation}\label{eq:ratio-bound}
+ \beta\le b_R^*=
+ \frac{n_*+\ell+2}{(\ell+1)\sqrt{1+3\lceil n_*/2\rceil}}
+ \exp\left(-\frac{\ell^2-(\ell\bmod 2)}{2(n_*+1)}\right).
+\end{equation}
+Indeed the one-sided tail on $n\le Q-1$ bits is the probability
+that a symmetric random walk is at least $\ell$ at time $n$. If the
+parity is wrong, taking one extra step cannot lose this event.
+For matching parity, taking two extra steps changes the probability
+by one quarter the mass at $\ell-2$ minus one quarter the mass at $\ell$,
+which is nonnegative. Hence the largest tail needed is bounded by
+the one at $n_*$. Successive masses in that tail have ratio at most
+$(n_*-\ell)/(n_*+\ell+2)$. The geometric sum and the two tails give the
+factor $(n_*+\ell+2)/(\ell+1)$ times the mass at $\ell$.
+
+At time $2j$ the central mass is at most $(1+3j)^{-1/2}$, by
+induction using the ratio $(2j-1)/(2j)$ from the previous even time.
+At time $2j-1$ the mass at one equals the central mass at $2j$.
+Moving outwards from the center to site $i$ in steps of two multiplies
+the mass by $(1-x)/(1+x)\le e^{-2x}$ at each step,
+where $x=(i-1)/(n_*+1)$ for that step. Summing these exponents
+gives \eqref{eq:ratio-bound}.
+
+\paragraph{A bound without the orbit restriction.}
+We apply Tulsyan's triangular restriction
+\cite[Theorem~5.1 and Proposition~5.2]{tulsyan} separately to
+each source block, reserving the mismatch at the selected node.
+For an arbitrary matrix $K$ supported on $|E_{u,w}|\le R-1$, fix $t$ and let
+$A(u),D'(u)$ count, outside $t$, the letters of $a_u,d_u$ respectively
+in a fixed subset of $\lfloor r/2\rfloor$ letters. For each $g$ take
+indices with $a_u(t)=g\ne d_u(t)$ and $D'(u)-A(u)\ge R-1$.
+Between these indices a nonzero $K[u,w]$ forces $A(w)>A(u)$,
+since one mismatch is spent at $t$. Thus the corresponding principal
+block of $I-K$ is unit triangular. Summing over $g$ yields
+\[
+ k_t(K)/D\ge(1-1/r)\Pr[X-Y\ge R-1]
+\]
+for independent $X,Y\sim\operatorname{Bin}(Q-1,\lfloor r/2\rfloor/r)$.
+This argument does not give the same leading constant as the orbit
+bound. Neither argument bounds arbitrary node-dependent deformations.
+
+\subsection{Two terms of the optimized orbit bound}\label{sec:orbit-second}
+
+For an orbit-preserving matrix $K$ with the stated support constraint,
+let $\beta$ be the maximum over nodes of the sum of the nonlocal
+source ranks divided by $D$. Fix $C\ge1$ and $\lambda>0$, and set
+\[
+ E(b)=(C+\lambda b)\Htwo\left(\frac{\lambda b}{C+\lambda b}\right),
+ \qquad
+ A=\Htwo(CR/Q)+1/r+E(\beta).
+\]
+Here $E(0)=0$. The optimization concerns this cost expression, with
+the incidence and measurement multipliers held fixed.
+
+\begin{proposition}[Minimum estimate for fixed orbit residuals]\label{prop:orbit-second}
+Minimize $A$ over the allowed orbit matrices and integers $r\ge2$,
+$R\ge1$, $Q\ge6R$ with $CR/Q\le1/2$ and $r^{2Q}\le s^{2s^4}$.
+With $u=\ln s$, as $s\to\infty$,
+\[
+ \min A=\frac{4\sqrt2\,C}{\ln 2}\frac{u^{3/2}}{s^2}
+ \left(1-\frac{3\ln u}{8u}+O_{C,\lambda}(1/u)\right).
+\]
+\end{proposition}
+\begin{proof}
+Write $a=\sqrt u/s^2$ and $z=R/\sqrt Q$.
+We first estimate the best possible $\beta$ for fixed $r,Q,R$ in
+the range
+\[
+ r,Q=\Omega(1/(ua)),\qquad Q=O(s^4),\qquad R/Q=O(ua).
+\]
+In this range $z=O(u^{3/2})$. For a uniform array position the
+pair at the selected node is off-diagonal with probability $1-1/r$.
+Conditioned on this, the number $n$ of other off-diagonal pairs
+has law $\operatorname{Bin}(Q-1,1-1/r)$. The two face bounds, divided
+by orbit size and averaged, put the minimum $\beta$ between
+$(1-1/r)\E T_n$ and twice this quantity, where
+\[
+ T_n=\Pr[\operatorname{Bin}(n,1/2)\le(n+1-R)/2].
+\]
+The same construction realizes the upper bound at all nodes.
+
+For $Q(1-u^{-4})\le n\le Q$ we have, uniformly,
+\[
+ T_n\asymp e^{-z^2/2}/(1+z).
+\]
+Indeed let $j_0=\lfloor(n+1-R)/2\rfloor$. For
+$j=j_0-i$, $0\le i\le\sqrt n/(1+z)$, Stirling's bounds give
+\[
+ 2^{-n}\binom nj\asymp n^{-1/2}
+ \exp\left(-\frac{(n-2j)^2}{2n}
+       +O\left(\frac{(n-2j)^4}{n^3}\right)\right)
+ \asymp n^{-1/2}e^{-z^2/2}.
+\]
+Here $(n-2j)^2/n=z^2+O(1)$ and the fourth-order term is $o(1)$.
+Summing gives the lower bound. For $z\ge1$ the ratio of successive
+masses going left is at most $j_0/(n-j_0+1)$, with gap from one
+of order $z/\sqrt n$, giving the upper bound. For $z<1$ use $T_n\le1$.
+The indicated range of $n$ has probability $1-o(1)$ by Markov's
+inequality applied to $Q-n$. Also $T_n\le2T_Q$ for every $n\le Q$,
+since a symmetric walk reaching at least $R-1$ at step $n$ has
+probability at least half of adding a nonnegative increment by step $Q$.
+Thus the same two-sided estimate holds for the minimum $\beta$.
+
+Put $\ell_*=2u-\tfrac12\ln u$ and $x_*=2C\sqrt{\ell_*}/s^2$.
+Choose
+\[
+ r=\lceil e^{\ell_*}\rceil,\qquad
+ Q=\lfloor s^4u/\ln r\rfloor,\qquad R=\lceil 2\sqrt{uQ}\rceil.
+\]
+These choices are admissible for large $s$ and lie in the range
+above. They give $CR/Q=x_*+O(a/u)$, $1/r\le a$ and
+$\beta=O(s^{-2}/\sqrt u)$ for the constructed matrix. Since
+$E(b)\asymp b\ln(2/b)$ for $0<b\le1$, this yields
+$A\le\Htwo(x_*)+O(a)$.
+
+Conversely any candidate with $A=O(ua)$ lies in the indicated
+range. Indeed the group and entropy terms give $r=\Omega(1/(ua))$
+and $R/Q=O(ua)$, using $\Htwo(x)\ge x$ on $[0,1/2]$. Since $R\ge1$,
+this bounds $Q$ from below, and the budget bounds it from above.
+We have $\beta=O(ua)$, so the tail lower bound gives
+$z^2\ge4u-O(\ln u)$. Write
+\[
+ t=\max(0,\ell_*-\ln r),\qquad v=\max(0,4u-z^2).
+\]
+Both are $O(\ln u)$. The budget implies
+\[
+ CR/Q\ \ge\ \frac{C\sqrt{(4u-v)(\ell_*-t)}}{s^2\sqrt u}
+ \ \ge\ x_*-O((t+v)a/u).
+\]
+By monotonicity and the derivative bound $O(u)$ near $x_*$, the
+entropy can save at most $O((t+v)a)$ relative to $\Htwo(x_*)$.
+If $t>0$, the group charge is $ae^t$. If $v>0$, the tail estimate
+gives $\beta\gtrsim s^{-2}e^{v/2}/\sqrt u$, so $E(\beta)\gtrsim ae^{v/2}$
+because $\ln(2/\beta)=\Omega(u)$. The exponential charges absorb the
+linear saving up to $O(a)$. Indeed for fixed positive $c,C_0$ the
+functions $ce^t-C_0t$ and $ce^{v/2}-C_0v$ are bounded below on the
+nonnegative half-line. At zero the corresponding saving vanishes,
+so no positive charge is needed there. This proves $\min A=\Htwo(x_*)+O(a)$.
+Finally
+\[
+ x_*=2\sqrt2\,C a\left(1-\frac{\ln u}{8u}
+                      +O((\ln u)^2/u^2)\right).
+\]
+Since $\ln(1/x_*)=2u-\tfrac12\ln u+O_C(1)$, the logarithm in
+$\Htwo(x_*)=x_*(\ln(1/x_*)+1+O(x_*))/\ln 2$ contributes a relative
+$-\ln u/(4u)$. Together with $-\ln u/(8u)$ above this gives
+$-3\ln u/(8u)$, with relative error $O_{C,\lambda}(1/u)$.
+\end{proof}
+
+\input{source/components/bands.tex}

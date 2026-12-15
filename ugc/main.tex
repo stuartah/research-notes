@@ -32,29 +32,29 @@
 \renewcommand{\headrulewidth}{0pt}
 \title{\vspace{-16pt}On the latent-noise proof of the\\Unique Games Conjecture}
 \author{Stuart Hadfield\thanks{This note was generated with OpenAI ChatGPT through highly interactive, author-directed review of the cited proofs. AI-assisted checks are not independent peer review or formal verification.}\\[2pt]\small USRA Research Institute for Advanced Computer Science\\[2pt]
-\small\href{mailto:stuart.hadfield@columbia.edu}{\texttt{stuart.hadfield@columbia.edu}}}
-\date{10 December 2026\quad\textnormal{(living draft, version 1.0)}}
+\small\href{mailto:shadfield@usra.edu}{\texttt{shadfield@usra.edu}}}
+\date{15 December 2026\quad\textnormal{(living draft, version 1.1)}}
 \hypersetup{pdftitle={On the latent-noise proof of the Unique Games Conjecture},
  pdfauthor={Stuart Hadfield},
- pdfsubject={Research note: AI-assisted exposition and minor proof refinements}}
+ pdfsubject={Detection thresholds and local decoding}}
 \begin{document}
 \embedfile[filespec=OpenAI-Apache-2.0.txt,mimetype=text/plain]{source/THIRD_PARTY_LICENSE_OpenAI.txt}
 \embedfile[filespec=Research-Note-NOTICE.txt,mimetype=text/plain]{source/NOTICE.txt}
+\embedfile[filespec=source-manifest.json,mimetype=application/json]{source/source_manifest.json}
+\IfFileExists{UGC-v1.1-Source.zip}{%
+\embedfile[filespec=UGC-v1.1-Source.zip,mimetype=application/zip]{UGC-v1.1-Source.zip}}{}
 \maketitle
 \begin{abstract}
 This note explains OpenAI's latent-noise proof of the Unique Games
-Conjecture~\cite{openai}, with minor proof refinements and explicit
-estimates. Building on Elboim's earlier direct covering
-argument~\cite{elboim}, we sharpen the linear useful-advice estimate.
-We clarify local Fourier decoding and derive explicit
-matrix inverse parameters from the Ellis--Kindler--Lifshitz level
-inequality. The latent construction gives a sufficient detection threshold
-$O(p^{-6})$ when its nonlinear output changes with probability at most
-$p$, compared with a necessary uniform $\Omega(p^{-1})$ threshold at fixed
-detection probability. We include all arguments specific to the
-construction. H\aa stad's parity gap, the level inequality and
-Dinur--Steurer repetition remain established external inputs. The theorem
-and latent-noise construction are due to OpenAI.
+Conjecture~\cite{openai} and simplifies the argument that recovers
+consistent answers from a successful strategy. We make explicit
+what each decoder can infer from its own message. Building on
+R17's bound for constant detection probability~\cite{r17}, we
+give a sufficient rank for linear observations to detect noise
+with a prescribed miss probability. This lets us prove the desired
+soundness directly and avoid repeating the final game. For completeness
+$1-\varepsilon$ and soundness $\delta$, the resulting simple unweighted
+games use $O(\varepsilon^{-6}\log^2(1/\delta))$ bits per label.
 \end{abstract}
 
 \section*{Overview}
@@ -77,29 +77,30 @@ The proof uses specially constructed noise. It rarely changes the
 intended nonlinear label, yet a sufficiently rich family of linear parity
 checks still detects it. A parity check reports whether a chosen set of
 bits has an even or odd number of ones. It detects noise when this
-answer changes. The noise therefore preserves good labelings while
-allowing us to recover useful information from a strategy that passes
-the test too often. The rest of the argument turns that information into
-consistent answers to an earlier hard problem. The technical sections give the exact
-conditions and the note's local proof refinements.
+answer changes. If a strategy passes the test often enough, the proof
+recovers consistent answers to an earlier problem about parity
+equations. The key question is how reliable the checks must be
+for this recovery to work.
 
-\paragraph{Status (10 December 2026).}
+\paragraph{Status (15 December 2026).}
 This is an unrefereed exposition with proof variants. OpenAI describes
 its released manuscripts as ``raw research data''~\cite{openai-release}.
-The community record reports a Comparator acceptance of its Unique Games
-Lean development, with statement-to-paper correspondence unaudited
-\cite{community-ugc,openai-formalization}. Those artifacts do not cover
+The community record~\cite{community-ugc} reports that Comparator
+accepted the Lean proof of the Unique Games gap reduction on
+26 October 2026. This check concerns the formal statement. The record dated 14 December lists no comparison of that statement with the paper.
+The formal proof does not cover
 this note's variants, including its use of Ellis--Kindler--Lifshitz in
 place of the source's Khot--Minzer--Safra input.
 
 \section{Purpose and proof plan}\label{sec:introduction}
-The main goal is to explain the original proof and make clear which
-results it uses and what information each decoder may use. The local
-contributions are simplifications and quantitative estimates for the
-covering, decoding and clean-coordinate steps.
-
-
-
+This note follows the argument from OpenAI's noise test to the
+final Unique Games instance~\cite{openai}. We simplify the decoding
+step by spelling out what each endpoint can recover on its own.
+For a given soundness target, we bound the probability of missing
+the noise and translate that bound into a label length. This lets
+us avoid repeating the final game. We still use parallel repetition
+for the underlying parity questions. Appendix~\ref{app:comparison}
+compares our analysis with the original proof and version 1.0 of this note.
 
 A Unique Games constraint specifies a bijection between the labels at its
 two endpoints. A labeling satisfies it when the endpoint labels agree under
@@ -109,32 +110,32 @@ NP-hardness of distinguishing value at least $1-\varepsilon$ from value
 at most $\delta$, for every fixed positive pair of errors, with an alphabet
 chosen afterward \cite{khot}.
 
-The theorem and nonlinear latent-noise construction below originate in
-OpenAI's manuscript \cite{openai}. We do not claim priority for resolving
-the conjecture. We give a reorganized proof with explicit parameters,
-shorter extraction and decoding arguments, and fully stated dependencies.
-The source is the 58-page initial public PDF, pinned to its release commit
+We use OpenAI's original 58-page manuscript, pinned to its release commit
 in the bibliography. Its checksum is recorded in the source package.
 Numbered citations refer to that version.
 
 Moshkovitz's recent exposition~\cite{moshkovitz} explains the central
-construction as a rounded Hadamard code with a noise test. An earlier
+construction as a rounded Hadamard code with a noise test.
+Her Lemma~7.2 gives a generic rank-loss probability of order at most
+$r/|F|^2$ for a field $F$. An earlier
 AI-generated account prepared for Lance Fortnow~\cite{fortnow-claude}
 also gives an overview and detailed gadget calculations.
-Elboim's short account~\cite{elboim} already replaces random erasure
-by direct covering and obtains a useful-advice bound linear in the
-retention parameter. Its private Fourier decoder also overlaps the
-transfer and decoding steps below. The present note complements these
-accounts with explicit inverse parameters, a strengthened covering
-estimate and the quantitative refinements listed below.
+Elboim~\cite{elboim} gives a direct covering argument and a private
+Fourier decoder related to the transfer and decoding steps below.
+Elboim and the analysis
+in remark R17~\cite{r17} use a direct choice of the block output
+dimension to avoid an enlargement step. R17 gives a sufficient rank
+$\lceil1.5p^{-3}\rceil+1$ at detection $1/8$ for sufficiently large
+output dimensions, and the necessary bound $1/(4p)$ for a guarantee
+uniform in the output dimension.
 
 \begin{samepage}
-\begin{theorem}[OpenAI's Unique Games theorem]
+\begin{theorem}[Unique Games theorem of OpenAI, with a label length bound]
 \label{full:main}
 For every fixed $0<\varepsilon,\delta<1/2$, there is a positive integer
-$s$ and a deterministic polynomial-time reduction from $\mathrm{3SAT}$
+$\ell$ and a deterministic polynomial-time reduction from $\mathrm{3SAT}$
 to explicit unweighted simple bipartite Unique Games instances on
-$K_{\mathrm{out}}=\F^s$ such that
+$K_{\mathrm{out}}=\F^\ell$ such that
 \[
 \begin{aligned}
  \varphi\text{ satisfiable}&\Longrightarrow
@@ -146,50 +147,42 @@ $K_{\mathrm{out}}=\F^s$ such that
 Every constraint is a translation
 $a(v)=a(u)+c$ on $K_{\mathrm{out}}$.
 The alphabet, polynomial degree and running-time constants depend only on
-the prescribed errors.
+the prescribed errors. In the construction here we may take
+$\ell=O(\varepsilon^{-6}\log^2(1/\delta))$.
 \end{theorem}
 \end{samepage}
 
-Every argument specific to this reduction is proved here. The three
-established theorems in Section~\ref{sec:standard-inputs} are stated precisely,
-but their proofs are not reproduced. This is the sense in which the
-reduction is self-contained. None of these inputs assumes Unique Games
-hardness.
+Here $\ell$ counts bits per label, so the alphabet has $2^\ell$
+elements. The estimate is specific to this construction. The proof
+uses three results stated in Section~\ref{sec:standard-inputs},
+none of which assumes Unique Games hardness.
 
-\subsection*{Scope of the minor refinements}
+\subsection*{Two questions about the proof}
 
-The note makes three local refinements.
-\begin{enumerate}
-\item \textbf{A sharper covering estimate.} Elboim's direct covering
-argument~\cite[Lemma 3]{elboim} already improves the source's quadratic
-dependence on the retention parameter $\eta$ to linear dependence.
-Our additional estimate $b\ge a-\sqrt{\eta a}$
-(Lemma~\ref{snd:cover}) gives the prefactor $10\eta$ in
-Lemma~\ref{snd:good-advice}. The explicit inverse input also removes
-the need for an unspecified ambient-dimension threshold at this step.
+\paragraph{How much noise can linear observations miss?}
+To prove soundness $\delta_0$ we ask for a miss probability at most
+$\delta_0/4$. We track how the rank of a family of observations
+can decrease on the random path to a noisy leaf. A one-step
+estimate gives a sufficient rank of order $p^{-3}\log(1/\delta_0)$
+when $p$ bounds the nonlinear error. The same estimate works with a
+single fixed orientation per field line (Appendix~\ref{app:rank}).
 
-\item \textbf{Simpler inverse bound and local decoding.} We obtain explicit
-matrix inverse parameters from the established level inequality
-(Corollary~\ref{ext:set-inverse}). The decoding proof makes each side's
-allowed information and independent choices explicit
-(Lemmas~\ref{snd:transfer} and~\ref{snd:fourier-decode}). Related local
-Fourier decoders appear in~\cite[Section 4.3]{elboim}.
-
-\item \textbf{Explicit latent bounds.} When the nonlinear output changes with probability at most $p$, we
-prove a sufficient detection
-threshold $O(p^{-6})$ and a necessary uniform threshold $\Omega(p^{-1})$ at fixed
-detection probability. The ambient dimension remains very large
-(Theorem~\ref{thm:quantitative-latent} and
-Proposition~\ref{prop:latent-converse}).
-\end{enumerate}
+\paragraph{What information do the decoders need?}
+Let $\delta_0$ be the target soundness. When high-rank observations
+miss the noise with probability at most $\delta_0/4$, acceptance
+of at least $\delta_0/2$ forces Fourier mass on low ranks. We apply
+the Ellis--Kindler--Lifshitz fourth-moment bound directly to the
+classes left uncovered by Elboim's argument~\cite{elboim}. With probability at least $\delta_0/8$, a sampled table lies in a useful row fiber
+(Lemma~\ref{snd:cover}). We bound the total number of row and column conditions together. Each decoder uses only its own message. The projection of the
+chosen column constraints enters the agreement proof but need never be
+supplied to the other decoder (Lemmas~\ref{snd:transfer}
+and~\ref{snd:fourier-decode}).
 
 The covering and advice arguments build on
 Dinur--Khot--Kindler--Minzer--Safra \cite{dkkms}, Khot--Safra \cite{ks},
-and Khot--Minzer--Safra \cite{kmsadvice}; constant-output extraction is
-already present in Barak--Kothari--Steurer \cite{bks}. Secondary refinements,
-including fewer latent branches and a two-coordinate graph conversion,
-are given in the appendices. Optimal Max-Cut hardness is a classical
-consequence, stated in Corollary~\ref{mc:optimal}.
+and Khot--Minzer--Safra \cite{kmsadvice}. Constant-output extraction is
+already present in Barak--Kothari--Steurer \cite{bks}.
+Corollary~\ref{mc:optimal} gives the classical Max-Cut consequence.
 
 \subsection*{Proof overview}
 
@@ -199,16 +192,16 @@ independent uniform $a,l$. An evaluation $M\mapsto Mz$, $z\ne0$, is unchanged
 with probability $(1+2^{-\ell})/2$, so its completeness is close to one
 half. The latent gadget instead supplies a nonlinear evaluation that rarely
 changes under additive noise. Linear measurements that distinguish
-enough output directions detect the same noise with constant probability.
+enough output directions detect the same noise with probability close to one.
 The exact restriction-rank condition is stated in
 Theorem~\ref{thm:quantitative-latent}.
 
 The verifier tests affine tables on tuples of parity equations. Tables
 with the same canonical key share a vertex label. Adding back a removed
 translation turns equality of table responses into a Unique Games constraint.
-High acceptance implies stability under the ordinary matrix walk. Its
-inverse theorem finds slices on which one output occurs frequently, and
-deterministic covering turns these slices into useful advice. One side
+Acceptance above the desired soundness forces low-rank mass. The fourth-moment
+inequality gives slices on which one output occurs frequently.
+Covering turns these slices into useful advice. One side
 uses its own message to choose an answer list. The other independently
 samples a Fourier frequency from its own table, giving a fixed positive
 probability of agreement.
@@ -218,11 +211,13 @@ Among them, a growing number have zero advice slope. On these \emph{clean}
 coordinates, each side can reconstruct its message from its own questions,
 and the question pairs have the ordinary equation--variable product law.
 Parallel repetition makes agreement tend to zero, contradicting the
-decoding lower bound. Rounding weights, replacing edges by paths, and
-repeating once more give the unweighted theorem with prescribed errors.
+decoding lower bound. Conditional on the perturbation and a coset,
+the two tested tables are independent and identically distributed.
+This gives a bipartite game of the same value. Disjoint graphs between
+copies of its vertices remove weights and parallel constraints.
 
 The main text states the established inputs and the latent interface, then
-defines the verifier and proves soundness and final amplification.
+defines the verifier and proves soundness and the unweighted reduction.
 Appendices contain the complete latent construction and rank analysis,
 the implementation details, and the Max-Cut composition.
 
@@ -237,6 +232,24 @@ identifiers, even when they have the same endpoints and permutation.
 An intermediate weighted game has positive rational occurrence weights
 summing to one. Its value is the maximum total satisfied weight.
 Rational numerators and denominators are encoded in binary.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.68\linewidth}@{}}
+\hline
+Notation & Meaning in the reduction\\
+\hline
+$\varepsilon,\delta$ & Target completeness loss and soundness.\\
+$\varepsilon_0,\delta_0$ & Rational lower approximations to these targets.\\
+$p,\rho$ & Nonlinear error bound and sufficient detection rank.\\
+$r_s,\ell$ & Low-rank cutoff $\rho-1$ and bits per label.\\
+$\alpha,\gamma$ & Slice density threshold and decoded agreement bound.\\
+$k,\beta,\xi$ & Tuple length, projection probability and parity gap error.\\
+$R,s$ & Rank tracked in Appendix~\ref{app:rank} and tree height.\\
+$\rho_{\rm cut},\gamma_{\rm cut}$ & Noise correlation and game value bound for Max-Cut.\\
+\hline
+\end{tabular}
+\end{center}
 
 The classical value of a two-prover game allows each answer to depend on
 that side's complete question, and no other question. Randomness independent
@@ -255,7 +268,7 @@ $|E^*|=|E|$, they form a basis. Hence
  f(x)=\sum_g\widehat f(g)\chi_g(x),\qquad
  \sum_g|\widehat f(g)|^2=\E_x|f(x)|^2.
 \]
-For independent additive noise $a$, orthogonality gives
+For real-valued $f$ and independent additive noise $a$, orthogonality gives
 \[
  \E_{x,a}f(x)f(x+a)
  =\sum_g|\widehat f(g)|^2\,\E_a\chi_g(a).
@@ -271,7 +284,7 @@ one. To see this, subtract the minimum and use the positive and negative
 parts of $P-Q$, whose masses both equal $\TV(P,Q)$. If $Q$ is positive wherever
 $P$ is positive, Cauchy--Schwarz gives
 $\TV(P,Q)\le\frac12\sqrt{\chi^2(P\Vert Q)}$, where
-$\chi^2(P\Vert Q)=\sum_x(P(x)-Q(x))^2/Q(x)$.
+$\chi^2(P\Vert Q)=\sum_{x:Q(x)>0}(P(x)-Q(x))^2/Q(x)$.
 We compare complete table distributions before conditioning on certificates.
 
 \input{source/components/standard_inputs}
@@ -281,39 +294,28 @@ We compare complete table distributions before conditioning on certificates.
 \input{source/components/completion}
 \input{source/components/maxcut_corollary}
 
-\section{Further improvements and verification scope}
+\section{Open questions and finite checks}
 
-The sufficient latent threshold $O(p^{-6})$ remains separated from the
-necessary $\Omega(p^{-1})$ bound. The field dimension in the current construction
-grows quadratically with the internal rank $R$. A linear bound, with the
-same control over adaptive linear measurements in the recursion, would
-reduce the sufficient exponent to three. We do not prove such a bound.
-Reduced branching also leaves the ambient construction very large.
-Both points suggest further improvements to the construction.
-
-The core theorem uses precisely the three established inputs stated in
-Section~\ref{sec:standard-inputs}. The Max-Cut corollary additionally uses
-the classical KKMO reduction and its established analytic input. Other
-approximation consequences of the original manuscript are not rederived.
-The source construction and the earlier reductions are attributed throughout.
+At detection $1/8$, can one attain the order $p^{-1}$ suggested by
+R17's lower bound~\cite{r17}, uniformly in the output dimension?
+For small miss probabilities, improving the sufficient rank would
+shorten labels by \eqref{full:eq-inverse-select}. Can we also reduce
+$\dim V$ while retaining the same noise guarantees?
 
 \paragraph{Verification scope.}
-The accompanying source includes exact finite checks of the latent
-quadratic block, affine keys, inverse-bound constants and graph
-normalization. These checks can catch errors in specific cases, but do
-not certify the general reduction. The earlier algebraic reviews and the preparation
-of this exposition used the extensive AI assistance disclosed in the first-page footnote.
-OpenAI's separate Lean artifacts are described in its
-\href{https://github.com/openai/math/blob/main/lean/docs/102.md}{formalization scope notes}.
-Corrections and further simplifications are welcome.
+The finite checks cover small field blocks, the scalar miss estimate,
+the two rank examples, decoding identities and graph constructions.
+They test individual steps and do not certify the reduction as a whole.
+The PDF includes the SHA-256 manifest\IfFileExists{UGC-v1.1-Source.zip}{ and a ZIP archive of the \href{https://github.com/stuartah/research-notes/tree/main/ugc}{accompanying source}, scripts and recorded results}{ for the \href{https://github.com/stuartah/research-notes/tree/main/ugc}{accompanying source} package}. Running \texttt{python3 source/verify.py} from the extracted source directory
+checks the files against the manifest and reruns the finite tests.
 
 \paragraph{Reuse.}
 This is a modified exposition of OpenAI's
 \emph{The Unique Games Theorem}~\cite{openai}, released in
 \texttt{openai/math} under the
 \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License, Version 2.0}.
-Upstream material retains those terms. Licensing of the added exposition
-and original scripts is deferred pending clarification of release rights.
+Upstream material retains those terms. This note grants no additional
+license for the original material added here.
 The upstream license and attribution notice are embedded in this PDF
 and included in the source package.
 
@@ -327,4 +329,6 @@ and included in the source package.
 \input{source/components/rank_bounds}
 \input{source/components/implementation_appendix}
 \input{source/components/maxcut_appendix}
+\clearpage
+\input{source/components/comparison}
 \end{document}

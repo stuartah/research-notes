@@ -1,0 +1,37 @@
+{
+  "seed": 16725,
+  "scope": "Finite checks below the asymptotic threshold.",
+  "H": [
+    4,
+    9
+  ],
+  "alphabets_and_lengths": [
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      1
+    ]
+  ],
+  "checks": {
+    "graphs": 84,
+    "incidences": 1242,
+    "crossings": 180,
+    "repeated_variables": 336,
+    "heavy_graphs": 12,
+    "bounded_graphs": 54,
+    "parallel_part_pairs": 21,
+    "exhaustive_prefixes": 948,
+    "enumerated_completions": 51931,
+    "greedy_steps": 324,
+    "overflows": 49,
+    "overflow_graphs": 21,
+    "assignment_comparisons": 17040
+  }
+}

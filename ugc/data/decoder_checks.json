@@ -1,0 +1,15 @@
+{
+  "scope": "Two-dimensional row space, answer space, and output.",
+  "folded_maps": 256,
+  "allowed_column_subspaces": 3,
+  "triples_of_map_slice_target": 24576,
+  "positive_quadratic_bounds": 6240,
+  "equality_at_positive_bound_after_dividing_by_1_minus_a": 32,
+  "checks": [
+    "Walsh folding and normalization",
+    "candidate frequency count",
+    "slice probability",
+    "quadratic and linear inequalities",
+    "independent-answer agreement lower bound"
+  ]
+}

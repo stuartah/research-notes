@@ -7,51 +7,32 @@ We identify tables as in Khot--Safra~\cite{ks}, and use translations
 to build in the response rule called \emph{folding}~\cite{bgs}.
 We prove both properties explicitly for these tables.
 
-\subsection{Weighted parity equations and distinct variable positions}
+\subsection{A game with one question per variable}
 
-Let $E$ be the weighted parity instance supplied by
-Theorem~\ref{ext:parity}, with variable set $X$, occurrence weights
-$\omega_e$, and equations
-$x_{v_{e,1}}+x_{v_{e,2}}+x_{v_{e,3}}=b_e$.
-Write $\operatorname{OPT}(E)$ for its largest satisfied weight.
-The first step makes the three variable positions within each occurrence
-distinct, while preserving a fixed hardness gap.
+Let $E$ be the weighted parity instance from Theorem~\ref{ext:parity},
+with occurrence weights $\omega_e$, variable set $X$ and equations
+$x_{v_{e,1}}+x_{v_{e,2}}+x_{v_{e,3}}=b_e$. In the projection game
+$G_E$ sample $e\sim\omega$ and a uniform position $j\in[3]$.
+The equation player receives $e$ and gives three bits of parity $b_e$.
+The variable player receives only $v_{e,j}$ and gives one bit.
+The constraint compares that bit with the $j$th local bit.
+The answer alphabets have sizes four and two, respectively.
 
-\begin{lemma}[Distinct positions]\label{vrf:distinct}
-There is a deterministic polynomial-time transformation $E\mapsto E'$
-such that the three variable IDs of each new occurrence are distinct,
-all new weights are positive binary-encoded rationals, and
-\[
- \operatorname{OPT}(E')\ge\operatorname{OPT}(E),\qquad
- \operatorname{OPT}(E')\le
- \frac{1+\operatorname{OPT}(E)}2+\frac3{100}.
-\]
-Consequently, applying the parity gap with $0<\xi<1/100$ and then this
-transformation gives YES value at least $1-\xi$ and NO value at most $4/5$.
-\end{lemma}
-The cloning argument, including its rational weight bound, is given
-in Appendix~\ref{app:preprocessing}.
-
-
-Henceforth $E$ denotes the transformed instance. Its ordinary
-equation--variable game $G_E$ samples $e\sim\omega$ and $j\in[3]$ uniformly.
-The equation player receives the occurrence ID $e$ and must answer a
-satisfying triple; the variable player receives $v_{e,j}$ and answers a bit.
-The constraint reads the equation answer's $j$th bit. The answer alphabets
-have sizes four and two, respectively. Distinct IDs within an occurrence
-ensure that the question pair determines $j$ and hence this projection.
-For any variable strategy the bits form an assignment on $X$. A violated
-equation permits agreement with those bits in at most two of its three positions.
-It follows that
+A repeated variable may have distinct \emph{local} bits at different
+positions of the equation answer. Its variable answer is still unique.
+Consequently the question pair need not determine $j$. This is a
+projection game with parallel constraint occurrences, as allowed in
+Theorem~\ref{ext:parallel}. A variable strategy gives an assignment
+on $X$. For a satisfied equation the three assigned bits can be
+returned unchanged. For a violated one a best response flips exactly
+one of them, agreeing on two positions. Maximizing over assignments,
 \begin{equation}\label{vrf:ordinary-gap}
  \operatorname{val}(G_E)
- \le 1-\frac{1-\operatorname{OPT}(E)}3
- \le\frac{14}{15}\qquad\text{if }\operatorname{OPT}(E)\le\frac45.
+ =1-\frac{1-\operatorname{OPT}(E)}3
+ \le\frac{13}{15}\qquad\text{if }\operatorname{OPT}(E)\le\frac35.
 \end{equation}
-Each player answers from its own question. Independent private randomness,
-or common randomness independent of the questions, only mixes deterministic
-answer tables and cannot increase the optimum. This is the classical game
-to which parallel repetition will be applied.
+The parity gap gives this NO bound whenever $0<\xi\le1/10$.
+We therefore work with the original occurrences throughout.
 
 \subsection{Tuples and answer coordinates}
 
@@ -59,11 +40,11 @@ Fix an integer $k\ge1$. An equation question is the ordered tuple
 $U=(e_1,\ldots,e_k)$ sampled from $\omega^{\otimes k}$. Every block has its
 own local answer coordinates, even when IDs repeat in different blocks.
 In block $i$ a satisfying answer is represented by its first two bits
-$(x_i,y_i)$; its third bit is $b_{e_i}+x_i+y_i$. Put
+$(x_i,y_i)$. Its third bit is $b_{e_i}+x_i+y_i$. Put
 \[
- L_U=\F^{1+2k},\qquad m=1+2k,
+ L_U=\F^{1+2k},\qquad m=1+2k.
 \]
-The extra coordinate $t_0$ makes the third-bit formula linear:
+With the extra coordinate $t_0$, the third bit becomes the linear form
 $b_{e_i}t_0+x_i+y_i$. Vectors with $t_0=1$ are exactly the valid
 answers to $U$. We call $t_0$ the homogeneous coordinate.
 
@@ -72,7 +53,7 @@ equation with probability $1-\beta$, or retain just the variable at a
 uniform position $j\in[3]$ with probability $\beta$. The resulting question
 $O$ records, at each ordered block index, either an equation occurrence ID
 or a variable ID. The selected position $j$ is part of the sampling
-experiment; the singleton question itself contains just its variable ID.
+experiment. The singleton question itself contains just its variable ID.
 A singleton answer is its actual bit. Let $L_O$ have one homogeneous
 coordinate, two coordinates per equation block, and one per singleton.
 The affine answer projection has the linear extension
@@ -124,7 +105,7 @@ with its ID and slope if the slope is nonzero, and omitted otherwise.
 
 The resulting support records every retained block index, its equation or
 singleton tag, and its ID. An equation uses the first and second bits
-of its occurrence; a singleton uses its actual-bit coordinate.
+of its occurrence. A singleton uses its actual-bit coordinate.
 Let $L_{\rm supp}$ be its homogeneous answer space. If $J_3$ is the set of
 equation blocks reduced to their third bit, the reduced table has intercept
 \begin{equation}\label{vrf:reduced-intercept}
@@ -178,12 +159,12 @@ alphabet is exactly $K$.
 
 For a table $(Q,P)$, let $c(Q,P)\in K$ be the $K$ component of its reduced
 intercept, and let $v(Q,P)$ be its representative after subtracting this
-component. A vertex labeling $\lambda$ gives the table response by adding back
-the removed translation:
+component. Adding the removed translation back to a vertex labeling
+$\lambda$ gives the table response
 \[
  F_Q(P)=\lambda(v(Q,P))+c(Q,P)\in K.
 \]
-The construction gives two identities for every labeling:
+Every such response satisfies both identities
 \begin{align}
  F_Q(P+h e_{0,Q})&=F_Q(P)+h &&(h\in K),
  \label{vrf:folding}\\
@@ -235,7 +216,7 @@ the support IDs and gives a valid homogeneous answer $z_{\rm supp}$ with
 first coordinate one.
 
 For a vertex representative with reduced map $\widetilde P_0$, set
-$\lambda=C(\widetilde P_0 z_{\rm supp})$. It is a well-defined labeling:
+$\lambda=C(\widetilde P_0 z_{\rm supp})$. This is well defined because
 the representative contains both the support and the whole map. If the
 actual key has removed translation $c$, then
 $\widetilde P=\widetilde P_0+c e_{0,\rm supp}$ and the identity $C(x+h)=C(x)+h$ gives
@@ -254,10 +235,10 @@ responses in the test
 \]
 Since its first coordinate is one, $z_U\ne0$. The evaluation map
 $P\mapsto Pz_U$ is surjective onto $V$ and hence sends uniform $P$ to
-uniform $x\in V$; explicitly, choose a linear functional $q$ with
-$q(z_U)=1$ and the map $P(z)=xq(z)$ for any prescribed $x$. Also $l(z_U)$
+uniform $x\in V$. Indeed, if $q$ is linear with $q(z_U)=1$, then
+$P(z)=xq(z)$ realizes any prescribed $x$. Also $l(z_U)$
 is a fair bit independent of $P$ and $a$. When that bit is zero the
-responses agree; when it is one their disagreement probability is at
+responses agree. When it is one their disagreement probability is at
 most $p$. Conditional failure is therefore at most $p/2$. A union bound
 with the probability of an unsatisfied occurrence in $U$ proves the claim.
 \end{proof}

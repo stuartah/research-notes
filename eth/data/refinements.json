@@ -1,0 +1,116 @@
+{
+  "placement": {
+    "placements": 240,
+    "incidences": 194338,
+    "group_sizes": 1590,
+    "seed": 261215
+  },
+  "support": {
+    "tensor_basis_vectors": 8638,
+    "group_restrictions": 97973
+  },
+  "minimality": {
+    "unit_triangular_minors": 44,
+    "exact_monomial_tests": 116508
+  },
+  "rates": {
+    "s": 64,
+    "Q": 8388608,
+    "R": 21756,
+    "r": 4096,
+    "tau": 1.4551915228366852e-11,
+    "tail_bound": 1.1183865534226089e-12,
+    "tail_target": 1.1193780944897579e-12,
+    "old_terms": [
+      0.27297085791406983,
+      0.03125,
+      0.0058593750291038305
+    ],
+    "new_terms": [
+      0.06569104210594634,
+      0.000244140625,
+      0.000244140625
+    ],
+    "old_rate": 0.31008023294317366,
+    "new_rate": 0.06617932335594634,
+    "order": [
+      "entropy",
+      "group",
+      "measurement"
+    ],
+    "log2_D": 201326592.0,
+    "comment": "Floating estimates for the fixed certificate. The v1 measurement term uses log2(2D) to double precision."
+  },
+  "spectral": {
+    "matrix_entries": 65536,
+    "exceptional": 13,
+    "jets": {
+      "1": [
+        410,
+        355,
+        296,
+        32,
+        64,
+        262
+      ],
+      "2": [
+        487,
+        614,
+        373,
+        98,
+        584,
+        500
+      ],
+      "3": [
+        28,
+        569,
+        83,
+        79,
+        604,
+        562
+      ],
+      "4": [
+        101,
+        101,
+        36,
+        590,
+        494,
+        448
+      ]
+    },
+    "H": [
+      "120",
+      "-343/2",
+      "13723/144",
+      "-4451/144",
+      "4349/576",
+      "-677/576",
+      "67/576",
+      "-1/192",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "constant_term": 120,
+    "prime": 5,
+    "modulus": 625,
+    "jet_length": 6,
+    "toy_parameters": {
+      "r": 2,
+      "Q": 4,
+      "R": 3,
+      "N": 8
+    }
+  },
+  "scope": "Finite checks only. Small spectral example lies outside the tail assumptions."
+}

@@ -1,0 +1,114 @@
+\section{What the exponent estimate can achieve}\label{app:rate}
+
+\subsection{The cost of scalar parity approximation}
+The rate in \eqref{eq:rate} charges for all subsets up to the indicated
+order, a full group scan and a uniform bound on the measurement ranges.
+We ask how small this particular estimate can be when the spectral
+polynomial and the parameters may vary. For a rational polynomial
+$f$ of degree less than $R$, put
+\[
+ \beta(f)=\Pr[f(j)\ne(-1)^j],\qquad
+ j\sim\operatorname{Bin}\big(Q,(r-1)/(2r)\big).
+\]
+In \eqref{eq:error} we can keep exactly these mismatches. At $B=1$,
+using $h\le13N/D$ and two restrictions per vector gives the exponent
+bound
+\[
+ A(r,Q,R,f)=\Htwo(3R/Q)+1/r+26Q\beta(f)
+\]
+apart from the fixed heavy-bit factor. Here the spectral data are
+fixed and one may choose the modulus to avoid any extra denominator
+primes of $f$. The result concerns this expression only. An algorithm
+might exploit more structure in the measurements or the group sums.
+
+\begin{proposition}[Leading constant at a fixed array budget]\label{prop:parity-cost}
+Minimize $A$ over integers $r\ge2$, $R\ge1$, $Q\ge6R$ with
+$r^{2Q}\le s^{2s^4}$, and rational polynomials $f$ of degree below $R$.
+Then
+\[
+ \min A=\left(\frac{12\sqrt6}{\ln 2}+o(1)\right)
+              \frac{(\ln s)^{3/2}}{s^2}\qquad(s\to\infty).
+\]
+\end{proposition}
+\begin{proof}
+Write $u=\ln s$ and $\rho_s=u^{3/2}/s^2$. For the schedule
+\eqref{eq:parameters}, $3R/Q=(6\sqrt6+o(1))\sqrt u/s^2$ and
+$1/r+26Q\beta(f)=O(s^{-2})$ by the centered interval bound.
+The expansion $\Htwo(x)=x\ln(1/x)/\ln 2+O(x)$ proves the upper bound.
+
+For the converse, consider any competing sequence with $A=O(\rho_s)$.
+Then $\ln r\ge2u-O(\ln u)$ from the group term, so
+$Q\le(1+o(1))s^4/2$ by the array budget. Also $R/Q=O(\rho_s)$ by
+$\Htwo(x)\ge x$ on $[0,1/2]$. In particular $Q\to\infty$.
+Put $p_0=(r-1)/(2r)\to1/2$.
+
+Compare Ding's block estimate~\cite[Eq.~(F.A2)]{ding5} for a
+retained interval. Here we count sign changes to allow any polynomial.
+Take a block of $R+\lceil\sqrt Q\rceil$ consecutive integers centered
+as closely as possible at $Qp_0$. It lies in $[0,Q]$ for large $s$.
+At least $\lceil\sqrt Q\rceil/2$ of these integers are mismatches.
+Indeed, each adjacent pair of matches forces a distinct real root
+between them. A mismatch spoils at most two adjacent pairs and a
+nonzero polynomial has at most $R-1$ roots. The zero polynomial
+misses everywhere.
+
+For any $k$ in this block put $v=k/Q$. At parameter $v$ the binomial
+mass at $k$ is maximal, by ratios of successive probabilities.
+It is at least $1/(4\sqrt Q)$, since variance at most $Q/4$
+puts at least $3/4$ of the mass within $\sqrt Q$ of the mean.
+Changing the parameter back to $p_0$ multiplies this mass by
+$\exp(-Qd(v,p_0))$, where
+\[
+ d(v,p_0)=v\ln\frac v{p_0}+(1-v)\ln\frac{1-v}{1-p_0}
+         =(2+o(1))(v-p_0)^2.
+\]
+The estimate is uniform by Taylor's theorem, since the second
+derivative in $v$ is $1/(v(1-v))$ and the block has width $o(Q)$.
+The farthest point lies within $(R+\lceil\sqrt Q\rceil)/2$ of the mean.
+Summing the mismatches gives
+\[
+ \beta(f)\ \ge\ \tfrac18\exp\left[
+ -\left(\tfrac12+o(1)\right)
+ \left(R/\sqrt Q+\lceil\sqrt Q\rceil/\sqrt Q\right)^2\right].
+\]
+As $Q\beta(f)=O(\rho_s)$, first $R/\sqrt Q=\Omega(\sqrt u)$.
+Together with $R/Q=O(\rho_s)$ this implies $Q=\Omega(s^4/u^2)$.
+Hence $\ln(1/\beta(f))\ge6u-O(\ln u)$. Applying the display again,
+now with $R/\sqrt Q\to\infty$, yields $R^2/Q\ge(12-o(1))u$.
+The upper bound on $Q$ then forces
+$3R/Q\ge(6\sqrt6-o(1))\sqrt u/s^2$.
+Monotonicity of entropy on $[0,1/2]$ gives the claimed lower bound.
+\end{proof}
+
+\subsection{A uniform bound for sparse formulas}
+For fixed $B$, the same construction gives a single polynomial-space
+algorithm counting the solutions of \eqref{eq:incidences} in
+\[
+ \poly(N+m+1)\,2^{O_B(N(\log\log N)^2/\sqrt{\log N})}
+\]
+bit operations as $N\to\infty$. This is a translation of the spectral
+bound for sparse inputs and makes no assertion about optimal general
+3-SAT algorithms.
+
+Indeed, choose the largest power of two $s\ge64$ with $s^{2s^4}\le N$.
+Use exhaustive search if none exists. Then
+$s=\Theta((\log N/\log\log N)^{1/4})$ by comparison with the next
+power of two. For exact parameter selection, replace $R$ in
+\eqref{eq:parameters} by the least integer from $32$ to $\lfloor Q/6\rfloor$
+for which the binomial mass outside the centered interval is at most
+$\tau/13$. The tail bound supplies such an integer no larger than the
+original $R$. All tests use integer binomial sums over denominator
+$(2r)^Q$. Use exhaustive search also if $3BR/Q>1/2$, which occurs
+only for bounded $N$ at fixed $B$.
+
+Here $D\le N$ and $Q,r,R\le N$. Enumerating the words, basis vectors,
+and matrix entries, forming $f(W)$ by polynomial evaluation, and
+constructing the deformations and all node data take polynomial work.
+They can be computed directly modulo $Q!\,2^N+1$, with
+$O(N+Q\log Q)$ bits per residue. Placement scans at most $L$ words
+per factor. The arrays of \eqref{eq:group} have polynomial size,
+and one can enumerate subsets and measurement tuples successively
+with polynomial work per item, scanning one group at a time. These
+bounds have absolute polynomial degrees. The factor $2^{9L}$ costs
+at most $2^{9\sqrt N}$. Substitution in \eqref{eq:rate} gives the
+stated bound.

@@ -3,17 +3,13 @@
 This appendix supplies the construction used in Theorem~\ref{thm:quantitative-latent},
 reconstructing the latent construction of
 OpenAI~\cite[Section 3]{openai}. All vector spaces, linear maps, and duals are
-over $\mathbb F_2$, except where a larger finite field is named. The
-construction separates two responses to the same additive perturbation:
-an equivariant nonlinear output changes rarely, while a sufficiently large
+over $\mathbb F_2$, except where a larger finite field is named. Under the
+same additive perturbation, an equivariant nonlinear output changes rarely, while a sufficiently large
 family of linear observations detects the perturbation with constant
 probability. The rank threshold is chosen before the output dimension.
 
-The parameters are fixed in Theorem~\ref{thm:quantitative-latent}.
-For prescribed nonlinear error $p$, that theorem gives an explicit
-restriction-rank threshold $\rho=O(p^{-6})$, fixed before $\ell$ is chosen.
-We prove the block algebra, polynomial obstruction, recursion, and quotient
-and enlargement interfaces needed for its rank analysis.
+We bound the probability of rank loss for a typical domain of
+observations and propagate this bound down a random path in the tree.
 
 \subsection{An elementary polynomial bound}\label{app:polynomial}
 
@@ -30,10 +26,10 @@ therefore bounds the failure probability by $(D-j)/q+j/q$.
 
 Fix $F=\mathbb F_{2^d}$, write $q=2^d$, and let
 $X=B=F^3$, regarded as binary spaces of dimension $b=3d$.
-The trace pairing identifies their binary duals with $F^3$:
-$z$ represents $y\mapsto\operatorname{Tr}_{F/\mathbb F_2}(z\cdot y)$.
-We write $\operatorname{Tr}$ for this trace. It is nondegenerate:
-the trace polynomial is nonzero and has degree less than $q$, so some
+We identify each binary dual with $F^3$ through the trace pairing.
+The vector $z$ represents $y\mapsto\operatorname{Tr}_{F/\mathbb F_2}(z\cdot y)$.
+Write $\operatorname{Tr}$ for this trace. The pairing is nondegenerate
+because the trace polynomial is nonzero and has degree less than $q$, so some
 element has nonzero trace, and multiplication by any nonzero field element
 is a bijection. We also use
 \begin{equation}\label{eq:latent-trace-square}
@@ -92,6 +88,7 @@ $\zeta\in U_A\setminus\{0\}$ satisfy
 \[
  \Prob[C_{\rm blk}((x,y)+\zeta)\ne C_{\rm blk}(x,y)]=1-\theta.
 \]
+Given a change, the output difference is uniform on $D_A\setminus\{0\}$.
 \end{lemma}
 \begin{proof}
 First sample $\zeta$ uniformly from all of $U_A$, writing it as
@@ -104,6 +101,8 @@ Conditioning it away gives
  \frac{1-q^{-2}}{1-q^{-3}}
  =\frac{q(q+1)}{q^2+q+1}=1-\theta.
 \]
+The conditioning preserves the relative probabilities of all nonzero
+output differences.
 \end{proof}
 
 \subsection{Linear observations and generic domains}
@@ -128,32 +127,31 @@ functional is
 \[
  \operatorname{Tr}\bigl(tg(z)\cdot z+t^2z_1z_2z_3\bigr).
 \]
-There are three equal contributions to $z\cdot Q(tz)$, which sum to one
-in characteristic two. By \eqref{eq:latent-trace-square} and
+Each of the three summands of $z\cdot Q(tz)$ equals $t^2z_1z_2z_3$,
+so their sum is $t^2z_1z_2z_3$ in characteristic two. By \eqref{eq:latent-trace-square} and
 nondegeneracy, the displayed expression vanishes for every $t\in F$
 exactly when the second condition in \eqref{eq:latent-alignment} holds.
 The vertical part already vanishes, so these conditions are also sufficient.
 \end{proof}
 
-Call a rank-$r$ binary subspace $S\le F^3$ \emph{generic} if its distinct
-nonzero points are not proportional over $F$, and for every binary linear
-$g:S\to F^3$ at most $3r$ nonzero points satisfy the alignment equation.
-For a fixed extension map $\gamma$, let $r_A$ be the rank of its
-restriction to $U_A$. Lemma~\ref{lem:latent-block-kernel} gives, for a
-uniform field line,
-\begin{equation}\label{eq:latent-generic-loss}
- r-r_A\le1,\qquad
- \Prob[r_A<r]\le3r\theta,\qquad
- \E[H_r-H_{r_A}]\le3\theta
- \quad(S\text{ generic}),
-\end{equation}
-where $H_r=\sum_{i=1}^r1/i$ and $H_0=0$. The last estimate uses
-$H_r-H_{r-1}=1/r$. Without genericity a loss still requires
-$A=Fz$ for some nonzero $z\in S$, so
+Write $r=\dim S$ for the binary rank. A point $z\ne0$ is \emph{aligned}
+by $g$ if it satisfies the scalar equality in
+\eqref{eq:latent-alignment}. Let
+\[
+ E_A(S,g)=\{(\gamma_z,z)|_{U_A}:z\in S\}\le U_A^*,\qquad
+ k_A=r-\dim E_A(S,g).
+\]
+By Lemma~\ref{lem:latent-block-kernel}, the kernel on line $A$ consists
+of zero and the aligned points in $S\cap A$. Thus for a uniform line $A$,
 \begin{equation}\label{eq:latent-arbitrary-loss}
- \Prob[r_A<r]\le(2^r-1)\theta\le2^r\theta,
- \qquad 0\le H_r-H_{r_A}\le H_r.
+ \Prob_A[k_A>0]\le(2^r-1)\theta.
 \end{equation}
+Call $S$ \emph{generic} if distinct nonzero points lie on distinct
+field lines and every binary linear $g:S\to F^3$ aligns at most $3r$
+nonzero points. On a generic domain $k_A\le1$ and
+$\Prob_A[k_A>0]\le3r\theta$ for every $g$.
+
+\subsection{How often a domain is generic}
 
 The next algebraic argument is the part that makes genericity uniform over
 all extension maps. For a nonzero binary input $t\in\mathbb F_2^r$, put
@@ -161,11 +159,12 @@ $z_i(t)=\sum_{j=1}^r x_{ij}t_j$.
 
 \begin{lemma}[Polynomial obstruction to too many alignments]
 \label{lem:generic-polynomial}
-Fix a set $E\subset\mathbb F_2^r\setminus\{0\}$ of size $3r+1$.
-There is a nonzero polynomial $P_E$ in the $3r$ variables $x_{ij}$, over
-$\mathbb F_2$, of degree at most $6r+3$, such that the following event
-forces $P_E=0$: the binary parametrization $t\mapsto z(t)$ is injective
-and some binary linear $g$ aligns with all the points $z(t)$, $t\in E$.
+For $r\ge2$, fix a set $E\subset\mathbb F_2^r\setminus\{0\}$ of size
+$3r+1$.
+There is a nonzero polynomial $P_E$ in the $3r$ variables $x_{ij}$,
+over $\mathbb F_2$, of degree at most $6r+3$, which vanishes whenever
+the binary parametrization $t\mapsto z(t)$ is injective and some binary
+linear $g$ aligns with all the points $z(t)$ for $t\in E$.
 Consequently, on uniform independent specialization $x_{ij}\in F$, this
 event has probability at most $(6r+3)/q$.
 \end{lemma}
@@ -181,7 +180,7 @@ On an injective binary parametrization, choosing a binary linear $g$ is
 equivalent to choosing its $r$ basis values in $F^3$. Alignment on $E$
 therefore requires $c$ to belong to the column span of $M$.
 
-We show this membership fails even over $\overline L$. The elements
+We show that column membership fails even over $\overline L$. The elements
 \[
  \sqrt{x_{1j}x_{2k}x_{3l}},\qquad 1\le j,k,l\le r,
 \]
@@ -215,43 +214,51 @@ polynomial
 \]
 has no constant monomial and restricts to its point indicator on $E$.
 The common space is therefore all of $L^E$. This is impossible because
-$M$ has at most $3r$ columns, whereas $|E|=3r+1$.
+$\rank_L M\le3r<|E|$.
 
-Let $h=\operatorname{rank}_L M\le3r$. Squaring every entry preserves
-matrix rank and removes the square roots: $M^{[2]}$ has polynomial entries
+Let $h=\operatorname{rank}_L M$. Squaring every entry preserves
+matrix rank and removes the square roots. The matrix $M^{[2]}$ has polynomial entries
 of degree two and $c^{[2]}$ has entries $z_1(t)z_2(t)z_3(t)$ of degree three.
 The augmented matrix has a nonzero minor of size $h+1$, using its appended
-column. Take this minor as $P_E$. Its degree is at most $2h+3\le6r+3$.
+column. Take this minor as $P_E$. Since there are $3r+1$ rows,
+$h+1\le3r+1$. Its degree is therefore at most $2h+3\le6r+3$.
 Every unaugmented minor of size $h+1$ is identically zero, so finite-field
 specialization cannot increase the unaugmented rank beyond $h$.
 Column membership after specialization consequently forces $P_E=0$.
-The polynomial zero bound above now applies. Applying it to $P_E$
-gives probability at most $\deg(P_E)/q$.
+The polynomial bound in Appendix~\ref{app:polynomial} now applies.
 \end{proof}
 
-\begin{lemma}[Abundance of generic domains]\label{lem:latent-generic-abundance}
-For each fixed $r\ge1$, a uniform binary rank-$r$ subspace of $F^3$ is
-generic with probability tending to one as $d\to\infty$.
+\begin{lemma}[A quantitative genericity bound]\label{lem:quantitative-genericity}
+Let $R\ge4$ and $d\ge3R^2+8R$. At every rank $0\le r\le R$, the
+probability that a uniform binary rank-$r$ subspace of $F^3$ is
+nongeneric is at most
+\begin{equation}\label{eq:quantitative-genericity}
+ \delta_R=2^{1-6R^2-14R}+2(6R+3)2^{-7R}\le 2^{-4R}/2.
+\end{equation}
 \end{lemma}
 \begin{proof}
-Parametrize it by $r$ independent uniform vectors of $F^3$. Each nonzero
-binary input has uniform image, so noninjectivity has probability at most
-$(2^r-1)q^{-3}$. Conditional on injectivity the image subspace is uniform,
-because every binary rank-$r$ space has the same number of ordered bases.
-Two distinct nonzero binary inputs are linearly independent also over $F$,
-so their images are independent uniform vectors of $F^3$.
-For any fixed pair, field dependence has probability
+Ranks zero and one are automatic. For $r\ge2$, parametrize the domain
+by $r$ independent uniform vectors of $F^3$. Each nonzero binary input
+has uniform image, so noninjectivity has probability at most
+$(2^r-1)q^{-3}\le1/2$. Conditional on injectivity the image subspace
+is uniform, because every binary rank-$r$ space has the same number of
+ordered bases. Two distinct nonzero binary inputs are linearly
+independent also over $F$, so their images are independent uniform
+vectors of $F^3$. For any fixed pair, field dependence has probability
 $q^{-3}+(1-q^{-3})q^{-2}\le q^{-3}+q^{-2}$.
-A union bound over pairs bounds field proportionality by
-$(2^r-1)^2/q^2$.
 
-Failure of the alignment bound supplies a subset of $3r+1$ distinct
-nonzero inputs. There are finitely many such subsets depending only on $r$;
-each has probability at most $(6r+3)/q$ by
-Lemma~\ref{lem:generic-polynomial}. If $2^r-1<3r+1$, there are none.
-Union-bound them and condition on injectivity to obtain a probability
-tending to zero. This controls all $g$ through column membership, rather
-than through a union bound over extension maps.
+Failure of the alignment bound supplies a subset of $3r+1$ nonzero
+inputs to which Lemma~\ref{lem:generic-polynomial} applies. A union
+bound over pairs and subsets, followed by conditioning on injectivity,
+gives a failure probability at most
+\[
+ 2\left[\frac{(2^r-1)^2}{q^2}
+       +\frac{6r+3}{q}\binom{2^r-1}{3r+1}\right].
+\]
+Here the binomial coefficient vanishes if the subset cannot exist.
+Bounding it by $2^{R(3R+1)}$ and substituting the lower bound on $d$
+gives $\delta_R$. Each summand in $\delta_R$ is at most $2^{-4R}/4$,
+since $8(6R+3)\le2^{3R}$ for $R\ge4$.
 \end{proof}
 
 \subsection{Concatenation with explicit output shifts}
@@ -263,8 +270,11 @@ $\lambda_t:R_t\to B$, and maps $C_t:P_t\to B$ satisfying
  C_t(u+h)=C_t(u)+\lambda_t(h)\qquad(h\in R_t).
 \end{equation}
 At height zero take $P_0=R_0=B$ and $C_0=\lambda_0=\operatorname{id}$.
-Let $\mathcal I$ consist of every pair $(A,J)$, where $A$ is a field line
-and $J:B\to U_A$ is a binary linear isomorphism. Put
+For each field line $A$, fix a nonempty finite list $\mathcal J_A$ of
+binary linear isomorphisms $J:B\to U_A$, called orientations. The lists
+may have different lengths, and repeated entries count separately.
+Use the same lists at every node. Let $\mathcal I$ index all pairs
+$(A,J)$ with $J$ in the list for $A$. Put
 \begin{align}
  P_t&=\prod_{(A,J)\in\mathcal I}P_{t-1},\nonumber\\
  (x,y)&=\sum_{(A,J)\in\mathcal I}J C_{t-1}(u_{AJ}),\qquad
@@ -282,10 +292,11 @@ translations sends uniform input to uniform output, so each $C_t$ has
 uniform $B$-valued output on uniform input.
 
 Define additive noise $\xi_0$ to be uniform in $B$. At height $t>0$,
-choose a uniform child index $(A,J)$ and insert an independent copy of
-$\xi_{t-1}$ there, with zeros in the other children. This is the same
-as choosing a uniform leaf and adding a uniform symbol of $B$ at that leaf.
-All choices are finite uniform samples.
+choose a uniform field line $A$ and then a uniform entry $J$ of
+$\mathcal J_A$. Insert an independent copy of $\xi_{t-1}$ in that child,
+with zeros in the other children. Thus the noise adds an independent
+uniform symbol of $B$ to a single leaf. The distribution on leaves is
+uniform when all lists have the same length.
 
 \begin{lemma}[Exact nonlinear recursion]\label{lem:latent-noise-recursion}
 For independent uniform $u\in P_t$ and noise $\xi_t$,
@@ -293,9 +304,12 @@ For independent uniform $u\in P_t$ and noise $\xi_t$,
  p_t:=\Prob[C_t(u+\xi_t)\ne C_t(u)]
  =(1-q^{-3})(1-\theta)^t.
 \end{equation}
+Conditional on a change, the output difference is uniform on
+$B\setminus\{0\}$ for every choice of the lists.
 \end{lemma}
 \begin{proof}
-The initial identity is $\Prob[\xi_0\ne0]=1-q^{-3}$.
+At height zero the difference is uniform in $B$, which gives both
+claims.
 At the next height condition on the selected child and write $\Delta$
 for its output difference. Its distribution is independent of the selected
 index, since all child functions and inner noise laws are identical.
@@ -303,17 +317,22 @@ index, since all child functions and inner noise laws are identical.
 For a fixed child perturbation $a$, the difference
 $C_{t-1}(u+a)+C_{t-1}(u)$ is invariant under every shift in $R_{t-1}$,
 while the initial output is translated by $\lambda_{t-1}(h)$.
-On uniform input it is therefore uniform even conditional on both this
+The initial output is therefore uniform even conditional on both this
 difference and the perturbation. The remaining initial child outputs are
 independent uniform elements of $B$. The aggregate map is onto, so the
 parent's initial aggregate is uniform conditional on $(A,J,\Delta)$.
 In particular it is independent of the aggregate update $J\Delta$.
 
-Conditional on $\Delta\ne0$ and $A$, the isomorphism $J$ is still uniform,
-so $J\Delta$ is uniform in $U_A\setminus\{0\}$.
+By induction, conditional on $\Delta\ne0$ and on the selected child,
+$\Delta$ is uniform on $B\setminus\{0\}$. Even for this fixed $J$,
+the update $J\Delta$ is uniform on $U_A\setminus\{0\}$.
 Lemma~\ref{lem:latent-block-response} gives conditional parent change
 probability $1-\theta$. When $\Delta=0$, the parent is unchanged.
-Hence $p_t=(1-\theta)p_{t-1}$, proving the formula.
+Hence $p_t=(1-\theta)p_{t-1}$. Given a parent change, $A$ is still
+uniform and the difference is uniform on $D_A\setminus\{0\}$ for this
+$A$. Each nonzero $w\in B$ lies in exactly $q+1$ such planes, one for
+each field line in $w^\perp$. Thus the mixture is uniform on the
+nonzero elements of $B$, completing the induction.
 \end{proof}
 
 \subsection{Every linear lift has one common extension}
@@ -352,129 +371,72 @@ linear in $z$. Evaluate on a tuple supported on one child to obtain
 \eqref{eq:latent-child-character}.
 \end{proof}
 
-After a child is selected, put $S'=\operatorname{im}\phi_{AJ}$ and choose
-a linear section $\iota:S'\to S$. Restricting $\psi_{\iota(z')}$ to that
-child's input space gives a lift on $P_{t-1}$ with domain $S'$.
-Fix sections by deterministic rules using only the chosen path so far.
-Every functional that reaches the leaf is consequently the restriction of
-a member of the original family. A detection at the leaf implies detection
-by that original family on the embedded noise.
+For a lift on $P_t$, the probability that some $\psi_z$ is nonzero
+on $\xi_t$ is its \emph{detection probability}. Let $m_t(S)$ be the
+minimum of this probability over all lifts with domain $S$. Such lifts
+exist by linear extension from $R_t$ to $P_t$. The minimum is attained
+because the spaces are finite.
 
-For a fixed current lift and outgoing line $A$, its restricted image
-$E_A\le U_A^*$ is fixed before $J$ is sampled. A uniform $J$ makes
-$J^*E_A$ a uniform subspace of $B^*$ conditional on its rank. The next
-lift may depend on $J$; this is harmless because genericity controls
-\emph{every} extension map on the resulting domain.
-
-\subsection{Quotienting invisible shifts}
-
-The shift action so far may represent the same output translation by
-several input vectors. Remove exactly these invisible differences:
-\[
- V_0=P_s/\ker\lambda_s,
-\]
-where $\ker\lambda_s$ is a subspace of $R_s$, and let $q_0:P_s\to V_0$
-be the quotient map. Equation~\eqref{eq:latent-shift-action} shows that
-$C_s$ is constant on quotient cosets, so it descends to $C_{\rm base}:V_0\to B$.
-The image of $R_s$ is identified with $B$ through $\lambda_s$ and becomes
-an actual subspace of $V_0$. Write $\nu$ for the law of $q_0\xi_s$.
-
-\begin{lemma}[Fixed-output gadget]\label{lem:latent-fixed-output}
-The quotient satisfies
-\[
- C_{\rm base}(x+k)=C_{\rm base}(x)+k\quad(k\in B),\qquad
- \Prob[C_{\rm base}(x+a)\ne C_{\rm base}(x)]=p_s
-\]
-on independent uniform $x\in V_0$ and $a\sim\nu$.
-If every full lift on $P_s$ detects $\xi_s$ with probability at least
-$c$, then every $G_0\le V_0^*$ with $G_0|_B=B^*$ detects $\nu$ with
-probability at least $c$.
+\begin{lemma}[A lower bound for detection]\label{lem:bellman}
+For each $S\le B^*$,
+\begin{equation}\label{eq:bellman}
+ m_0(S)=1-2^{-\dim S},\qquad
+ m_{t+1}(S)\ge\min_g \E_{A,J}\,m_t(S_{AJ}),\qquad
+ S_{AJ}=J^*E_A(S,g).
+\end{equation}
+The minimum is over binary linear $g:S\to F^3$ chosen before the
+line and orientation. In particular $\dim S_{AJ}=\dim S-k_A$ is
+fixed once $g$ and $A$ are fixed.
 \end{lemma}
 \begin{proof}
-The shift statement follows from the quotient identification. Uniform
-input pushes to uniform quotient input, and both outputs and noise are
-pushforwards, so the change probability is preserved.
-For detection, choose a linear section $\sigma:B^*\to G_0$ of restriction.
-Then $\psi_z=\sigma(z)\circ q_0$ is a full lift because
-$q_0(h)=\lambda_s(h)$ on $R_s$. Its value on $\xi_s$ is
-$\sigma(z)(q_0\xi_s)$. Detection by this lift is detection by a subfamily
-of $G_0$, proving the claim.
+At a leaf the lift is the given family of characters, whose common
+kernel has relative size $2^{-\dim S}$. For any parent lift, use the
+common extension of Lemma~\ref{lem:latent-common-extension} and its
+trace representative $g$. For each child, the map $\phi_{AJ}$ in
+\eqref{eq:latent-child-character} has image $S_{AJ}$. Choose a linear
+right inverse $\iota:S_{AJ}\to S$ of this map onto its image.
+Restricting $\psi_{\iota(z')}$ to that child's input space gives a
+lift on $P_t$ with domain $S_{AJ}$. A detection by this lift detects
+the noise in the original family whenever that child is selected.
+Averaging gives the lower bound in \eqref{eq:bellman}.
+
 \end{proof}
 
-\subsection{Enlarging the output after fixing the threshold}
+\subsection{A single output map and quotient}
 
-\begin{lemma}[Enlargement interface]\label{lem:latent-enlargement}
-\label{thm:latent-existence}
-Let $V_0\supset B$ be a finite binary space, with $b=\dim B\ge1$, an
-$B$-equivariant map $C_{\rm base}:V_0\to B$, and rational additive noise
-$\nu$. Suppose its change probability on independent uniform input is at
-most $p$, and every $G_0\le V_0^*$ with $G_0|_B=B^*$ detects $\nu$ with
-probability at least $c$. For integers $j\ge1$ and $\ell\ge b+j$, there
-are a finite binary $V\supset K=\mathbb F_2^\ell$, an equivariant
-$C:V\to K$, and rational noise $\mu$ with change probability at most $p$,
-for which every family of restriction rank at least $b+j$ detects with
-probability at least $(1-2^{-j})c$. In particular, $j=1$ gives threshold
-$b+1$ and detection at least $c/2$.
-All data are obtained effectively from the supplied finite base data.
-\end{lemma}
-\begin{proof}
-Let $\mathcal L$ be the finite set of binary injections $L:B\to K$.
-On $P=\prod_{L\in\mathcal L}V_0$ define
+Let $1\le\ell\le b$, let $K=\mathbb F_2^\ell$ and fix any binary
+linear surjection $L:B\to K$. At height $s$ set
 \[
- \widetilde C((x_L)_L)=\sum_{L\in\mathcal L}LC_{\rm base}(x_L).
+ V=P_s/\ker(L\lambda_s),\qquad C([u])=LC_s(u),\qquad
+ \mu=\operatorname{law}([\xi_s]).
 \]
-Its translation space $T=\prod_L B$ acts through
-$\Lambda((k_L)_L)=\sum_L Lk_L$. This map is onto: every nonzero vector
-of $K$ lies in the image of an injection. Quotient by $\ker\Lambda\le T$
-to obtain $V=P/\ker\Lambda$. The map descends to $C:V\to K$, and
-$T/\ker\Lambda$ identifies with the required copy of $K$, giving
+The kernel is taken inside $R_s$. By \eqref{eq:latent-shift-action},
+$C$ is well defined and $R_s/\ker(L\lambda_s)$ identifies with $K$
+as a subspace of $V$. Consequently
 \begin{equation}\label{eq:latent-equivariance}
- C(x+h)=C(x)+h\qquad(x\in V,\ h\in K).
+ C(x+k)=C(x)+k\qquad(x\in V,\ k\in K).
+\end{equation}
+Uniform input on $P_s$ pushes to uniform input on $V$. Conditional on
+a nonzero output difference before applying $L$, the difference is
+uniform on $B\setminus\{0\}$ by Lemma~\ref{lem:latent-noise-recursion}.
+A fraction $(1-2^{-\ell})/(1-2^{-b})$ of those differences has nonzero
+image under $L$. Thus for uniform $x\in V$ and independent $a\sim\mu$,
+\begin{equation}\label{eq:true-change}
+ \Prob[C(x+a)\ne C(x)]=(1-2^{-\ell})(1-\theta)^s.
 \end{equation}
 
-For noise choose a uniform injection index $L$, update only its copy by
-an independent $\nu$ sample, and push the result to $V$. On uniform
-product input the output changes exactly when that copy's output changes,
-because $L$ is injective. Uniform sampling and this probability survive
-the quotient, so
-\begin{equation}\label{eq:latent-stability}
- \Prob[C(x+a)\ne C(x)]\le p
- \qquad(x\text{ uniform},\ a\sim\mu\text{ independent}).
+Write $D_s(r)$ for the minimum detection probability over linear
+families $G\le V^*$ whose restriction to $K$ has rank $r$.
+The same minimum holds for restriction rank at least $r$, since a
+larger family can be reduced to rank $r$ without increasing detection.
+For $0\le r\le\ell$ we have
+\begin{equation}\label{eq:minimum-quotient}
+ D_s(r)=\min_{\substack{S_0\le K^*\\ \dim S_0=r}}m_s(L^*S_0).
 \end{equation}
-
-Now let $G\le V^*$ have restriction image $S=G|_K$ of rank
-$r\ge b+j$. Pull it back to $P$ and restrict it to the copy indexed by $L$;
-call this family $G_L\le V_0^*$. A shift $k\in B$ supported there
-represents $Lk\in K$, so $G_L|_B=L^*S$.
-Failure of $L^*S=B^*$ is equivalent to the existence of some
-$k\in B\setminus\{0\}$ with $Lk\in S^\perp$.
-For each fixed nonzero $k$, a uniform injection makes $Lk$ uniform nonzero
-in $K$. Consequently
-\[
- \Prob[Lk\in S^\perp]
- =\frac{2^{\ell-r}-1}{2^\ell-1}\le2^{-r},\qquad
- \Prob[L^*S\ne B^*]\le(2^b-1)2^{-r}\le2^{-j}.
-\]
-On each remaining copy, $G_L$ detects with probability at least $c$.
-Detection by that restriction is detection by $G$ on the embedded noise.
-Averaging over the noisy copy yields
-\begin{equation}\label{eq:latent-detection}
- \Prob_{a\sim\mu}[\exists g\in G:g(a)=1]\ge(1-2^{-j})c.
-\end{equation}
-The threshold was fixed before $\ell$. Injections, products, and quotients
-are finite and enumerable. The copy choice is uniform and the base law is
-rational, so the pushforward law is rational as well.
-\end{proof}
-
-\begin{remark}[Parameter choices and shorter orientation lists]
-Theorem~\ref{thm:quantitative-latent} chooses the recursion parameters and
-proves full-lift base detection at least $4/15$. The quotient and the
-$j=1$ enlargement then give final detection at least $2/15>1/8$.
-Proposition~\ref{prop:balanced-orientations} replaces the full isomorphism
-family by an exactly balanced finite multiset. Its exact balance preserves
-Lemma~\ref{lem:latent-noise-recursion}; its simultaneous subspace bound
-supplies the bad-domain estimate needed by the rank comparison. Aggregate
-surjectivity and Lemma~\ref{lem:latent-common-extension} are unchanged.
-These parameter and branching refinements retain OpenAI's latent
-construction.
-\end{remark}
+Indeed, for $S_0=G|_K$, take a linear section of the restriction
+$G\to S_0$ and pull it back along $P_s\to V$. Indexing by $L^*z$
+for $z\in S_0$ gives a lift with domain $L^*S_0$, and detection by
+this lift implies detection by $G$. Conversely, every such lift vanishes
+on $\ker(L\lambda_s)$ and descends to a family on $V$ with restriction
+image $S_0$ and unchanged detection probability. This proves both
+inequalities.

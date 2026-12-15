@@ -1,0 +1,52 @@
+\section{Comparison with the original proof and version 1.0}\label{app:comparison}
+
+All three proofs use OpenAI's latent noise and parity verifier.
+The main change in version 1.1 is where the reduction reaches its
+target soundness. Write $p$ for the nonlinear error budget and
+$\delta_0$ for the target soundness used in the construction.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{.20\linewidth}p{.21\linewidth}p{.21\linewidth}p{.29\linewidth}@{}}
+\hline
+ & OpenAI~\cite{openai} & \href{https://github.com/stuartah/research-notes/tree/f342248c79890a13af80679d3ae80cac5eceeb04/ugc}{Version 1.0} & Version 1.1\\
+\hline
+Detection guarantee & $1/8$ & $2/15$ & $1-\delta_0/4$\\
+Sufficient rank & $r_*(p)$ in Lemma 3.1 & $O(p^{-6})$ & $O(p^{-3}\log(1/\delta_0))$\\
+Expansion input & Khot--Minzer--Safra & Ellis--Kindler--Lifshitz & Ellis--Kindler--Lifshitz\\
+Removing weights & Rounding and subdivision & Rounding and subdivision & Disjoint graphs between vertex copies\\
+Final game & Repeat & Repeat & No further repetition\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Detection.}
+The first two rows compare sufficient bounds at different detection
+levels. OpenAI's Lemma~3.1 gives the guarantee for sufficiently large
+output dimension. Version 1.0 uses an enlargement step. Following
+Elboim~\cite{elboim} and R17~\cite{r17}, we choose the block dimension
+directly. R17 already gives cubic dependence on $1/p$ at detection
+$1/8$. Theorem~\ref{thm:quantitative-latent} controls the miss probability
+as $\delta_0$ decreases.
+
+\paragraph{Decoding.}
+OpenAI derives Theorem~5.1 of~\cite{openai} from Grassmann expansion.
+Both versions of this note use the level inequality of
+Ellis--Kindler--Lifshitz~\cite{ekl}. In version 1.1, acceptance at least
+$\delta_0/2$ forces low-rank mass at least $\delta_0/4$
+(Lemma~\ref{snd:spectral}). The covering argument builds on
+Elboim's Lemma~3. Lemmas~\ref{snd:transfer} and~\ref{snd:fourier-decode}
+show how to obtain agreement using only the information available
+at each endpoint.
+
+\paragraph{Why the final repetition disappears.}
+In Section~7 of~\cite{openai} and in version 1.0, a violated constraint
+can still satisfy three edges of its four-edge path. Repetition then
+reduces the soundness of the resulting game. Here the matrix game
+already has soundness at most $\delta_0/2$. The bipartite double cover
+preserves its value, and Lemma~\ref{full:rounding} changes it by at most
+$\tau\le\delta_0/2$. This preserves the alphabet and gives the
+$O(\varepsilon^{-6}\log^2(1/\delta))$ bits per label in
+Theorem~\ref{full:main}. Repetition on the underlying parity questions
+remains part of the proof.

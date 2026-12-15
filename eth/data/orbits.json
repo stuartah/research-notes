@@ -1,0 +1,26 @@
+{
+  "cube_m": [
+    0,
+    6
+  ],
+  "cube_R": [
+    1,
+    7
+  ],
+  "array_max_Q": {
+    "2": 4,
+    "3": 3,
+    "4": 2
+  },
+  "array_R": "1 to Q+1 inclusive",
+  "checks": {
+    "cube_spectra": 49,
+    "cube_entries": 38227,
+    "face_eigenvalues": 4494,
+    "face_rank_checks": 294,
+    "source_block_ranks": 172,
+    "node_checks": 68,
+    "full_arrays": 28,
+    "array_coordinates": 5569
+  }
+}

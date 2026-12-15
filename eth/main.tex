@@ -1,4 +1,3 @@
-% Reorganized and expanded from the private October 28, 2026 recovery note.
 % The ETH theorem and spectral construction are attributed to OpenAI and Kintali.
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
@@ -16,6 +15,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}{Definition}
 \theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
 \newcommand{\poly}{\operatorname{poly}}
 \newcommand{\supp}{\operatorname{supp}}
@@ -32,29 +32,34 @@
 \title{\vspace{-16pt}On the spectral refutation of the\\Exponential Time Hypothesis}
 \author{Stuart Hadfield\thanks{This note was generated with OpenAI ChatGPT through highly interactive, author-directed review of the cited proofs. AI-assisted checks are not independent peer review or formal verification.}\\[2pt]
 \small USRA Research Institute for Advanced Computer Science\\[2pt]
-\small\href{mailto:stuart.hadfield@columbia.edu}{\texttt{stuart.hadfield@columbia.edu}}}
-\date{10 December 2026\quad\textnormal{(living draft, version 1.0)}}
+\small\href{mailto:shadfield@usra.edu}{\texttt{shadfield@usra.edu}}}
+\date{15 December 2026\quad\textnormal{(living draft, version 1.1)}}
 \hypersetup{pdftitle={On the spectral refutation of the Exponential Time Hypothesis},
-pdfauthor={Stuart Hadfield},pdfsubject={AI-assisted exposition and minor proof refinements}}
+pdfauthor={Stuart Hadfield},pdfsubject={Recovery, exact arithmetic and spectral parameters}}
 \begin{document}
 \embedfile[filespec=OpenAI-Apache-2.0.txt,mimetype=text/plain]{source/THIRD_PARTY_LICENSE_OpenAI.txt}
 \embedfile[filespec=Research-Note-NOTICE.txt,mimetype=text/plain]{source/NOTICE.txt}
+\embedfile[filespec=source-manifest.json,mimetype=application/json]{source/source_manifest.json}
+\IfFileExists{ETH-v1.1-Source.zip}{\embedfile[filespec=ETH-v1.1-Source.zip,mimetype=application/zip]{ETH-v1.1-Source.zip}}{}
 \maketitle
 
 \begin{abstract}
-This note explains the recovery and exact arithmetic in OpenAI's
-spectral argument for a claimed refutation of the Exponential Time
-Hypothesis~\cite{openai}, following Kintali's fixed-parameter
-exposition~\cite{kintali}. A Boolean thinning identity combines
-two nested subset enumerations into one, while preserving the separation
-into small variable groups. Arithmetic over a single prime-power ring
-then gives an exact count and an explicit bit-cost bound, using Taylor
-coefficients without factorial division. We include the inherited
-spectral construction and the decision-sparsification wrapper to show
-where these local changes enter the proof. The theorem and spectral
-construction are due to the cited work. The refinements are modest,
-and we make no claim of novelty beyond the comparisons given here.
-They preserve the leading asymptotic rate and give no practical speedup.
+We derive the fixed-rate decision theorem for 3-SAT from the
+spectral counting argument of OpenAI~\cite{openai} and
+Kintali~\cite{kintali}. Starting from Subbarao's Boolean
+aggregation~\cite{subbarao}, we interpolate signed integer
+measurements jointly with Boolean variables. A spanning forest
+keeps many clause occurrences local. We adapt Ding's interval
+construction~\cite{ding1} to measure only the Walsh characters
+needed at each interpolation node. For $N$ variables and fixed
+clause density this gives a polynomial-space counting algorithm
+with exponent $O(N(\log\log N)^{3/2}/\sqrt{\log N})$.
+For the padded intervals with the stated cut rule, the same
+order is necessary in a rational common-query model that
+charges polynomial dimension on attainable measurements. The bound allows repeated variables and
+different separately revealed bits at each node. For arbitrary
+polynomial deformations we give a weaker bound. OpenAI's
+tensor-contraction algorithm gives a smaller asymptotic exponent.
 \end{abstract}
 
 \section*{Overview}
@@ -66,74 +71,81 @@ leaving the question of polynomial-time solvability open.
 The starting problem is 3-SAT. We ask whether Boolean variables can be
 assigned values so that every clause, each involving at most three
 literals, is satisfied.
-The cited result~\cite{openai,kintali} gives a deterministic algorithm
+The argument in~\cite{openai,kintali} gives a deterministic algorithm
 with running time bounded by a polynomial times $2^{\varepsilon n}$ for
 every fixed $\varepsilon>0$, where $n$ is the number of variables.
-The desired rate is chosen before the input. Its constants can be enormous.
-This does not supply a practical solver or a polynomial-time algorithm.
+The rate is chosen before the input. The constants in the bound
+are very large, as the example in Section~\ref{sec:decision} illustrates.
 
-This note explains two small parts of the proof. Repeated terms in nested
-subset sums can be collected into one weighted sum with explicit integer
-weights. Exact arithmetic modulo a sufficiently large prime power then
-recovers the original count of satisfying assignments. These are local
-algebraic simplifications within the cited construction and preserve
-its leading asymptotic rate. The aim is to make clear why recovery is
-exact and which arithmetic operations are valid.
+The central question here is how to recover an exact count after the
+proof has split the variables into small groups. We collect repeated
+terms into a weighted sum that can still be evaluated group by group.
+We then ask how many evaluation points this requires, which divisions
+are legitimate, and how the choice of groups affects the running time.
 
-Other proofs and expositions now give complementary routes to the result.
-The focus here is the recovery arithmetic in the OpenAI--Kintali spectral
-argument.
-
-\paragraph{Status (10 December 2026).}
-The cited refutations are unrefereed manuscripts. OpenAI describes its
-release as ``raw research data''~\cite{openai-release}. This note
-reconstructs the written spectral argument. It does not independently
-certify an ETH refutation or audit the upstream formal artifacts.
-The local proof variants here are also unrefereed.
+\paragraph{Status (15 December 2026).}
+This is an unrefereed exposition with proof variants. OpenAI describes
+its released manuscripts as ``raw research data''~\cite{openai-release}.
+We follow the written argument. We have not audited the accompanying
+formal proofs.
 
 \section{Purpose and proof plan}\label{sec:purpose}
-OpenAI's counting algorithm \cite{openai} and Kintali's simplified
-decision proof \cite{kintali} turn a globally coupled sum over Boolean
-assignments into sums over small groups. A polynomial deformation makes
+This note is an exposition of the spectral counting argument of
+OpenAI~\cite{openai} and Kintali's proof of the corresponding
+decision result~\cite{kintali}. Appendix~\ref{app:checks} compares
+the argument with the source proofs and describes the finite checks.
+
+\subsection*{Exact counting by spectral interpolation for sparse 3-CNF formulas}
+We improve the running-time bound for spectral interpolation by reducing
+the information that groups of variables need to share. For the padded
+interval construction we prove a matching bound in a restricted model
+of polynomial recovery.
+
+The starting idea is to turn a sum over all Boolean assignments into
+sums over small groups. A polynomial deformation makes
 this separation possible at selected interpolation nodes. Recovering the
 original count requires several Taylor coefficients at each node, and
 computing those coefficients must preserve the separation.
 
-
-
-This note concerns that recovery step. We replace a sum over a support
-and all its subsets by a single weighted subset sum,
+Write $N$ for the number of variables in a sparse formula and $q$
+for the largest Taylor order needed at one node. Subbarao's aggregation~\cite[Corollary~11.2]{subbarao}
+changes the number of subset choices in recovery as follows.
 \begin{equation}\label{eq:saving}
  \sum_{u=0}^{\min(q,N)}2^u\binom Nu
  \quad\longrightarrow\quad
- \sum_{u=0}^{\min(q,N)}\binom Nu,
+ M_q=\sum_{u=0}^{\min(q,N)}\binom Nu.
 \end{equation}
-up to polynomial factors. A second simplification carries out the
-fixed-parameter calculation in one residue ring, avoiding rational
-coefficient-growth estimates. Both changes use standard algebra. Their
-value here is a shorter derivation and an explicit account of the
-algorithm's information and arithmetic costs.
+Proposition~\ref{prop:queries} shows that even adaptive shared linear
+queries require $M_q$ calls in the worst case. The SAT algorithm has
+extra structure that this model leaves unrestricted. Its group sums avoid explicitly
+listing all $2^N$ assignments at any given evaluation point.
 
 \paragraph{Other proofs and expositions.}
 Anthropic's separate proof~\cite{anthropic} uses recursive tensor
 contraction. Mazor and Pass~\cite{mazor-pass} give an elementary
-alternative based on geographic information retrieval. O'Donnell's
-AI-generated exposition~\cite{odonnell} discusses the OpenAI proof,
+alternative based on geographic information retrieval. Their Theorem~1
+treats counting with at most three occurrences per variable. Their
+explicit bound in Remark~9 has the same
+$O(N(\log\log N)^2/\sqrt{\log N})$ exponent order as
+Appendix~\ref{app:rate} on this class. A bound on the average
+number of occurrences alone would allow high-degree variables. O'Donnell's
+exposition~\cite{odonnell} discusses the OpenAI proof,
 emphasizing parity approximation and a matrix formulation.
 Here we retain OpenAI and Kintali's spectral construction and fixed-rate
 formulation. Dias and Lima~\cite{dias-lima} explain the distinction
 between asymptotic savings and usable algorithms by examining the
-constants and crossover sizes in OpenAI's bounds. Recent consequences
+constants and crossover sizes in OpenAI's bounds. Their treewidth
+barrier (Theorem~8.1) applies to every DP-type scheme in their
+clause-product cost model. Appendix~\ref{app:forest} distinguishes full-array charges
+from those computed on the formula itself. Recent consequences
 include deterministic simulations of nondeterministic computation
 \cite{strassle-subercaseaux} and parameterized algorithms under explicit
 SAT and counting premises~\cite{kundu-et-al}. Those consequences use
 results beyond the fixed-rate decision statement reconstructed here.
 
 \Needspace{8\baselineskip}
-The original theorem is much broader than this note's contribution.
-The cited proofs give the following decision formulation, which we
-reconstruct here.
-\begin{theorem}[OpenAI; fixed-rate formulation of Kintali]
+We reconstruct the following decision formulation of the cited result.
+\begin{theorem}[OpenAI, fixed-rate formulation of Kintali]
 \label{thm:decision}
 For every fixed $\varepsilon>0$, there are positive constants
 $C_\varepsilon,c_\varepsilon$ and a deterministic algorithm deciding
@@ -143,20 +155,94 @@ $C_\varepsilon,c_\varepsilon$ and a deterministic algorithm deciding
 \]
 bit operations.
 \end{theorem}
-The algorithm and its constants may depend on $\varepsilon$, which is
-fixed before the input is given. This suffices to contradict ETH in its
-positive-rate formulation~\cite[p.~368, Theorem 1]{ip}. We do not optimize an input-dependent rate
-or claim priority for the theorem. In particular, the local saving in
-\eqref{eq:saving} does not improve the leading $O(\log s/s)$ rate of the
-fixed-parameter analysis below.
+The algorithm and its constants may depend on $\varepsilon$, fixed
+before the input is given. This suffices to contradict ETH in its
+positive-rate formulation~\cite[p.~368, Theorem 1]{ip}.
 
-The proof has three parts. Appendix~\ref{app:design} constructs the
-deformation, following the cited spectral argument. Sections~\ref{sec:recovery}--\ref{sec:group}
-recover its Taylor data by the one-subset identity. Sections~\ref{sec:ring}--\ref{sec:decision}
-turn those data into a bit algorithm and apply ordinary decision
-sparsification. Sparsification \cite{ipz} is the only SAT-complexity
-theorem whose proof is not reproduced. This is a reconstruction of the
-written argument, not a verification of either source's formal artifacts.
+\paragraph{Dependencies.}
+Sections~\ref{sec:recovery}--\ref{sec:ring} and
+Appendix~\ref{app:design} supply the identities, arithmetic and
+construction used in Proposition~\ref{prop:sparse}.
+Section~\ref{sec:decision} then applies decision
+sparsification~\cite[Corollary~1]{ipz} to prove Theorem~\ref{thm:decision}.
+This derivation uses neither the claimed ETH conclusion as a premise
+nor the sharper estimates in Appendices~B--D. It makes no assertion
+about the verification status of other proofs.
+
+\paragraph{Scope of the comparison.}
+At Kintali's array budget $s^{2s^4}$, the subset identity alone
+changes a lower-order term. Choosing different spectral parameters
+reduces the bound for at most three occurrences per variable from
+$O(\log s/s)$ to $O((\log s)^{3/2}/s^2)$
+(Appendices~\ref{app:design} and~\ref{app:rate}).
+Theorem~\ref{thm:improved} reduces the leading coefficient by
+using fewer measurements and deforming fewer occurrences.
+Corollary~\ref{cor:bands} further reduces the order to
+$O_B((\ln s)/s^2)$ by changing the polynomial on successive
+intervals of Walsh weights.
+
+For fixed clause density, the uniform schedule in
+Appendix~\ref{app:rate} gives the same order of exponent as OpenAI's
+rational interpolation argument,
+$O_B(N(\log\log N)^2/\sqrt{\log N})$. The interval construction saves a factor
+of order $\sqrt{\log\log N}$ in this estimate. Their separate
+tensor-contraction argument gives $O_B(N/\sqrt{\log N})$
+\cite[Theorem~1.1 and Appendix~D]{openai}.
+
+Kominers~\cite[Lemma~6 and Sections~4.2--5]{kominers} gives a cyclic
+placement for bounded occurrences and explicitly splits each exceptional
+vector across at most two groups.
+
+\paragraph{Recovery and related lower bounds.}
+Subbarao~\cite[Theorem~11.1 and Corollary~11.2]{subbarao} already gives
+the weights, group factorization and call count in \eqref{eq:saving}.
+The question in Proposition~\ref{prop:queries} is whether fewer calls
+can suffice when each query acts on every member of an arbitrary
+family $(p_x)_x$. Proposition~\ref{prop:integer-thinning} instead uses
+the joint degree of a clause product to interpolate signed measurements
+while preserving group separation.
+
+Ding studies the degree needed with one shared measurement matrix
+on a Boolean cube~\cite[Theorems~A--C]{ding1} and proves exact
+binary-alphabet ranks at degrees $0$ and $Q-2$ for paired
+recovery~\cite[Theorem~1]{ding3}. At both binary endpoints, a direct sum
+over swap orbits strictly increases the common rank for $Q\ge2$.
+Here a measurement reads a single
+source group and may change with the node. Theorem~\ref{thm:faces}
+bounds the ranks for a restricted family of matrices within swap
+orbits. Its lower bound requires a fixed residual matrix $I-K$.
+Ding's Theorem~A separates intervals by measuring whole Walsh
+layers. We instead measure the boundary between adjacent layers on
+each face. This retains the orbits but leaves the fixed residual
+model. Adapting the layer deletion itself gives the same
+asymptotic order here, with a larger elementary allowance for
+measurements (Section~\ref{sec:bands}). Ding also allows node-dependent groups and proves a mismatch
+rank inequality and a visit bound for specified routines
+\cite[Theorems~3--4]{ding2}. On his graph family, with balanced
+groups, polynomial array size and three explicit visit assumptions,
+Theorem~6 there gives a log-cost lower bound of
+$\Omega(N\log\log N/\sqrt{\log N})$.
+
+The closest cost comparison is Ding's bound~\cite[Eq.~(F.A4)]{ding5}.
+Under his placement assumptions the logarithm of the visit count
+is $\Omega(N(\log\log N)^2/\sqrt{\log N})$ for routines enumerating
+Taylor pairs, attainable summaries and assignments of a largest group. Our integer
+interpolation samples a simplex that may include unattainable values
+and omit attainable ones. For example, a measurement $5x$ on one bit
+takes values $0,5$, whereas a linear polynomial in that measurement
+can be recovered from its values at $0,1$. A rank charge still matters.
+For $M-u\ge k$, the simplex in \eqref{eq:degree-cost} contains
+$\{0,1\}^k$, so its size is at least $2^k$. The rank arguments
+can therefore constrain enumeration even where the hypothesis of
+visiting every reachable tuple fails. Proposition~\ref{prop:fullarray}
+uses the determinant argument directly.
+Proposition~\ref{prop:actual} applies it to selected occurrences
+with a sum of row degrees and a charge for the joint simplex.
+
+Ding's other analyses concern representations of the final output
+\cite{ding4}, information retained at finite precision~\cite{ding6,ding7}
+and the tensor-contraction time bounds~\cite{ding8}. The estimates
+below concern the intermediate interpolation step.
 
 \paragraph{Conventions.}
 Write $[N]=\{1,\ldots,N\}$. A Boolean vector is also identified with its
@@ -172,7 +258,10 @@ reading and preprocessing them.
 The starting identity is OpenAI's Boolean-differences recovery
 \cite[Lemma 3.3 and Eq.~(3.14)]{openai}, also used in
 Kintali's Proposition~2.1~\cite{kintali}. We regroup its two subset
-indices and give the resulting identity over an arbitrary commutative ring.
+indices as in Subbarao~\cite[Section~11]{subbarao}. In his
+Eq.~(38) substitute $w=-y$ and multiply by $y^{|U|}$. Truncation
+at $q-|U|$ then becomes truncation at $q$ in the shifted expression,
+and the final evaluation at $w=-1$ becomes evaluation at $y=1$.
 
 Let $\A$ be any commutative ring with identity. For a polynomial in $y$,
 $\trunc{f(y)}q$ denotes its terms of degrees zero through $q$. Equivalently,
@@ -180,7 +269,7 @@ it is the distinguished degree-at-most-$q$ representative modulo
 $y^{q+1}$. This convention matters when the representative is evaluated
 at $y=1$.
 
-\begin{lemma}[One-subset recovery]\label{lem:thin}
+\begin{lemma}[One-subset recovery, Subbarao]\label{lem:thin}
 For each $x\in\{0,1\}^N$, let
 $p_x(X_1,\ldots,X_N)\in\A[X_1,\ldots,X_N]$ have total degree at most
 $q\ge0$. The dependence of $p_x$ on $x$ is unrestricted. Define
@@ -196,34 +285,13 @@ Then
 \end{equation}
 \end{lemma}
 \begin{proof}
-For each fixed assignment $x$, use the multilinear representative of
-$p_x$ on the Boolean cube. Reducing positive powers of each variable
-to its first power keeps its values on that cube and preserves the
-degree bound. Write this representative as $\sum_E a_{x,E}X_E$, where
-$X_E=\prod_{i\in E}X_i$ and $|E|\le q$.
-
-Consider the full subset sum
-\[
- B_x(y)=\sum_{U\subseteq\supp x}
- y^{|U|}(1-y)^{|x|-|U|}p_x(\one_U).
-\]
-For the monomial $X_E$, this sum is zero if $E\not\subseteq\supp x$.
-Otherwise it is
-\[
- y^{|E|}\sum_{V\subseteq\supp x\setminus E}
- y^{|V|}(1-y)^{|x|-|E|-|V|}=y^{|E|}.
-\]
-Thus $B_x(y)=\sum_E a_{x,E}x_Ey^{|E|}$, has degree at most $q$, and
-satisfies $B_x(1)=p_x(x)$. Terms indexed by $|U|>q$ have no coefficient
-of degree at most $q$. Truncating after removing those terms therefore
-still gives $B_x$. Summing over $x$ proves the lemma.
+For fixed $x$, reduce to multilinear monomials on the cube.
+In the full sum over $U\subseteq\supp x$, a monomial $X_E$ contributes
+$x_Ey^{|E|}$ by the binomial theorem on $\supp x\setminus E$ when
+$E\subseteq\supp x$, and zero otherwise. The result has degree at
+most $q$. Omitting $|U|>q$ changes no retained coefficient.
+Evaluation at one now gives the claim over any such ring.
 \end{proof}
-
-For real $0\le y\le1$, the weights describe independently retaining each
-element of $\supp x$ with probability $y$. That interpretation explains
-the identity, but the proof uses only polynomial algebra and is valid
-over rings with zero divisors as well. No random choices are part of
-the algorithm.
 
 \subsection{The weights that merge the two loops}
 Define the integer weights
@@ -246,7 +314,14 @@ For fixed $x\supseteq U$, collecting all occurrences of this $U$ gives
  \sum_{\substack{U\subseteq E\subseteq\supp x\\|E|\le q}}
  (-1)^{|E|-|U|}=w_{q-|U|}(|x|-|U|).
 \]
-This is the precise regrouping behind \eqref{eq:saving}.
+This is the regrouping behind \eqref{eq:saving}. It is also a Boolean
+case of interpolation on lower sets~\cite{dyn-floater}. On the active
+coordinates of $x$, use the lower set of binary indices of weight at
+most $q$. The block below $U$ allows arbitrary bits on $U$ and fixes
+the remaining bits to zero. At the all-ones point its tensor interpolant
+returns $p_x(\one_U)$. The alternating block coefficient of Dyn and
+Floater sums over precisely the supersets $E$ above.
+
 The weights themselves need only polynomial work. For $b\ge1$,
 $w_k(b)=0$ when $k\ge b$, and otherwise
 $w_k(b)=(-1)^k\binom{b-1}k$. Also $w_k(0)=1$.
@@ -255,42 +330,93 @@ adjacent partial binomial sums.
 The generating variable $y$ will let us use these weights without
 coupling the variable groups through their total Hamming weight.
 
-\paragraph{A two-variable example.}
-Fix $x=(1,1)$ and write $p_x(X)=a+bX_1+cX_2$, with $q=1$.
-The three retained subsets give
-\[
- \trunc{a(1-y)^2+(a+b)y(1-y)+(a+c)y(1-y)}1
- =a+(b+c)y.
-\]
-At $y=1$ this is $p_x(x)$. In the weighted form it reads
-$-a+(a+b)+(a+c)=a+b+c$. Evaluating the untruncated three-term
-expression at $1$ would instead give zero. Evaluation at $1$ is performed
-after selecting the representative. It is not an operation on the
-quotient ring $\A[y]/(y^{q+1})$ itself.
+\subsection{How many common evaluations are needed?}
+One query at $b\in\A^N$ returns the entire vector $(p_x(b))_x$.
+More generally a shared linear query chooses one $\A$-linear
+functional $\lambda$ on the polynomials of degree at most $q$ and
+returns $(\lambda(p_x))_x$. It may depend on earlier answers.
+Only the number of queries is charged.
+
+\begin{proposition}[Shared linear queries]\label{prop:queries}
+Over any nonzero commutative ring with identity, the deterministic
+worst-case query complexity of computing $\sum_x p_x(x)$ for the
+families of Lemma~\ref{lem:thin} is exactly $M_q$ in either model. Over a finite
+ring, the same worst-case cap is necessary for randomized algorithms
+with success probability greater than $1/2$ on every input.
+Both conclusions hold over $\A=\mathcal R[z]/(z^{q+1})$ even with
+the promise $\deg_X[z^j]p_x\le j$ for $0\le j\le q$.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:thin} supplies the $M_q$ points $\one_U$.
+For the converse, take any list of fewer linear queries. Form the matrix
+of their values on the $M_q$ multilinear monomials $X_E$,
+$|E|\le q$. Its kernel contains a nonzero vector even over a ring
+with zero divisors. Indeed, take a largest square submatrix with
+nonzero determinant, allowing the empty determinant $1$. There is
+a spare column. Adjoin it and take the vector of signed maximal
+minors of the resulting rectangle, extended by zero on all other
+columns. One coordinate is the original nonzero determinant up
+to sign. The dot product with any row vanishes by cofactor expansion,
+using a repeated row or maximality.
+
+The resulting nonzero polynomial $f$ satisfies $\lambda(f)=0$ for every query on this list.
+Some $f(x_*)$ on the Boolean cube is nonzero, since the matrix
+$(\one_{E\subseteq U})_{U,E}$ for $|U|,|E|\le q$ is unit lower triangular
+in size order. On the all-zero transcript set $p_{x_*}=f$ and all
+other polynomials to zero. This preserves every answer and hence the
+adaptive sequence of queries, but changes the desired sum.
+For the promised families over the truncated ring, use constant terms
+of the query matrix to construct $f$ over $\mathcal R$ and put
+$p_{x_*}=z^q f$. Indeed $\lambda(z^q f)=z^q\lambda(f)$, so only
+the constant coefficient of $\lambda(f)$ matters. The target changes
+by the nonzero element $z^q f(x_*)$.
+
+For a finite ring, draw the family uniformly from the additive group
+of multilinear families of degree at most $q$, imposing the coefficient
+promise when applicable. Fix the algorithm's coins. Conditional on any
+transcript shorter than $M_q$, the possible families are uniform on
+a coset of the kernel of the corresponding linear map. Indeed,
+the answers determine the successive queries. The target is additive
+and its image on this kernel has at least two elements by the preceding
+construction. It is therefore uniform on a coset of size at least two.
+Hence an algorithm always using fewer than $M_q$ queries succeeds
+with probability at most $1/2$ under this input distribution, even
+after averaging over coins.
+\end{proof}
+
+Over $\mathbb F_p$ or $(\Z/p^e\Z)[z]/(z^{q+1})$ every nontrivial
+additive subgroup has size at least $p$ for prime $p$. The same argument
+bounds success on the uniform input by $1/p$ whenever fewer than $M_q$
+queries are always used. For success $1-\delta$ on every input the
+worst-case expected number is at least
+$(1-\delta/(1-1/p))M_q$, by separating transcripts of length at least
+$M_q$. These bounds allow arbitrary computation between queries.
+They do not apply to algorithms that inspect the formula or use
+additional relations among the $p_x$.
 
 \section{Preserving the separation into groups}\label{sec:group}
-\subsection{The inherited deformation interface}
-Let $F$ have $N$ declared variables and width at most three, with each
-variable occurring in at most three clauses. Delete tautological clauses,
-repeated literals within a clause and duplicate clauses. An empty clause
-gives count zero. If $N=0$, evaluate the remaining constant formula
-directly. Otherwise retain all declared variables and add a dummy factor
-equal to one, with scope $\{v\}$, for every unused variable $v$.
-Let $I_e$ be the nonempty scope of factor $e$. Then
+\subsection{The deformation and its local data}
+Let $F$ have $N$ declared variables and width at most three. Delete
+tautologies, repeated literals within a clause and duplicate clauses.
+An empty clause gives count zero. If $N=0$, evaluate the remaining
+constant formula directly. Otherwise retain all variables, including
+unused ones. Write $I_e$ for the variables in clause $e$. Fix a positive
+integer $B$ bounding the incidence density as follows.
 \begin{equation}\label{eq:incidences}
- |I_e|\le3,\qquad \#\{e:v\in I_e\}\le3,\qquad
- N\le M:=\sum_e|I_e|\le3N.
+ |I_e|\le3,\qquad M:=\sum_e|I_e|\le3BN .
 \end{equation}
+We can take $B=1$ when every variable occurs at most three times.
+The converse need not hold, since the incidence bound permits individual variables of high degree.
 For a clause put
 \[
  \Phi_e((X_v)_{v\in I_e})=1-\prod_{v\in I_e}(1-\ell_{e,v}(X_v)),
 \]
 where $\ell_{e,v}(X_v)$ is $X_v$ or $1-X_v$ according to its literal's
-sign. Dummy factors are $\Phi_e=1$. Thus
+sign. Thus
 $\#F=\sum_x\prod_e\Phi_e((x_v)_{v\in I_e})$.
 
-Fix positive integers $r,Q,R,D$, with $r\ge2$, and a positive rational
-$\tau$. Suppose rational polynomial forms $L_{e,v}(T;X)$ are supplied,
+Fix positive integers $r,Q,R$, with $r\ge2$, and a positive rational
+$\tau$. Write $L=r^Q$ and $D=L^2$. Suppose rational polynomial forms $L_{e,v}(T;X)$ are supplied,
 homogeneous and linear in $X$, such that
 \begin{equation}\label{eq:forms}
  L_{e,v}(0;X)=X_v,\qquad \deg_T L_{e,v}\le R.
@@ -298,11 +424,12 @@ homogeneous and linear in $X$, such that
 At every integer node $t\in[Q]$ the supplied data satisfy the following conditions.
 \begin{enumerate}
 \item The variables are partitioned into $r$ groups $S_{t,g}$, possibly
-empty, each of size at most $2N/r$.
+empty, each of size at most $\lceil N/r\rceil$.
 \item Each factor $e$ has one assigned group $\sigma_t(e)$.
-\item There are at most $2\tau N$ integer linear measurements in total.
-Each measurement is supported in one group and its coefficient $\ell_1$
-norm is at most $D$.
+\item There are at most $2B\tau N$ integer linear measurements, each
+supported in one group with coefficient $\ell_1$ norm at most $2^{Q-1}$.
+In addition, at most $9L$ individual variables may be measured
+separately, each in the group containing that variable.
 \item Each $L_{e,v}(t;X)$ is an explicitly supplied rational linear
 combination of variables in $S_{t,\sigma_t(e)}$ and of the measurements.
 The same assigned group works for all inputs of factor $e$.
@@ -314,9 +441,13 @@ explains the recovery algorithm from this interface.
 Define the counting polynomial and recovery order by
 \begin{equation}\label{eq:H}
  H(T)=\sum_{x\in\{0,1\}^N}\prod_e\Phi_e((L_{e,v}(T;x))_{v\in I_e}),
- \qquad q=\lfloor3NR/Q\rfloor,\quad J=q+1.
+ \qquad q=\lfloor MR/Q\rfloor,\quad J=q+1.
 \end{equation}
-We have $H(0)=\#F$, $\deg H\le MR\le3NR$, and $QJ>3NR$.
+We have $H(0)=\#F$, $\deg H\le MR$, and $QJ>MR$.
+In Appendix~\ref{app:design} the forms for heavy variables are constant
+in $T$. If $M_L$ incidences involve light variables, we can replace
+$MR$ by $M_L(R-1)$ in the order choice. We keep the looser bound
+for comparison.
 Consequently the first $J$ coefficients of $H(t+z)$ at every $t\in[Q]$
 determine $H$. These truncated Taylor expansions will also be called
 jets. Computing them is the main use of Lemma~\ref{lem:thin}.
@@ -343,7 +474,11 @@ Fix a retained subset $U$. Its corrections
 $\Delta L_{e,v}(z;\one_U)$ are independent of $x$. Write $x_g$ for the
 restriction of $x$ to $S_{t,g}$ and $C_{t,g}x_g$ for that group's
 measurement vector. Enumerate all integer tuples $\mu=(\mu_g)_g$ in
-the measurements' ranges. There are at most $(2D+1)^{2\tau N}$ tuples.
+the measurements' ranges. A signed integer row on Boolean variables
+takes values between the sum of its negative entries and the sum of
+its positive entries. This gives at most $2^{Q-1}+1\le2^Q$ integers
+per row and two per separately measured bit, for at most
+$2^{2B\tau NQ+9L}$ tuples.
 For fixed $\mu$, the node representation replaces every base form by
 a function of $x_{\sigma_t(e)}$ and $\mu$. Let
 $A_{t,g,U}(x_g;\mu,z)$ be the product of the corrected factors assigned
@@ -372,13 +507,22 @@ representative in $y$ and set $y=1$. Lemma~\ref{lem:thin} returns all
 $J$ Taylor coefficients at $t$. Thus carrying a polynomial in $y$
 removes the second subset loop while retaining group separation.
 
+For the same reason one may apply the thinning identity only to the
+variables that occur in the corrections $\Delta L_{e,v}$. For each
+fixed assignment of the other bits, thin the remaining coordinates
+and then sum over the fixed bits within their groups. In
+\eqref{eq:group} the exponents then count only the active coordinates.
+In particular, if $N_L$ distinct light variables occur, the construction
+needs at most $\sum_{u\le\min(q,N_L)}\binom{N_L}{u}$ subsets. Heavy
+bits still enter through the measurements.
+
 \begin{proposition}[Recovery cost]\label{prop:cost}
 For the supplied fixed-parameter data above, the Taylor data and $H(0)$
 can be recovered with
 \begin{equation}\label{eq:cost}
  \poly(N+1)
  \left(\sum_{u=0}^{\min(q,N)}\binom Nu\right)
- (2D+1)^{2\tau N}2^{2N/r}
+ 2^{2B\tau N Q+9L+N/r}
 \end{equation}
 coefficient-ring operations. One may use $\Q$, or a residue ring in
 which every supplied rational denominator and every nonzero node
@@ -387,7 +531,7 @@ parameters.
 \end{proposition}
 \begin{proof}
 For each $U,\mu$, scan each group's assignments separately. Their total
-number is at most $r2^{2N/r}$, rather than $2^N$. All factors,
+number is at most $r2^{\lceil N/r\rceil}\le 2r2^{N/r}$. All factors,
 measurement constraints and coefficient arrays have polynomial size.
 The bivariate arrays have at most $J(q+1)=O(N^2)$ entries for fixed
 parameters. Even naive multiplication takes polynomial work. There are
@@ -398,18 +542,18 @@ This proposition counts ring operations. It alone does not bound the bit
 length of arbitrary supplied rational coefficients. The explicit fixed
 construction in the appendix supplies the additional arithmetic control.
 
+\input{source/components/newton.tex}
+
 \section{Exact arithmetic in one prime-power ring}\label{sec:ring}
-For the construction in Appendix~\ref{app:design}, the prime factors of
-all base rational denominators lie in a fixed finite set
-$\mathcal P_s$, independent of $N$. Include the denominators of the
-node representations in this set. Choose once a prime
-$p>\max(Q,2)$ outside $\mathcal P_s$, and perform the arithmetic in
+For the construction in Appendix~\ref{app:design}, every prime
+factor of a base denominator is at most $Q$. Fix any prime $p>Q$
+and use
 \begin{equation}\label{eq:ring}
- \mathcal R_N=\Z/p^{N+1}\Z.
+ \mathcal R_N=\Z/p^e\Z,\qquad e=\min\{i\ge1:p^i>2^N\}.
 \end{equation}
-Every base denominator is invertible in this ring. Measurement
-constraints in \eqref{eq:group} are still tested as integer equalities,
-before coefficient arithmetic is reduced modulo $p^{N+1}$.
+Every base denominator and every nonzero difference of nodes is
+invertible. Measurement constraints in \eqref{eq:group} are tested
+as integer equalities before reducing coefficients.
 
 \begin{lemma}[Hermite recovery without factorial division]\label{lem:hermite}
 Let $\mathcal R$ be a commutative ring and let $t_1,\ldots,t_Q$ have
@@ -439,21 +583,23 @@ polynomial $\prod_t(T-t)^J$, of degree $QJ$, so must be zero. The
 displayed construction has polynomial-size arrays and proves the cost.
 \end{proof}
 
-The Taylor coefficients here, also called Hasse coefficients, are the
-coefficients of $z^j$ in $H(t+z)$. No division by $j!$ occurs. This distinction allows
-$J\ge p$, where ordinary derivatives would lose information in
-characteristic $p$. The required node differences are units in
-\eqref{eq:ring} because their absolute values are less than $p$.
+The coefficients of $z^j$ in $H(t+z)$ are also called Hasse
+coefficients. A length-$J$ jet uses $0\le j<J$. At $J=p$ all
+required factorials are still units. For $J>p$, ordinary derivatives
+can lose information because $p!$ is a nonunit. For example,
+$p^{e-1}z^p$ has all ordinary derivatives zero at zero modulo $p^e$
+but is visible in a length-$(p+1)$ jet. The lemma requires no
+factorial division.
 
 Reducing the rational construction into $\mathcal R_N$ and applying
-Lemma~\ref{lem:hermite} gives $H(0)=\#F$ modulo $p^{N+1}$. Since
+Lemma~\ref{lem:hermite} gives $H(0)=\#F$ modulo $p^e$. Since
 \begin{equation}\label{eq:countbound}
- 0\le\#F\le2^N<p^{N+1},
+ 0\le\#F\le2^N<p^e,
 \end{equation}
-its canonical residue is the exact integer count. In particular it is
-nonzero exactly when $F$ is satisfiable. A single fixed field
-$\mathbb F_p$ would not suffice because a positive count divisible by $p$
-would disappear. The growing prime power avoids this issue.
+the canonical residue is the exact integer count. A single fixed
+field could lose a positive count divisible by its characteristic.
+Alternatively the modulus $Q!\,2^N+1$ exceeds the count and is coprime
+to every integer from $1$ to $Q$. It dispenses with finding a prime.
 
 \paragraph{Bit and storage costs.}
 For fixed parameters, $p$ is fixed and each residue uses $O_p(N+1)$ bits.
@@ -467,123 +613,277 @@ preprocessing absorbed into the parameter-dependent constant. Thus
 factor for this explicit construction.
 
 \section{Parameters and the decision theorem}\label{sec:decision}
-Use the fixed parameters of Kintali's exposition,
+For each integer $s\ge64$ choose
 \begin{equation}\label{eq:parameters}
- r=s,\quad Q=s^4,\quad R=s^3,\quad
- \tau=s^{-6},\quad D=s^{2s^4},\qquad s\ge64.
+ r=s^2,\quad Q=\lfloor s^4/2\rfloor,\quad
+ R=\left\lceil\sqrt{2Q\ln(26s^6)}\right\rceil,\quad
+ \tau=s^{-6},\quad D=r^{2Q}.
 \end{equation}
-Appendix~\ref{app:design} supplies the required data when
-$N\ge N_0(s)=\max(12D^2,2Qr^2)$. Smaller inputs are handled by exhaustive
-search. Their cost is bounded by a constant depending on $s$.
-Now $q=\lfloor3N/s\rfloor$. Writing
-$\Htwo(a)=-a\log_2a-(1-a)\log_2(1-a)$, the elementary entropy bound gives
-\[
- \sum_{u=0}^{q}\binom Nu\le(N+1)2^{N\Htwo(3/s)}.
-\]
-Table~\ref{tab:costs} shows the resulting exponential costs.
+Then $R\ge32$ and $Q\ge6R$. Indeed $\ln(26s^6)\le s$ at $64$ and
+thereafter by differentiation, while $Q\ge s^4/3$. Thus
+$R/Q\le\sqrt{6/s^3}+3/s^4<1/6$. The array dimension is at most
+$s^{2s^4}$, with equality for even $s$.
+
+\begin{proposition}[Sparse counting]\label{prop:sparse}
+Fix $B$ and choose $s$ sufficiently large that $3BR/Q\le1/2$.
+For the formulas in \eqref{eq:incidences} the exact count is computable
+deterministically in polynomial space and time bounded by
+\begin{equation}\label{eq:rate}
+ \poly_{s,B}(N+m+1)2^{a_s(B)N},\quad
+ a_s(B)=\Htwo(3BR/Q)+1/r+2B\tau Q
+ =O_B\big((\log s)^{3/2}/s^2\big),
+\end{equation}
+where $\Htwo(x)=-x\log_2 x-(1-x)\log_2(1-x)$ with $0\log_2 0=0$.
+\end{proposition}
+\begin{proof}
+Appendix~\ref{app:design} supplies the data for $N\ge D$.
+For $N<D$, exhaustive search costs at most a fixed factor $2^D$
+times a polynomial. In \eqref{eq:cost} the term $2^{9L}$ is fixed.
+Since $q\le3BNR/Q$, the elementary entropy bound gives
+$\sum_{u=0}^q\binom Nu\le(N+1)2^{N\Htwo(3BR/Q)}$.
+The other two contributions are the group scan and the measurement
+tuples. Finally $R/Q=O(\sqrt{\log s}/s^2)$ and
+$\Htwo(x)=O(x\log(1/x))$ near zero. The space and bit costs follow
+from Section~\ref{sec:ring}.
+\end{proof}
+
+\paragraph{Comparison at the same array dimension.}
+Kintali's choice $r=s$, $Q=s^4$, $R=s^3$, $\tau=s^{-6}$ gives
+the rate in \cite[Eq.~(4.2)]{kintali}. With just the subset saving
+\eqref{eq:saving}, the term $5/s$ there becomes $2/s$, removing the
+factor at most $2^{3N/s}$ for the inner loop. Table~\ref{tab:costs}
+separates this saving from the larger effect of changing the spectral
+parameters and tightening the group and measurement bounds.
 \begin{table}[ht]
 \centering\small
-\begin{tabular}{@{}p{0.44\textwidth}p{0.45\textwidth}@{}}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-Enumeration & Contribution to the rate per variable\\
+Contribution at $s=64$ & Kintali & One subset & \eqref{eq:rate} \\
 \midrule
-One subset $U$, $|U|\le q$ & $\Htwo(3/s)$\\[3pt]
-Measurement values & $2s^{-6}\log_2(2s^{2s^4}+1)$\\[3pt]
-Assignments in one group & $2/s$\\
+Subsets & 0.31984586 & 0.27297086 & 0.06569104\\
+Group assignments & 0.03125000 & 0.03125000 & 0.00024414\\
+Measurements & 0.00585938 & 0.00585938 & 0.00024414\\
+\midrule
+Total & 0.35695523 & 0.31008023 & 0.06617932\\
 \bottomrule
 \end{tabular}
-\caption{The rates add because these enumerations are nested. All
-remaining work contributes a polynomial factor for fixed $s$.}
+\caption{Exponent bounds per variable for at most three occurrences.
+Entries are rounded separately. In all columns $D=2^{201326592}$.
+The last column uses $Q=8{,}388{,}608$ and $R=21{,}756$.}
 \label{tab:costs}
 \end{table}
-\begin{samepage}
-Consequently the bounded-occurrence engine has exact counting cost
-\begin{equation}\label{eq:rate}
- \poly_s(N+m+1)2^{a_sN},\qquad
- a_s=\Htwo(3/s)+\frac2s+
- 2s^{-6}\log_2(2s^{2s^4}+1)
- =O(\log s/s)\longrightarrow0.
+
+\subsection{Reducing the measurement and occurrence costs}
+
+A group can compute the contribution of its own variables directly.
+Only the remaining part of a linear form needs to be supplied by
+measurements. When a variable belongs to its clause's group at every
+node, we can leave that occurrence unchanged throughout the
+interpolation. A spanning forest helps us arrange this for many
+occurrences at once.
+
+\begin{theorem}[Sparse counting with local occurrences]\label{thm:improved}
+Let $s\ge64$, $r\ge2$, $1\le R\le Q/6$ be integers,
+$D=r^{2Q}$ and $N\ge Ds^{16}$. For \eqref{eq:incidences} put
+$C=2B$, $b_0=3B$. When every variable occurs at most three times,
+use $B=C=1$ and $b_0=0$ instead. Write
+\[
+ C_s=C+2(1+3B)/s^2,\quad \omega_s=4\sqrt B/s^5,\quad
+ \nu_s=(C_s+s^{-16})\beta .
+\]
+Here $\beta=\max_t k_t(K)/D$, where $k_t(K)$ counts the linear
+measurements needed at node $t$ for one full array with the matrix
+$K$ constructed in Theorem~\ref{thm:faces}.
+One can use the upper bound \eqref{eq:face-beta}, or for $R\ge2$
+the smaller of \eqref{eq:face-beta} and \eqref{eq:ratio-bound}.
+If $C_s R/Q\le1/2$, the exact count can be computed in deterministic
+polynomial space and $\poly(N+m+1)2^{\alpha N}$ bit operations with
+\begin{equation}\label{eq:forest-rate}
+ \alpha=\Htwo\left(\frac{C_s(R-1)}Q\right)+\frac1r+2\omega_s+\frac{b_0}{s^2}
+    +(C_s+\nu_s)\Htwo\left(\frac{\nu_s}{C_s+\nu_s}\right).
 \end{equation}
-\end{samepage}
-Kintali's Proposition 2.1 enumerates $U\subseteq E$ and its displayed
-rate in Eq.~(4.2) has $5/s$ in place of $2/s$. The difference is the
-upper bound $2^q\le2^{3N/s}$ for the removed inner loop. This improves
-a lower-order term while leaving the leading rate unchanged.
+Within this fixed residual family and fixed $B$, there are choices with $D\le s^{2s^4}$ for which,
+as $s\to\infty$ with $u=\ln s$,
+\begin{equation}\label{eq:two-term-rate}
+ \alpha=\frac{4\sqrt2\,C}{\ln 2}\frac{u^{3/2}}{s^2}
+     \left(1-\frac{3\ln u}{8u}+O_B(1/u)\right).
+\end{equation}
+\end{theorem}
 
-\subsection{From general 3-SAT to bounded occurrences}
-We state the external sparsification input in the form used here
-\cite[Corollary 1]{ipz}. For every fixed $\eta>0$, a deterministic
-algorithm writes a 3-CNF $F$ on $n$ declared variables as an OR of at most
-$2^{\eta n}$ formulas, each with at most $C_\eta n$ clauses, in
-$2^{\eta n}\poly_\eta(n+m+1)$ bit operations. The leaves retain the
-declared variables. Their satisfying-assignment sets need not be disjoint.
-Empty and malformed cases are handled by the usual direct preprocessing.
-The theorem assumes well-formed formulas.
+\begin{corollary}[Interpolation on Walsh intervals]\label{cor:bands}
+The time and space bounds of Theorem~\ref{thm:improved} hold also
+with $\beta=1/R$ or any upper bound on $\beta_{\rm bd}$ in
+Proposition~\ref{prop:bands}. For fixed $B$ this yields
+$\alpha=O_B((\ln s)/s^2)$ within $D\le s^{2s^4}$. A uniform
+polynomial-space algorithm counts satisfying assignments in
+$\poly(N+m+1)2^{O_B(N(\log\log N)^{3/2}/\sqrt{\log N})}$ bit operations.
+\end{corollary}
+\begin{proof}
+Use the same forest placement on each array and substitute
+$P(T)\zeta$ from Proposition~\ref{prop:bands} for the original
+deformation. Each slotted occurrence still has degree at most
+$R-1$ in $T$ and is linear in the symbols. At a node its base
+value uses local bits and integer measurements. Each positive-order
+correction is linear in the Boolean inputs, so the proof of
+\eqref{eq:forest-rate} applies unchanged. All divisions use units
+modulo $Q!\,2^N+1$. The intervals, residue masses and Walsh
+matrices can be formed exactly in polynomial time and space since
+$2^Q\le D\le N$ and the binomial sums have $O(Q)$ bits.
 
-For a variable with $d\ge2$ occurrences in a leaf, introduce $d$ copies,
-use one in each old occurrence, and add the implication cycle
-\[
- (\neg x_1\vee x_2)\wedge\cdots\wedge(\neg x_d\vee x_1).
-\]
-The cycle forces all copies to agree because a one propagates around it, and
-the all-zero assignment is also allowed. Each copy occurs once in an
-old clause and twice in the cycle. Variables with zero or one occurrence
-are retained. The resulting formula is equisatisfiable, has width at most
-three, and has
-\[
- N\le n+3C_\eta n=:B_\eta n
-\]
-declared variables and at most $4C_\eta n$ clauses. The transformation
-and its output encoding take polynomial time.
+Take $r=s^2$, $Q=\lfloor s^4/2\rfloor$, $R=\lceil\sqrt Q\rceil$.
+Then $R/Q$ and $1/R$ are $O(s^{-2})$, and each entropy term
+is $O_B((\ln s)/s^2)$. Use the largest power of two $s\ge64$
+with $s^{2s^4+16}\le N$, falling back on exhaustive search if none
+exists or $C_sR/Q>1/2$. These exceptions are bounded for fixed $B$.
+As in Appendix~\ref{app:rate}, $s=\Theta((\log N/\log\log N)^{1/4})$,
+which gives the stated exponent.
+\end{proof}
+
+\paragraph{Comparison with the fixed residual matrix.}
+For at most three occurrences per variable, the leading coefficient
+in \eqref{eq:two-term-rate} is smaller by a factor of $3\sqrt3$
+than in Proposition~\ref{prop:parity-cost}. Replacing measurement
+ranges by total degree accounts for $\sqrt3$. The spanning forest
+reduces the bound on the number of deformed occurrences from $3N$
+to $(1+o(1))N$, accounting for the remaining factor of three.
+
+Appendix~\ref{app:forest} proves the theorem and examines how much
+the placement can help. Theorem~\ref{thm:place-opt} and
+Corollary~\ref{cor:jointcost} give matching terms for this estimate
+when each array incurs its full measurement rank before the actual
+variables are substituted. Repeated symbols and unused slots may
+reduce the rank after substitution. The two-term comparison in
+\eqref{eq:two-term-rate} is confined to that matrix family.
+Proposition~\ref{prop:fullarray} treats the larger polynomial class.
+Proposition~\ref{prop:actual} allows the ranks to fall after
+substitution and still gives a matching order for the interval
+estimate with a common set of separate bits.
+
+\paragraph{Allowing the bits to change.}
+For arbitrary polynomial rows, Proposition~\ref{prop:rotating}
+shows how far the principal-minor inequalities alone go. They
+leave a logarithmic gap. For the interval construction we can
+do better. The same-face matrices are positive semidefinite,
+so even their occupied principal submatrices retain many
+independent columns. Theorem~\ref{thm:attain} proves a matching
+order for the dimension charge on attainable Boolean images,
+even when the separately revealed bits change. This concerns
+common queries for arbitrary polynomials of the indicated degrees.
+Counting a particular clause product may require fewer queries.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Placement at $s=64$ & $r$ & $Q$ & $R$ & Exponent\\
+\midrule
+Greedy & 4096 & 8,388,608 & 12,902 & 0.04457424\\
+Spanning forest & 4096 & 8,388,604 & 11,754 & 0.01640932\\
+Spanning forest & 1024 & 10,066,324 & 12,942 & 0.01597238\\
+Spanning forest & 1131 & 9,924,030 & 12,846 & 0.01596826\\
+\midrule
+Forest, intervals & 1131 & 9,924,030 & 3,877 & 0.00909377\\
+Forest, intervals & 2013 & 9,171,940 & 3,729 & 0.00899903\\
+\bottomrule
+\end{tabular}
+\caption{Exponent estimates for exact counting with at most three
+occurrences per variable, rounded to eight decimals. All rows use
+the degree and face rank bounds. All rows fit $D\le 2^{201326592}$ and apply for
+$N\ge2^{201326592}$. These choices need not minimize the bound at this value of $s$.}\label{tab:better}
+\end{table}
+
+For the first row of Table~\ref{tab:better}, keep the placement in
+Appendix~\ref{app:design} with at most $13N/D$ copies and no heavy
+bits. Use \eqref{eq:degree-cost} with $M\le3N$, $q\le3N(R-1)/Q$
+and $k\le13b_R^*N$. This gives \eqref{eq:forest-rate} with
+$C_s=3$, $\omega_s=b_0=0$ and $\nu_s=13b_R^*$. Rows two through four use
+Theorem~\ref{thm:improved} with $\beta$ bounded by $b_R^*$.
+The last two rows use
+Corollary~\ref{cor:bands} with \eqref{eq:bandbound}, uniformly over
+all orbit sizes. Comparing rows four and five holds $r,Q$ fixed
+and changes the interpolation rule and $R$. The forest requires $Ds^{16}\le N$. At $s=64$, reserving $96$ bits
+in $\log_2 D$ suffices. The second row reserves this space by using four fewer nodes.
+These numbers compare analytic bounds on a sparse counting step,
+before any sparsification loss. For instance, consider formulas in
+this class with every variable used. Then $m\le3N$ after simplification.
+At $N=2^{201326592}$ we have $\log_2(N+m)\le201326594$.
+The last row gives an exponential factor below $2^{0.009N}$ up to
+polynomial overhead. At the same size the tensor-contraction estimate
+analyzed by Dias and Lima~\cite[Proposition~4.1]{dias-lima} still
+charges at least $2^N$, since their necessary threshold for an
+improvement is $\log_2(N+m)>1.03\times10^9$ (approximately).
+This comparison concerns two upper-bound calculations. It gives
+neither a lower bound on execution time nor a practical crossover.
+
+\subsection{From sparse formulas to general 3-SAT}
+We use ordinary decision sparsification~\cite[Corollary 1]{ipz}.
+For every fixed $\eta>0$, a deterministic algorithm writes a 3-CNF
+on $n$ declared variables as an OR of at most $2^{\eta n}$ formulas,
+each with at most $C_\eta n$ clauses, in
+$2^{\eta n}\poly_\eta(n+m+1)$ bit operations. The leaves retain
+the declared variables. Their satisfying-assignment sets need not
+be disjoint.
 
 \begin{proof}[Proof of Theorem~\ref{thm:decision}]
 It suffices to treat positive rational $\varepsilon$, since a smaller
 rational target gives the assertion for any positive real target.
-Set $\eta=\varepsilon/2$, fix the corresponding constant $B_\eta$, and
-choose a fixed $s\ge64$ so large that $a_sB_\eta\le\varepsilon/2$.
-These choices are made before receiving the input. Handle $n=0$
-directly. Otherwise sparsify and apply the copy-cycle reduction to each leaf.
-Run the bounded-occurrence engine on each reduced leaf and accept if
-any count is positive. There are at most $2^{\eta n}$ leaves, so the
-total time, including preprocessing and construction, is
+Set $\eta=\varepsilon/2$, fix $B=\max(1,\lceil C_\eta\rceil)$,
+and choose $s\ge64$ so large that $3BR/Q\le1/2$ and
+$a_s(B)\le\varepsilon/2$. These choices precede the input.
+Handle $n=0$ directly. Otherwise sparsify. Each leaf has at most
+$3Bn$ incidences and is covered by Proposition~\ref{prop:sparse}
+with $N=n$, without copying variables. Accept if any count is positive.
+The time including preprocessing is at most
 \[
- \poly_\varepsilon(n+m+1)
- 2^{\eta n+a_sB_\eta n}
- \le \poly_\varepsilon(n+m+1)2^{\varepsilon n}.
+ \poly_\varepsilon(n+m+1)2^{(\eta+a_s(B))n}
+ \le\poly_\varepsilon(n+m+1)2^{\varepsilon n}.
 \]
-All choices are deterministic. The constants from small inputs and fixed
-preprocessing are absorbed into $C_\varepsilon$.
 \end{proof}
-Only the final OR uses decision rather than counting. Summing the leaf
-counts would generally double-count solutions. The full count-preserving
-sparsification and optimized counting theorem of the source are outside
-this note's scope.
+Only the final OR uses decision. Summing ordinary leaf counts can
+double-count solutions. With the disjoint modification of
+Lemma~A.1 in Dell et al.~\cite[Appendix A]{dell}, choose $1/k\le\eta$ in that
+lemma and use the corresponding incidence bound. The satisfying sets
+then partition the original one and the same calculation gives a
+fixed-rate counting algorithm by summing the counts. In this case choose $B$ from the
+disjoint version's own occurrence bound and then choose $s$ as above.
 
 \section{What the simplifications leave unchanged}\label{sec:limits}
 The recovery still uses signed arithmetic and cancellation. To see why
 one cannot simply replace it by satisfiability tests at the deformed
 nodes, consider $x\wedge\neg x$ and replace both occurrences by
-$\alpha(T)x$, where $\alpha(T)=1-T/(Q+1)$. Its deformed count is
+$\ell_0(T)x$, where $\ell_0(T)=1-T/(Q+1)$. Its deformed count is
 \[
- H(T)=\alpha(T)(1-\alpha(T)).
+ H(T)=\ell_0(T)(1-\ell_0(T)).
 \]
-Although $H(0)=0$, every $H(t)$, $1\le t\le Q$, is positive. This is an
-illustration of the arithmetic obstruction, not an instance generated
-by the complete spectral construction.
+Although $H(0)=0$, every $H(t)$, $1\le t\le Q$, is positive. This example
+illustrates the arithmetic obstruction for a simple deformation
+outside the spectral construction.
 
-Nor can general interpolation data be shortened without another
-structural argument. If $QJ\le d$, the zero polynomial and
+General interpolation also has a degree obstruction. If $QJ\le d$, the zero polynomial and
 $\prod_{t=1}^Q(T-t)^J$ have the same $J$ Taylor coefficients at all nodes,
 but different values at zero over $\Q$. Both have degree at most $d$.
 A shortcut would therefore need to use additional structure of the
 particular counting polynomials.
 
-The fixed constants and threshold $N_0(s)$ are enormous. Already
-$\log_{10}N_0(64)\simeq1.2121\times10^8$.
-The note gives no practical SAT solver or benchmark and no new
-complexity-class separation. Its two local refinements use standard
-ingredients and are compared only with the cited sources.
-Appendix~\ref{app:checks} records the finite checks and their limits.
+Kintali's input threshold is $N_0(s)=\max\{12D^2,2Qr^2\}$
+\cite[p.~16]{kintali}. At $s=64$ the baseline placement used in the
+last column of Table~\ref{tab:costs} needs only $N\ge D$ at the
+same array dimension. The forest uses its own threshold $Ds^{16}$.
+Even so,
+$\log_{10}D\simeq6.06\times10^7$. Neither bound is a prediction of a
+practical crossover. Appendix~\ref{app:checks} records the finite
+checks and their limits.
+
+\paragraph{Open questions.}
+The dimension bound in Section~\ref{sec:attain} already accounts for
+relations among measurements on Boolean inputs. Can one exploit
+identities specific to clause products to recover $H(0)$ with fewer
+queries than are needed for arbitrary polynomials of the same degrees?
+
+A separate question concerns the choice of deformation. Does the
+dimension lower bound of Theorem~\ref{thm:attain} extend beyond
+the padded interval construction to arbitrary polynomial rows
+when the separately revealed variables may change from node to node?
 
 \paragraph{Reuse.}
 This is a modified exposition of the spectral argument in
@@ -591,15 +891,26 @@ OpenAI's \emph{The Exponential Time Hypothesis is False}~\cite{openai},
 following Kintali~\cite{kintali}. The OpenAI source is released in
 \texttt{openai/math} under the
 \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License, Version 2.0}.
-Upstream material retains its original terms. Licensing of the added exposition
-and original scripts is deferred pending clarification of release rights.
+Upstream material retains those terms. This note grants no additional
+license for the original material added here.
 The upstream license and attribution notice are embedded in this PDF
 and included in the source package.
+
+\paragraph{Source editions.}
+Ding's eight papers are cited in their original verification editions
+at revision \texttt{b0e5a51b} of the repository below.\par\noindent{\small
+\url{https://github.com/dch-and-Elara/some-research-inspired-by-openais-eth-preprint}.}\par\noindent
+Each reference links to its specific PDF.
 
 \bibliographystyle{unsrt}
 \bibliography{bib}
 
 \appendix
 \input{source/components/spectral.tex}
-\input{source/components/checks.tex}
+\input{source/components/rate.tex}
+\input{source/components/orbits.tex}
+\input{source/components/cluster.tex}
+\input{source/components/rotating}
+\input{source/components/attain}
+{\small\input{source/components/checks.tex}\par}
 \end{document}

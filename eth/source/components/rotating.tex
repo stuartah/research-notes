@@ -1,0 +1,151 @@
+
+\subsection{Separate bits that vary by node}\label{sec:rotation}
+
+How much does the preceding argument lose when a different set
+$S_t$ of at most $bN$ bits can be revealed at each node?
+Use Definition~\ref{def:actual} with $b=\max_t|S_t|/N$, removing
+$S_t$ in the definition of $k_t$. In $M'$ count a constant row
+if there is a node where it is foreign and its variable unrevealed.
+For $V'$ we can even take the minimum over nodes of the number
+of columns outside $S_t$ with a nonconstant entry.
+
+Let $U$ be any subset of occurring variables and select one
+occurrence $f(i)$ per $i\in U$. Write $d_{f(i)}$ for its row
+degree, $a_i(t)$ for the source group and $c_{f(i)}(t)$ for the
+clause group. Define the excess
+\[
+ E_t(U,f)=\max_{A\subseteq[r]}\sum_{i\in U}
+ \left(\mathbf1_{i\notin S_t}\mathbf1_{a_i(t)\in A}
+                      -\mathbf1_{c_{f(i)}(t)\in A}\right).
+\]
+On the selected minor the unrevealed columns in $A$ have local
+entries only in rows assigned to $A$. The remaining columns,
+including the revealed ones, have rank at most their number.
+Subtracting the local part on the unrevealed columns leaves
+rank at most $k$ there. The principal determinant argument therefore yields
+\begin{equation}\label{eq:rotating}
+ \sum_t(E_t(U,f)-k)_+\le\sum_{i\in U} d_{f(i)} .
+\end{equation}
+This excess accounts exactly for the support constraint alone.
+One can pair unrevealed columns to distinct rows within each
+group up to the smaller count, then pair revealed columns to
+remaining rows.
+
+For comparison, allow arbitrary nonnegative integers $d_f$
+per occurrence, $\Delta=\sum_f d_f$ and $k$, imposing only
+\eqref{eq:rotating} for every selection in place of polynomial
+realizability. In this numerical comparison use $M'=M$ and $V'=N$.
+
+\begin{proposition}[Rotating bits and the principal-minor bound]
+\label{prop:rotating}
+Put $u=\ln s$ and $v=\ln u$. For both classes, the worst-case
+infimum of the rotating charge is
+$\Omega_B(\sqrt{uv}/s^2)$. This order is sharp for the numerical comparison
+that keeps only \eqref{eq:rotating} as the constraint linking
+degrees, ranks and placements and charges all occurrences and
+all $N$ columns in the two binomials.
+\end{proposition}
+
+\begin{proof}
+Take the hard formulas of Lemma~\ref{lem:hardplace} as before.
+Suppose along some sequence the charge is $o(\sqrt{uv}/s^2)$.
+Again $Q=O(s^4)$, $b=o(1)$ and $M'=\Omega(N)$.
+The $j=0$ term forces $k=o(N)$, so at each node the
+inactive-column argument on a linear number of distinct
+unrevealed foreign variables gives $V'=\Omega(N)$.
+Using the two binomials separately gives
+\[
+ k/N,\ \Delta/(NQ)=o\left(s^{-2}\sqrt{v/u}\right).
+\]
+Indeed an index at least $\epsilon N s^{-2}\sqrt{v/u}$ in
+either bound would cost $\Omega_\epsilon(\sqrt{uv}/s^2)$
+by reducing it to this scale. The same implications hold in
+the numerical comparison using all occurrences and columns.
+
+On any $L$ nodes select one occurrence per occurring variable
+maximizing its foreign count $h_i$ on those nodes.
+Since $\sum_i h_i=\Omega(NL)$, at least $cN$ variables have
+$h_i\ge cL$ for an absolute $c>0$. Among these, a constant
+fraction have both $d_{f(i)}\le C\Delta/N$ and at most $CbL$
+exposures, by averaging for large enough $C$.
+Choose independent fair colors for every group at each of
+the $L$ nodes. For each such variable the red source count
+minus the red target count, ignoring exposures, is distributed
+as $Z_i\sim\operatorname{Bin}(2h_i,1/2)-h_i$.
+Choose $U$ where this difference exceeds $C(\Delta/N+bL)$
+among those variables. Applying \eqref{eq:rotating} then taking
+expectations gives
+\[
+ Lk\ge\sum_i \mathbb E\big(Z_i-C(\Delta/N+bL)\big)_+ ,
+\]
+with the sum over the retained variables. Bounded $Q$ is
+impossible by using $L=1$, since $\Delta/N+b=o(1)$.
+
+Write $d=1+\Delta/N$ and choose
+$L=\min(Q,\lceil d/b\rceil)$, using $Q$ if $b=0$.
+Then $L\to\infty$ and $d+bL=o(L)$. As in the binomial
+lower estimate in Appendix~B, summing a block of
+$\lfloor\sqrt L\rfloor$ consecutive values starting at
+$\lceil C(d+bL)+\sqrt L\rceil$ gives
+\[
+ k/N\ \ge\ \frac{c_1}{\sqrt L}
+      \exp\big(-C_1(d+bL)^2/L\big).
+\]
+Indeed each mass is at least $c_2L^{-1/2}$ times the exponential
+by Stirling's bounds and a quadratic bound on binary relative
+entropy near $1/2$. Each excess is at least $\sqrt L$.
+Now $(d+bL)^2/L=O(d^2/Q+bd)=o(v)$ by the assumed charges.
+Thus $k/N\ge s^{-2}u^{-o(1)}$, a contradiction.
+
+For sharpness of this proof method, take
+\[
+ r=s^2,\quad Q=\lfloor s^4/2\rfloor,\quad
+ d=\left\lceil\sqrt{Qv/u}\right\rceil,\quad
+ p=64\sqrt{uv/Q}.
+\]
+Assign every row the formal degree $d$. Choose independent
+uniform words for variables and clauses. Always reveal variables
+of degree above $s^2$ in the incidence graph, at most $3BN/s^2$.
+Reveal each other variable independently at each node with
+probability $p/2$.
+
+Fix masks $A_t$ with $L>0$ nonempty masks. For each occurrence
+of a low-degree variable write $Z$ for its contribution to the
+sum of the masked excesses over all nodes. With $\lambda=p/8$,
+$\mathbb E e^{\lambda Z}\le1$, since the factor at each node is
+at most
+\[
+ \exp\left(\frac{|A_t|}{r}\left[
+ (1-p/2)(e^\lambda-1)+e^{-\lambda}-1\right]\right)\le1
+\]
+for large $s$. Hoeffding's inequality also bounds
+$\Pr[Z\ge x]\le e^{-x^2/(2L)}$ for $x\ge0$, since the mean is
+nonpositive. Taking the geometric mean of the tail bounds gives
+\[
+ \mathbb E(Z-d)_+
+ \le e^{-pd/16}\int_d^\infty e^{-x^2/(4L)}\,dx
+ \le (2L/d)e^{-pd/16}.
+\]
+High-degree variables contribute zero positive excess.
+The sum over all occurrences exceeds
+$12BN(L/d)e^{-pd/16}$ with probability at most
+$\exp(-\Omega_B(N e^{-pd/8}/(s^4d^2)))$ by bounded differences.
+Indeed changing a variable word and exposure vector changes the
+sum by at most $s^2L$ and changing a clause word by at most $3L$.
+Since $pd=64v+o(1)$ and $N\ge s^{2s^4+16}$, this beats the
+$2^{rQ}$ choices of masks. Standard binomial concentration also
+gives $g\le2/r$ and $b\le p+3B/s^2$ simultaneously with positive
+probability.
+
+Set $k=\lceil12BN e^{-pd/16}/d\rceil$. For any $U,f$ choose
+maximizing masks where $E_t>k$ and empty masks elsewhere.
+The positive-excess bound gives \eqref{eq:rotating} even for
+these choices. The degree charge is $O_B(ud/Q)$, the measurement
+charge $O_B(uk/N)$ and the remaining charge $O_B(p+s^{-2})$.
+Their sum is $O_B(\sqrt{uv}/s^2)$.
+\end{proof}
+
+This last construction gives numerical data satisfying the
+principal-minor inequalities. Whether polynomial rows realize
+comparable costs remains open. The gap to the fixed-pool upper
+bound is a factor of order $\sqrt{u/v}$.

@@ -1,5 +1,11 @@
 # Revision history
 
+## 1.1 — 15 December 2026
+
+- Combine signed joint interpolation, interval measurements and forest placement. Update the finite rates and their comparison with previous bounds.
+- Distinguish full-array ranks, post-substitution enumeration and the dimension of attainable queries. State the assumptions on padding, cuts, exposure and coefficient field in the lower bounds.
+- Expand attribution and supply reproducible checks with a SHA-256 manifest.
+
 ## 1.0 — 10 December 2026
 
 Initial living draft. Later substantive revisions may advance the version;
@@ -13,7 +19,7 @@ small edits are recorded by date.
 
 ### Contact information update (10 December 2026)
 
-- Added stuart.hadfield@columbia.edu beneath the first-page affiliation as a clickable contact address. Version 1.0 retained.
+- Added a contact email beneath the first-page affiliation as a clickable link. Version 1.0 retained.
 
 ### Disclosure wording update (10 December 2026)
 
@@ -24,7 +30,7 @@ small edits are recorded by date.
 ### Preparation changes
 
 - Added current complementary expositions and related work, with the note's scope made explicit.
-- Proposed reuse licenses during preparation; additional grants are deferred pending clarification of release rights. Upstream notices are retained.
+- Retained upstream notices without granting an additional license for original material.
 
 - Topic-focused title and an Overview explaining context, significance and the proof idea.
 - Concise first-page disclosure of extensive interactive AI generation and planned manual assessment.

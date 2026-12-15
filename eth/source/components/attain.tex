@@ -1,0 +1,273 @@
+\subsection{Interpolation on attainable measurements}\label{sec:attain}
+
+The simplex in \eqref{eq:degree-cost} treats its integer coordinates
+as indeterminates. How much smaller can the space become when one
+uses all relations that hold on the measured Boolean cube?
+
+Let $A$ be a rational matrix on $n$ input bits. Write
+$\mathcal H(A,V,q,M)$ for the space over $\Q$ of functions on the
+cube spanned by
+\[
+ x_U f(Ax),\qquad U\subseteq V\subseteq[n],\quad
+ |U|\le\min(q,M),\quad \deg f\le M-|U|.
+\]
+Here $x_U=\prod_{i\in U}x_i$. For arbitrary families of
+polynomials in two formal inputs with these joint degrees,
+$\dim\mathcal H$ is exactly the deterministic worst-case number of common linear queries
+needed for diagonal recovery over $\Q$ in the model of
+Proposition~\ref{prop:queries}. Indeed, the functionals evaluating
+at $(x_V,Ax)$ span a space of this dimension. Querying a basis
+suffices. If the queries on the zero transcript fail to span an
+evaluation, a polynomial in their common kernel changes the answer
+when placed at that assignment alone. This allows no inference that
+a specific family of clause products requires so many queries.
+
+\begin{lemma}[Independent columns and attainable functions]\label{lem:attain}
+Take $U_0\subseteq V$ and $J\subseteq[n]\setminus U_0$. For an integer
+$0\le d\le\min(q,M-|J|)$,
+\[
+ \dim\mathcal H(A,V,q,M)\ \ge\
+ \left(\sum_{j=0}^d\binom{|U_0|}j\right)
+ \#\{\text{linearly independent column subsets of }A_J\}.
+\]
+\end{lemma}
+\begin{proof}
+First consider polynomials of degree at most $|J|$ on $A_Jx_J$.
+Write $\ell_i(u)=a_i^{\mathsf T}u$ for column $a_i$. For degree
+$j$, the coefficient of $x_S$ with $|S|=j$ in
+$(u^{\mathsf T}A_Jx_J)^j$ on the cube is $j!\prod_{i\in S}\ell_i(u)$.
+Thus the rank in top degree equals the dimension of the span of
+these products, since a polynomial vanishing on all rational $u$
+is zero and powers of linear forms span the homogeneous polynomials
+by polarization. Independent leading terms can be combined across degrees.
+
+The span of the products over all subsets has dimension equal to
+the independent-set count by the external zonotopal space theorem
+of Holtz and Ron~\cite[arXiv Theorem~4.10]{holtzron}.
+For the needed inequality, drop zero columns and induct. Modulo a
+nonzero $\ell_i$, the image is the product space on the remaining
+columns projected modulo $a_i$. Its kernel contains $\ell_i$ times
+the product space on the remaining columns. These two contributions
+count independent sets containing $i$ and avoiding $i$, respectively.
+
+Take a list of that many polynomials $f_l$ of degree at most
+$|J|$, independent as functions on $A_J\{0,1\}^{|J|}$.
+For each $U\subseteq U_0$ of size at most $d$ use the functions
+$x_U f_l(Ax-A_{U_0}\one_U)$. Set all bits outside $J\cup U_0$
+to zero and successively fix $x_{U_0}=\one_U$ in increasing size.
+The resulting block triangular evaluation has independent diagonal
+blocks, proving the claim.
+\end{proof}
+
+\begin{theorem}[Attainable dimension for the interval construction]\label{thm:attain}
+Keep the slot and word conventions and budget of Definition~\ref{def:placed}
+with the padded interval polynomials of Proposition~\ref{prop:bands}
+(choose the largest minimizing residue at each orbit size)
+and allow any number of copies. Each slotted occurrence supplies
+one input copy of its variable before applying literal signs.
+Unused inputs are zero. We require only the corresponding occupied
+output rows. At each node allow a different set of at
+most $bN$ separately exposed variables. On the other variables
+allow any rational linear measurements $A_t$ giving linear recovery of
+the actual occurrence rows with the local inputs. Unslotted
+occurrences use their original bits and may also use these
+measurements when foreign. Write $\Delta$ for the sum
+of the actual row degrees, $q=\lfloor\Delta/Q\rfloor$, $M'$ for
+the number of slotted occurrences plus the unslotted ones foreign
+at some node, and $V_t$ for the unexposed columns having a
+nonconstant polynomial entry before evaluation. For either formula class of
+Theorem~\ref{thm:place-opt}, the worst-case infimum of
+\[
+ g+b+N^{-1}\max_t\log_2\dim\mathcal H(A_t,V_t,q,M')
+\]
+is $\Theta_B((\ln s)/s^2)$. The same holds with group support.
+This is a rational dimension bound for the common-query model.
+It gives no lower bound for recovery over the residue ring or
+for algorithms using identities specific to clause products.
+\end{theorem}
+\begin{proof}
+For the upper bound use the forest construction, $R=\lceil\sqrt Q\rceil$
+and its group-supported measurements. Count the spanning
+monomials of $\mathcal H$ by the simplex in \eqref{eq:degree-cost}.
+Even with $M'\le3BN$, the entropy estimates of
+Corollary~\ref{cor:bands} give the claimed order.
+
+Take the hard formulas of Lemma~\ref{lem:hardplace} with $B=1$,
+$d=3$. We can assume $g+b=O_B((\ln s)/s^2)$ and hence $Q=O(s^4)$.
+There are $\Omega(N)$ foreign occurrences per node.
+If at any node a positive constant fraction are unslotted or
+have inactive columns, discarding exposed variables still leaves
+a linear number. Select distinct variables, retaining one such row
+per variable. An unslotted row or an inactive column is a coordinate
+on this square restriction, so the red-source blue-target argument
+of Proposition~\ref{prop:actual} gives rank $\Omega(N)$
+(treat the two types separately). The lemma with $d=0$ on
+linearly many independent columns gives the claim, since
+$M'=\Omega(N)$. We may therefore assume $|V_t|=\Omega(N)$ and
+$\Omega(NQ)$ foreign slotted pairs of occurrences and nodes.
+
+For bounded $Q$, the same conclusion on rank or $\Delta=\Omega(N)$
+follows by the principal-minor argument of Proposition~\ref{prop:actual},
+counting the exposed variables as at most $bN$ extra measurements
+at each node. We now take $Q$ sufficiently large.
+Some node $t$ has $\Omega(N)$ foreign
+slotted occurrences in orbits with $m\ge c_0Q$ for a fixed
+$c_0>0$. Indeed smaller orbits account for at most $3Nc_0Q$
+foreign pairs in total.
+At a cut $j=|S|$, write $l$ for the size of the left interval
+and $u=t\sum_{i\in S}1/i$. Newton expansion from $j$ to the left
+and $j+1$ to the right gives twice the same-face eigenvalue as
+\[
+ F_j(u)=\sum_{a<l}(-2)^a\binom ua+
+            \sum_{a<R}2^a\binom{u+a}a .
+\]
+The second sum uses the right padding. For $u\ge0$ we have
+$|\binom ua|\le\binom{u+a}a$, so $F_j(u)\ge2$.
+Thus the same-face block is positive semidefinite and has
+the span of the cut characters as its image.
+
+
+
+For $R>\sqrt Q$ we show directly that the actual degree of a row
+in an orbit of size $2^m$ is at least $\min(m,R-2)$ for $m\ge2$.
+This suffices because $\Omega(N)$ slotted occurrences have
+$m\ge c_0Q$ by the pair count above. The coefficient of the row's
+own variable is the common diagonal polynomial $P_{xx}(T)$ on
+its orbit, since the source words in that orbit are distinct.
+If $m<R$ there are no cuts, so this polynomial equals one at zero
+and vanishes at the $m$ unequal nodes. Suppose $m\ge R$. There
+is at least one positive cut weight, using the largest minimizing residue $m-1$ for $m=R$.
+For each cut define $\sigma(S)=\sum_{i\in S}1/i$ and
+\[
+ G_j(T)=\sum_{a=0}^{j}(-1)^a
+    \sum_{\substack{S\subseteq J\\ |S|=j-a}}
+       F_j(T\sigma(S)+a).
+\]
+At $T=t\in J$ terms containing $t$ cancel against those omitting it
+at the next value of $a$. The remaining terms give precisely the
+cut's contribution to $2^m P_{xx}(t)$. Both sides have degree
+at most $R-1<m$, so $2^m P_{xx}(T)=\sum_j G_j(T)$ identically.
+
+For positive $j$ the polynomial $F_j$ has positive leading
+coefficient and degree $d_j\ge R-2$. Indeed only for $l=R$
+and $R$ even do the leading powers cancel, and then the
+coefficient in degree $R-2$ is positive by the two products in
+the binomial coefficients. The leading coefficient of $G_j$ is
+that of $F_j$ times
+$\sum_{a=0}^j(-1)^a\sum_{|S|=j-a}\sigma(S)^{d_j}$.
+Expanding by the support of a product of $d_j$ reciprocals, a
+fixed support of size $p\le j$ occurs with positive weight
+\[
+ \sum_{a=0}^{j-p}(-1)^a\binom{m-p}{j-p-a}
+       =\binom{m-p-1}{j-p}.
+\]
+In particular singleton supports occur. A cut at zero contributes
+only a constant. There is therefore no cancellation in the highest
+degree. This proves $\Delta=\Omega(N\sqrt Q)$. Lemma~\ref{lem:attain}
+with $J$ empty and $d=\lfloor cN/s^2\rfloor$ for small $c>0$
+gives the result.
+
+Now suppose $R\le\sqrt Q$. For every orbit with $m\ge c_0Q$ the mass of
+each residue modulo $R$ under $\operatorname{Bin}(m-1,1/2)$
+is $\Omega(1/R)$. A central window of width a sufficiently large
+constant times $\sqrt m$ contains $\Omega(\sqrt m/R)$ terms in
+each residue, each of order $1/\sqrt m$ by Stirling's bounds.
+
+Delete the exposed columns and any further $\epsilon N$ columns,
+with $\epsilon$ a sufficiently small constant. Each removed
+variable loses at most three occurrences. Color groups to retain
+$\Omega(N)$ of the remaining large-orbit occurrences with red
+source and blue target. Restrict to those rows and their distinct
+input variables. The local part vanishes, and the opposite face
+contributes nothing since its source is blue. Thus the matrix on
+this restriction is $K B_*$, where $K$ is the direct sum of the
+occupied principal restrictions of the same-face blocks and
+$B_*$ copies variables to the retained slots. Here the retained
+slots include every occurrence on these faces of a retained variable.
+If a retained variable also occurs in other orbits, those inputs
+cannot contribute to these rows.
+
+Write $\Pi$ for the corresponding principal restrictions of the
+orthogonal projectors onto cut characters. Then $K$ and $\Pi$
+have identical kernels by positivity. Each restricted diagonal
+of $\Pi$ is the residue mass. A variable appears at most once
+per orbit because the source words within it are distinct. Thus
+$\operatorname{tr}(B_*^{\mathsf T}\Pi B_*)=\Omega(N/R)$,
+whereas $\|B_*^{\mathsf T}\Pi B_*\|\le\|B_*\|^2\le3$.
+The rank of the surviving measurement columns is at least
+\[
+ \operatorname{rank}(KB_*)=\operatorname{rank}(B_*^{\mathsf T}\Pi B_*)
+ \ge \operatorname{tr}(B_*^{\mathsf T}\Pi B_*)/3=\Omega(N/R).
+\]
+Here the equality follows by comparing kernels, and the lower
+bound holds after every such deletion.
+
+Set $k=\lfloor cN/s^2\rfloor$ with $c$ small. Greedily
+select $k$ independent columns. At each step at least $\epsilon N$
+columns lie outside the current span, since deleting fewer
+cannot reduce the rank below $k$. There are at least
+$(\epsilon N)^k/k!$ independent $k$-sets. A uniform subset $J$
+of size $\min(M',n)$ of the $n$ unexposed columns retains each
+with probability at least $c_1^k$ for a constant $c_1>0$.
+Apply Lemma~\ref{lem:attain} with $d=0$ and a choice of $J$
+meeting the average. The normalized logarithm is
+$\Omega((\ln s)/s^2)$ as claimed.
+
+For clarity, the lower estimate also applies when $s$ grows
+with $N$ as in Corollary~\ref{cor:bands}. With $B=1,d=3$
+the two sides of the matching in Lemma~\ref{lem:hardplace}
+have $3N$ sockets each for every integer $N$. Fix a sufficiently
+small constant $\epsilon$ there. The failure probability tends to
+zero independently of $s$, and the resulting locality constraint
+holds for all placements simultaneously. The estimates above use
+absolute constants on this family for sufficiently large $s$ and
+$N\ge s^{2s^4+16}$. At the stated choice of $s$, multiplying the
+normalized charge by $N$ gives order
+$N(\log\log N)^{3/2}/\sqrt{\log N}$ in this model.
+\end{proof}
+
+\paragraph{The construction without padding.}
+The same dimension order holds for the earlier convention of
+interpolating only on the actual intervals, with arbitrary
+minimizing ties, if the total number of slots $hD$ is $O_B(N)$
+as in the forest placement. The proof above for a bounded number
+of nodes is unchanged. For growing $Q$ and $R>C\sqrt Q$, use
+the determinant argument on the slotted occurrences alone.
+Their total number of foreign pairs is $\Omega(NQ)$, and
+even before revealing any bits the supplied measurements suffice
+with at most $hD/R$ per node. Hence
+$\Delta+QhD/R\ge cN\sqrt Q$. For sufficiently large fixed $C$
+the degree term alone suffices.
+
+For $R\le C\sqrt Q$ the central window estimate still holds with
+constants depending on $C$. Compare with padding at exactly the
+same cuts. Only the last cut can have a different eigenvalue,
+since uncut pairs still cancel. On each selected large orbit
+its index is at least $m-R$, so the changed rank on both faces
+is at most $2\sum_{a<R}\binom{m-1}a=2^{o(m)}$.
+Relative to $2^m$ this is exponentially small in $Q$.
+Summing over the selected orbits costs $o(N/R)$ in rank,
+even after restriction and identification of columns.
+The greedy argument therefore applies unchanged.
+
+\paragraph{Arbitrary rows.}
+If one replaces the interval polynomials by the arbitrary rows
+of Section~\ref{sec:rotation} and uses its $M'$, the dimension
+charge still has a lower bound $\Omega(\sqrt{\ln s}/s^2)$.
+To see this, write $k$ for the maximum rank of the actual
+measurement matrices. On the same hard formulas, assume $g+b$
+is at most the proposed order, giving $Q=O(s^4)$.
+We have $M'=\Omega(N)$, and the $d=0$ case of
+Lemma~\ref{lem:attain} on independent columns charges at least
+$\min(k,M')/N$ in the normalized logarithm. If $k=o(N)$ the
+inactive-column argument gives $|V_t|=\Omega(N)$ at every node.
+
+Take $L=\min(Q,\lfloor s^4/\ln s\rfloor)$. The coloring proof
+of Proposition~\ref{prop:actual} on just these $L$ nodes, treating
+the revealed columns as extra measurements, gives
+$\Delta+L(k+bN)\ge cN\sqrt L$. Either $k/N+b\ge c/(2\sqrt L)$,
+or $\Delta/(NQ)\ge c\sqrt L/(2Q)=\Omega(1/(s^2\sqrt{\ln s}))$.
+In the latter case take $J$ empty in Lemma~\ref{lem:attain}
+and use the Boolean binomial estimate. This proves the claim.
+The matching dimension bound above uses positivity on the
+occupied faces, which an arbitrary polynomial need not preserve.

@@ -2,40 +2,17 @@
 
 Stuart Hadfield · USRA Research Institute for Advanced Computer Science
 
-Version 1.0 · 10 December 2026 · [stuart.hadfield@columbia.edu](mailto:stuart.hadfield@columbia.edu)
+Version 1.1 · 15 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
 
-**[Read the PDF](https://github.com/stuartah/research-notes/blob/main/ugc/UGC_Research_Note.pdf)** · [Download PDF](https://github.com/stuartah/research-notes/blob/main/ugc/UGC_Research_Note.pdf?raw=1) · [Download source](https://github.com/stuartah/research-notes/blob/main/ugc/UGC_Research_Note_Source.zip?raw=1)
+This unrefereed, AI-assisted note explains OpenAI’s latent-noise proof. It gives explicit sufficient parameters for detection, derives the label length from direct soundness, and describes how to obtain simple unweighted games and the Max-Cut consequence. See Section 1 for sources and scope.
 
-## Overview
+## Build and verify
 
-OpenAI’s proof resolves the Unique Games Conjecture (UGC), a longstanding major open problem about the limits of approximation algorithms. Through earlier reductions, it also implies the optimal Max-Cut hardness result described above. This note explains their proof using specially chosen noise and offers small simplifications and clarifications.
-
-## What this note adds
-
-Builds on Elboim’s earlier simplification, strengthens its estimate, and gives explicit numerical thresholds. It also makes clear what information each part of the proof may use. These are modest refinements of OpenAI’s original proof.
-
-## Original work
-
-- [OpenAI, The Unique Games Theorem](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf)
-
-The PDF gives the precise comparisons, references and proof status.
-
-## Build and checks
-
-From this note's folder, or the unpacked source archive, run:
+Run these commands from the extracted directory.
 
 ```sh
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+python3 source/verify.py
 ```
 
-[Build instructions and checking scripts](source/README.md) · [Revision history](CHANGELOG.md)
-
-## Related reading
-
-- [Elboim’s earlier short proof](https://doi.org/10.5281/zenodo.23265572)
-- [Moshkovitz’s conceptual exposition](https://eccc.weizmann.ac.il/report/2026/353/)
-- [Claude’s account prepared for Lance Fortnow](https://github.com/fortnow/AI-Papers)
-
-[All research notes](https://github.com/stuartah/research-notes) · [Website](https://stuarthadfield.me/research-notes/)
-
-Attribution and upstream notices are included in the PDF and [source](source/NOTICE.txt). See the [licensing information](source/LICENSE.md).
+[Build guide](source/README.md) · [Checks](data/README.md) · [Revision history](CHANGELOG.md) · [Attribution](source/NOTICE.txt) · [Licensing](source/LICENSE.md)

@@ -1,0 +1,6 @@
+{
+  "cut_tables": 256,
+  "conditional_stabilities": 1024,
+  "influence_checks": 1024,
+  "labelings": 16
+}

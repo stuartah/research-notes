@@ -5,9 +5,9 @@ authors:
 - family-names: Hadfield
   given-names: Stuart
   orcid: https://orcid.org/0000-0002-4607-3921
-version: '1.0'
+version: '1.1'
 url: https://stuarthadfield.me/research-notes/#unique-games
-date-released: '2026-12-10'
+date-released: '2026-12-15'
 preferred-citation:
   type: report
   title: On the latent-noise proof of the Unique Games Conjecture
@@ -15,8 +15,8 @@ preferred-citation:
   - family-names: Hadfield
     given-names: Stuart
     orcid: https://orcid.org/0000-0002-4607-3921
-  version: '1.0'
+  version: '1.1'
   url: https://stuarthadfield.me/research-notes/#unique-games
-  date-published: '2026-12-10'
+  date-published: '2026-12-15'
   year: 2026
-  notes: Research note, version 1.0
+  notes: Research note, version 1.1

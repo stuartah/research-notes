@@ -1,0 +1,18 @@
+{
+  "randomized_lower_bound": {
+    "linear_pairs": 64,
+    "uniform_linear_transcripts": 11089,
+    "point_pairs": 16,
+    "input_families_per_pair": 4096,
+    "uniform_point_transcripts": 3136,
+    "jet_constant_pairs": 16,
+    "minimum_queries": 3
+  },
+  "sparse": {
+    "seed": 136550,
+    "tests": 240,
+    "incidences": 904374,
+    "with_heavy": 173,
+    "heavy_variables": 1842
+  }
+}

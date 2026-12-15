@@ -1,9 +1,8 @@
 """Exact finite error traps for the full UGC construction.
 
 These checks do not certify the mathematical proof or the NP-hardness theorem.
-Run with Python 3; only the standard library is required.  Earlier unchanged
-coupon/field/Fourier checks are recorded by their existing artifact hashes,
-without rerunning them here.
+Run with Python 3; only the standard library is required.  Prior coupon/field/Fourier checks remain
+as historical regression tests. The scalar comparison is in check_graph.py.
 """
 from collections import Counter
 from fractions import Fraction
@@ -11,7 +10,7 @@ from itertools import product
 from pathlib import Path
 import hashlib
 import json
-import time
+
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -279,26 +278,34 @@ def integer_le_power_of_two(integer, exponent):
 
 
 def check_ekl_numeric_bounds():
-    for t in range(2, 2001):
-        check(t + 1 <= 1 << t, "t+1 <= 2^t fails")
-        check(t * t >= t, "t^2 >= t fails")
-        check(30 * t * t - (128 * t * t) // 4 == -2 * t * t,
-              "explicit-alpha low-level exponent fails")
-        check(integer_le_power_of_two(t + 1, 2 * t * t - t),
-              "low-level mass does not fit the cutoff budget")
-        # After clearing positive powers of two, the total bound is at most
-        # 3*2^(-t-1), strictly below the minimum eta=2^(1-t): 3 < 4.
-        check(3 < 4, "retention contradiction must be strict")
-    for rho in range(1, 2001):
-        t = rho + 5
-        ell = 128 * t * t + t + 4
-        check(ell >= rho and ell - t == 128 * t * t + 4,
-              "explicit folding/output dimension selection fails")
-        # eta/2=2^(-rho-5); equality at this t and strict failure at t-1.
-        check(t == rho + 5, "dyadic inverse cutoff is not the minimum")
-    return {"status": "PASS", "cutoff_range": [2, 2000], "rho_range": [1, 2000],
-            "arithmetic": "exact integer exponent comparisons, no floating-point underflow",
-            "scope": "explicit alpha/cutoff and folding-selector numerical inequalities"}
+    for t in range(3, 2001):
+        for j in (1, t-1):
+            ell=115*t*t+t+3*(6+j)+4
+            exp=115*t*t+3*(6+j)
+            check(ell>=t+1 and ell-t>exp+3,"folding dimension")
+            check(115*t*t-exp==-3*(6+j),"Holder exponent")
+        check(1+Fraction(4,2**t-1) <= 2, "row sampler constant")
+    check((Fraction(1,2)-Fraction(1,8))**2 >= Fraction(1,8), "coverage coefficient")
+    check(Fraction(2,15)**2/16 == Fraction(1,900), "clean-coordinate constant")
+    return {"status":"PASS","r_s_range":[3,2000],"coverage_factor":"at least delta_0/8",
+            "scope":"low-rank mass, folding, row sampler, coverage, clean-coordinate repetition"}
+
+
+def check_repeated_ids():
+    checked = 0
+    for ids, rhs, bits in product(product(range(3),repeat=3), range(2), product(range(2),repeat=3)):
+        assigned = [bits[i] for i in ids]
+        good = (sum(assigned)%2 == rhs)
+        best = max(sum(x==y for x,y in zip(assigned,ans))
+                   for ans in product(range(2),repeat=3) if sum(ans)%2 == rhs)
+        check(best == 2 + int(good), "positional best response")
+        for j,slope,c in product(range(3),range(4),range(4)):
+            a,d = ((slope,0),(0,slope),(slope,slope))[j]
+            intercept = c ^ (slope if j==2 and rhs else 0)
+            check(reduce_equation(0,42,ids,rhs,a,d,intercept)==reduce_singleton(0,ids[j],slope,c),
+                  "repeated-ID key mismatch")
+            checked += 1
+    return {"status":"PASS", "keys":checked, "best_responses":checked//48}
 
 
 def check_translation_paths():
@@ -312,7 +319,6 @@ def check_translation_paths():
             expected = 4 if (left ^ offset) == right else 3
             check(max(scores) == expected, "four-edge translation path normalization fails")
             cases += 1
-    check(Fraction(1, 800) ** 2 / 16 == Fraction(1, 10240000), "final repetition constant fails")
     return {"status": "PASS", "binary_group_sizes": [2, 4], "endpoint_offset_cases": cases,
             "interior_assignments": interior_assignments,
             "scope": "all endpoints/translation offsets; loops included by equal endpoint labels"}
@@ -325,34 +331,32 @@ def reuse_prior_checks():
     data = json.loads(results.read_text())
     check(all(value.startswith("PASS:") for value in data.values()), "prior check contains a non-PASS result")
     return {"status": "REUSED", "rerun": False,
-            "reason": "unchanged identities already verified in the component-note workflow",
+            "reason": "retained v1 identities, the older coupon bound is not used in the current proof",
             "script_relative_path": str(script.relative_to(ROOT)), "script_sha256": sha256(script),
             "results_relative_path": str(results.relative_to(ROOT)), "results_sha256": sha256(results),
             "prior_results": data}
 
 
 def main():
-    started = time.monotonic()
     results = {
         "statement": "Exact finite checks are error traps; they do not certify the general proof or NP-hardness.",
         "quadratic_block_gf2": check_quadratic_block(Field(1, 0b11)),
         "quadratic_block_gf4": check_quadratic_block(Field(2, 0b111)),
         "affine_padding_and_complete_keys": check_affine_keys(),
-        "ekl_inverse_numeric_bounds": check_ekl_numeric_bounds(),
-        "four_edge_translation_normalization": check_translation_paths(),
-        "reused_unchanged_component_checks": reuse_prior_checks(),
+        "repeated_positional_ids": check_repeated_ids(),
+        "ekl_numeric_bounds": check_ekl_numeric_bounds(),
+        "historical_v11_path_normalization": check_translation_paths(),
+        "historical_v1_regression_checks": reuse_prior_checks(),
     }
     results["script_sha256"] = sha256(Path(__file__))
     results["component_snapshots"] = {
         name: sha256(ROOT / "source" / "components" / name)
-        for name in ("latent_construction.tex", "rank_bounds.tex", "verifier.tex",
-                     "standard_inputs.tex", "soundness.tex", "completion.tex")
+        for name in sorted(p.name for p in (ROOT / "source" / "components").glob("*.tex"))
     }
-    results["elapsed_seconds"] = round(time.monotonic() - started, 3)
     OUT.write_text(json.dumps(results, indent=2) + "\n")
     print(json.dumps({key: value.get("status") for key, value in results.items()
                       if isinstance(value, dict) and "status" in value}, indent=2))
-    print(f"Saved {OUT.name}; elapsed {results['elapsed_seconds']} seconds")
+    print(f"Saved {OUT.name}")
 
 
 if __name__ == "__main__":

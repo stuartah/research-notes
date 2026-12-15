@@ -8,7 +8,7 @@ Unique Games theorem into the following consequence.
 Define
 \[
  \alpha_{\mathrm{GW}}
- =\min_{-1<\rho<0}\frac{\arccos(\rho)/\pi}{(1-\rho)/2}
+ =\min_{-1<\rho_{\rm cut}<0}\frac{\arccos(\rho_{\rm cut})/\pi}{(1-\rho_{\rm cut})/2}
  \approx0.878567.
 \]
 For every fixed $\alpha_{\mathrm{GW}}<\alpha\le1$, approximating
@@ -16,14 +16,12 @@ Max-Cut within factor $\alpha$ is NP-hard, including for simple
 unweighted graphs.
 \end{corollary}
 
-The precise reduction, strict approximation-gap composition, and conversion
-to simple unweighted graphs are proved in Appendix~\ref{app:maxcut}.
+Appendix~\ref{app:maxcut} adapts the KKMO argument to unequal left
+degrees and proves the gap for simple unweighted graphs.
 The threshold matches the algorithm of Goemans and Williamson \cite{gw}.
 The implication from UGC is classical. These additional inputs are used
 only for this corollary.
 
 OpenAI's companion paper \cite{openai-maxcut} gives a separate direct
-proof. We adapt its weighted-to-unweighted graph conversion using an
-interval Fourier estimate, reducing six field coordinates to two.
-This secondary refinement is included in Appendix~\ref{app:maxcut};
-the direct Max-Cut theorem is not an input to the Unique Games proof.
+proof. Here we use the graph construction of Lemma~\ref{full:rounding}
+for both the Unique Games instance and the Max-Cut consequence.

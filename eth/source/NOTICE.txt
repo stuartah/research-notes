@@ -1,19 +1,27 @@
 On the spectral refutation of the Exponential Time Hypothesis
-Stuart Hadfield, December 10, 2026, version 1.0.
+Stuart Hadfield, 15 December 2026, version 1.1.
 
-This is an AI-assisted reconstruction and modification of the spectral
-argument in OpenAI, The Exponential Time Hypothesis is False (October 17,
-revised October 25, 2026), following Shiva Kintali, A simplified proof of
-ETH is false (October 26, 2026). The theorem and spectral construction are
-attributed to their sources. New organization, explanatory text, the local
-one-subset regrouping and the prime-power presentation are identified in
-the manuscript; no priority for the original theorem or global novelty
-for the local refinements is claimed.
+This exposition reconstructs and modifies the spectral argument in
+OpenAI, The Exponential Time Hypothesis is False (October 17, revised
+October 25, 2026), following Shiva Kintali, A simplified proof of ETH is
+false (October 26, 2026). The theorem and spectral construction are
+attributed to those sources. Subbarao's revision 7, Theorem 11.1 and Corollary 11.2,
+gives the Boolean aggregation, grouped implementation and call count.
+The interval argument adapts Chuhang Ding's edge polynomials (Lemma 2
+and Eq. (9) of his Boolean-cube paper). The full-array comparison
+specializes his principal determinant argument. The triangular bound
+uses Vaibhav Tulsyan's Theorem 5.1 and Proposition 5.2. This revision
+combines node-specific face measurements, joint interpolation and
+forest placement. It also studies the degree and rank charges after
+substitution using Ding’s principal minors and occurrence selection. The new dimension comparison uses the external
+zonotopal space of Holtz and Ron and positivity of padded interval blocks.
+The text and checks were prepared with OpenAI ChatGPT through interactive,
+author-directed review. This note claims no independent proof priority
+for the cited theorem or global novelty for the refinements.
 
 The OpenAI repository is distributed under the Apache License, Version 2.0.
 A copy of its license is retained in THIRD_PARTY_LICENSE_OpenAI.txt.
 The source attribution notice and that license are also embedded in the PDF.
-Licensing of the added exposition and original scripts is deferred pending
-clarification of release rights, as explained in LICENSE.md. Upstream
-terms are unchanged. The original source papers are not redistributed
-in this package.
+No additional license is granted for original material added to this note.
+See LICENSE.md for details. Upstream terms are unchanged. The original
+source papers are not redistributed in this package.

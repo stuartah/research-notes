@@ -1,0 +1,167 @@
+
+\subsection{A lower bound for general polynomial arrays}
+\label{sec:fullarray}
+
+We finally remove the matrix support condition entirely. Keep the
+placements and charges of Definition~\ref{def:placed}, but allow
+any rational $D\times D$ polynomial $P(T)$ with $P(0)=I$ and
+degree at most $R-1$. Keep the same words for the rows and columns of every full array.
+At node $t$ replace $I-K$ in
+\eqref{eq:rankcost} by $P(t)$ to define $k_t$, and put
+$\beta=\max_t k_t/D$. We still charge these ranks on each full copy.
+This includes the earlier deformations because adding a local
+matrix does not change any foreign block.
+
+\begin{proposition}[Order of the full-array estimate]\label{prop:fullarray}
+For either formula class of Theorem~\ref{thm:place-opt} the resulting
+worst-case infimum is $\Theta_B((\ln s)/s^2)$, both for
+\eqref{eq:placed-proxy} and for the joint sum of
+Corollary~\ref{cor:jointcost}.
+\end{proposition}
+\begin{proof}
+The upper bound follows from the construction of
+Corollary~\ref{cor:bands}. For the converse we specialize Ding's
+principal determinant argument~\cite[Theorem~1]{ding2}.
+Color $\lfloor r/2\rfloor$ letters red. For an array index $w$ let
+$Z_w$ count red letters in its source word minus those in its target
+word. Restrict to the principal set $U=\{w:Z_w>0\}$. At node $t$
+let $\Delta_t$ be the corresponding excess of red source columns
+over red target rows on $U$. The local part has rank at most
+$|U|-\Delta_t$, and the foreign part has rank at most $k_t$ by
+summing source blocks. Therefore
+$\Delta_t\le k_t+\operatorname{nullity}P(t)_{U,U}$.
+The principal determinant is one at zero and has degree at most
+$(R-1)|U|$. Each node consumes at least its nullity in root
+multiplicity, as constant row operations make that many rows vanish
+there. Summing and dividing by $D$ gives
+\[
+ Q\beta+R-1\ \ge\ D^{-1}\sum_{w\in U}Z_w=\tfrac12\E|Z|,
+\]
+where $Z$ is the difference of two independent
+$\operatorname{Bin}(Q,\lfloor r/2\rfloor/r)$ variables.
+Its variance is at least $4Q/9$ and its fourth moment is $O(Q^2)$
+by independence of the centered bounded increments. Hence
+$\E|Z|\ge(\E Z^2)^{3/2}/(\E Z^4)^{1/2}=\Omega(\sqrt Q)$.
+
+Use Lemma~\ref{lem:hardplace} with $B=1$, $d=3$ and fixed small
+$\epsilon$. These formulas belong to both classes. For a competitive
+cost $O_B((\ln s)/s^2)$, $g,b=o(1)$, so the slotted fraction
+$\xi$ and the active fraction $v\ge\xi/3$ are bounded below on
+sufficiently large examples. Also $1/r\le g$, whence the budget
+gives $Q=O(s^4)$. The determinant bound forces at least one of
+$\beta,(R-1)/Q$ to be $\Omega(1/s^2)$.
+In the first case the measurement density $\upsilon\ge\xi\beta$
+makes the term at $j=0$ cost $\Omega((\ln s)/s^2)$ in normalized
+logarithm. In the second case take
+$j=\lfloor N\min\{v/2,\xi(R-1)/Q\}\rfloor$ and use the first
+binomial. In either case a binomial with top of order $N$ and lower index
+at least a constant times $N/s^2$ and at most half the top suffices.
+For the first case one can reduce the lower measurement count to
+$\lfloor cN/s^2\rfloor$ for a small fixed $c>0$, reducing the top
+by the same amount as the lower index. Both claims follow from the entropy estimates in
+Corollary~\ref{cor:jointcost}, with rounding loss
+$O(\log(N+1)/N)$ for the reduced counts.
+The product estimate dominates the joint sum, so the same lower
+bound applies to it.
+\end{proof}
+
+This conclusion depends on charging independent array entries before
+substitution. It gives no lower bound on counting time when the
+algorithm can exploit repeated variables or choose other statistics.
+
+\subsection{Charging the rows of the formula itself}
+
+There is a second comparison in which repeated variables are
+identified first. We allow even a measurement mixing source groups
+at unit cost. This relaxation is useful for a lower bound, although
+the grouped algorithm needs more structure to evaluate such measurements.
+
+\begin{definition}[Enumeration after substitution]\label{def:actual}
+Keep $s,N,r,Q$, the budget $r^{2Q}\le s^{2s^4}$, the partitions,
+clause groups and $g$ of Definition~\ref{def:placed}. Use a single set
+$S$ of $bN$ separately revealed variables at all nodes.
+For each occurrence of variable $i$ take any rational polynomial
+row on the $N$ variables equal to $e_i^{\mathsf T}$ at zero,
+before applying the literal sign. No array is required.
+Let $\Delta$ be the sum of row degrees. Count in $M'$ every
+nonconstant row and every constant row for a variable outside $S$
+that is foreign to its clause at some node. Let $V'$ count columns
+outside $S$ having a nonconstant entry.
+
+At node $t$ delete columns in $S$ and let $k_t$ be the minimum
+rank after subtracting any rational matrix supported on local
+entries (equal source and target groups). Put $k=\max_t k_t$.
+This is the maximum, over nodes, of the minimum number of shared
+linear forms for linear recovery with local inputs, by rank
+factorization. Charge
+\[
+ g+b+\frac1N\log_2
+ \sum_{j=0}^{\min\{V',M',\lfloor\Delta/Q\rfloor\}}
+ \binom{V'}j\binom{M'-j+k}{k}.
+\]
+\end{definition}
+
+\begin{proposition}[Order after substitution]\label{prop:actual}
+For either class of Theorem~\ref{thm:place-opt}, the supremum over
+sizes and formulas of the infimum of this charge is
+$\Theta_B((\ln s)/s^2)$. The order is unchanged if each shared
+form must be supported on a single source group.
+\end{proposition}
+\begin{proof}
+For the upper bound the forest chooses the same high-degree and
+overflow variables throughout. With the parameters of
+Corollary~\ref{cor:bands}, $M'\le C_sN$, $V'\le N$,
+$\Delta\le C_sN(R-1)$ and $k\le\lceil C_sN/D\rceil D/R$,
+even with group support. The same entropy bounds apply.
+
+For the converse use Lemma~\ref{lem:hardplace} as above with
+$\epsilon<1/4$. Assume $g+b=O_B((\ln s)/s^2)$, so $Q=O(s^4)$.
+At each node at least $cN$ occurrences outside $S$ are foreign
+for some absolute $c>0$, by the single-partition edge count in
+that lemma. Thus $M'\ge cN$. For each occurring variable outside
+$S$ select once and for all an occurrence maximizing its number
+$h_i$ of foreign nodes, as in Ding~\cite[proof of Corollary~2]{ding2}.
+Since there are at most three occurrences per variable,
+$\sum_i h_i\ge cNQ/3$.
+
+We may assume $k<cN/24$, since otherwise the $j=0$ term already
+suffices. At a node color the
+groups independently red or blue with equal probability. Among
+selected foreign occurrences with inactive columns (not counted
+by $V'$), a quarter in expectation have red source and blue target.
+Their rows restricted to those columns give an identity matrix,
+unchanged by subtracting any local matrix. Hence there are at most
+$4k$ such foreign occurrences at the node. Summing gives
+$QV'+4Qk\ge cNQ/3$, so $V'=\Omega(N)$.
+
+Ding samples a principal set in the proof of his Corollary~2.
+Here we sample the colors first and choose the set from the
+resulting imbalances. Use independent colors for every node and group. Let $Z_i$
+be the sum over nodes of the red source indicator minus the red
+target indicator for the selected occurrence. Its distribution is
+symmetric with variance $h_i/2$ and fourth moment $O(h_i^2)$.
+The moment inequality above gives $\E(Z_i)_+=\Omega(\sqrt{h_i})$
+for $h_i>0$. Since $\sqrt{h_i}\ge h_i/\sqrt Q$, some coloring gives
+$\sum_i(Z_i)_+=\Omega(N\sqrt Q)$, without independence across variables.
+
+Take the selected rows and corresponding columns for $Z_i>0$.
+Their determinant is one at zero and has degree at most $\Delta$
+by multilinearity. At each node a local matrix has rank at most
+the number of blue source columns plus the number of red target
+rows. The remainder has rank at most $k_t$, also on this restriction.
+Summing the resulting nullity inequalities as in
+Proposition~\ref{prop:fullarray} yields
+\[
+ \Delta+Qk\ge\sum_i(Z_i)_+=\Omega(N\sqrt Q).
+\]
+Thus $k$ or $\Delta/Q$ is at least $c'N/s^2$. Use the $j=0$
+term in the former case and $j=\lfloor c'N/s^2\rfloor$ in the
+latter, decreasing $c'$ if necessary. The binomial estimates in
+the preceding proof finish the argument.
+\end{proof}
+
+The fixed set $S$ permits a single principal minor throughout.
+Changing that set at each node could remove different columns.
+The proof also charges the sum of row degrees even if the final
+product has cancellations. It gives no time lower bound for
+algorithms that avoid the displayed enumeration.

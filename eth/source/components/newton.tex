@@ -1,0 +1,109 @@
+\subsection{Thinning the integer measurements}\label{sec:integer-thinning}
+
+In \eqref{eq:group} the cost of a measurement depends on its range.
+There is another way to separate the groups. We can evaluate at
+small nonnegative integers, even if the actual measurements are
+negative or very large. The number of evaluations then depends on
+the total degree.
+
+For $a\in\Z$ and $j\ge0$ use the integer binomial coefficients
+$[w^j](1+w)^a$, including
+$\binom{-a}j=(-1)^j\binom{a+j-1}j$ for $a>0$.
+Consider the formal series
+\[
+ \mathcal T_a f(w)=\sum_{b\ge0}\binom ab w^b(1-w)^{a-b} f(b).
+\]
+Only finitely many terms contribute to each coefficient. For
+$f_j(b)=\binom bj$ we have
+\begin{equation}\label{eq:binom-thin}
+ \mathcal T_a f_j(w)=
+ \binom aj w^j
+ \sum_{d\ge0}\binom{a-j}d w^d(1-w)^{a-j-d}
+ =\binom aj w^j .
+\end{equation}
+The first equality uses
+$\binom ab\binom bj=\binom aj\binom{a-j}{b-j}$ for $b\ge j$.
+The sum is one by the binomial series at $w/(1-w)$.
+Every monomial $b^m$ is an integer linear combination of the $f_j$
+for $j\le m$, by $b f_j=j f_j+(j+1)f_{j+1}$.
+Consequently $\mathcal T_a$ sends any polynomial of degree at most $m$
+over a commutative ring with identity to a polynomial of degree at most
+$m$ whose value at one is $f(a)$. All integer weights are formed
+before passage to the ring. In several coordinates take products of the
+weights, with the same $w$. The same conclusion holds for total degree.
+
+\begin{proposition}[Recovery by total degree]\label{prop:integer-thinning}
+Suppose there are at most $k$ group-supported integer measurements
+at each node in addition to the separately measured bits.
+Under the hypotheses of Proposition~\ref{prop:cost}, a second
+bound on the number of ring operations is
+\begin{equation}\label{eq:degree-cost}
+ \poly(N+1)\,2^{9L+N/r}
+ \sum_{u=0}^{\min(q,N,M)}\binom Nu\binom{M-u+k}{k}.
+\end{equation}
+In particular, $\binom{M+k}{k}$ can replace the factor
+$2^{2B\tau NQ}$ in \eqref{eq:cost}.
+\end{proposition}
+
+\begin{proof}
+Fix a node and enumerate the separately measured bits, enforcing
+them in their own groups. Write $\mu_i(x)$ for the remaining
+measurements, padding by zeros to length $k$. In \eqref{eq:px}
+replace their values in the base forms by indeterminates $Y_i$.
+Call the resulting polynomial $P_x(X,Y)$. Then
+$P_x(X,\mu(x))=p_x(X)$. Modulo $z^J$ its $X$-degree is at most $q$.
+Its joint degree in $X,Y$ is at most $M$, since each incidence
+contributes at most one affine factor.
+
+Thin the Boolean coordinates of $x$ at $yw$ as in
+Lemma~\ref{lem:thin}, and the integer coordinates of $\mu(x)$ at $w$
+as in \eqref{eq:binom-thin}. For each $x$ this gives the sum of
+\begin{equation}\label{eq:joint-thinning}
+ (yw)^{|U|}(1-yw)^{|x|-|U|} P_x(\one_U,b)
+ \prod_{i=1}^k
+ \binom{\mu_i(x)}{b_i}w^{b_i}(1-w)^{\mu_i(x)-b_i}
+\end{equation}
+over $U\subseteq\supp x$ and $b\in\Z_{\ge0}^k$.
+On each monomial, the Boolean part contributes at most its
+$X$-degree to both degrees, and the integer part contributes at most
+its $Y$-degree to the $w$-degree. The sum is thus a polynomial
+of degrees at most $q$ in $y$ and $M$ in $w$, with value $p_x(x)$
+at $(1,1)$. We can discard terms with $|U|>q$ or $|U|+\sum_i b_i>M$
+before truncating modulo $(y^{q+1},w^{M+1})$. As before we evaluate
+the resulting polynomial representative only after summation.
+
+For fixed $U,b$, the factor $P_x(\one_U,b)$ is a product over
+groups. Each binomial weight is computed in the group supporting its
+measurement, and the Boolean weight separates as in \eqref{eq:group}.
+Thus a product of group sums suffices even when $b$ is infeasible.
+For $|U|=u$ there are $\binom{M-u+k}{k}$ choices of $b$.
+This proves \eqref{eq:degree-cost}.
+
+The extra variable multiplies the coefficient array size by $M+1$.
+The generalized binomial coefficients needed for a single weight have
+$O((M+1)(Q+\log(M+2)))$ bits since $|\mu_i(x)|\le2^{Q-1}$.
+They can be computed by exact integer arithmetic and then reduced,
+with no factorial inversion. Enumeration can be sequential, so the
+explicit spectral construction retains polynomial space and
+a polynomial overhead in the bit model.
+\end{proof}
+
+More generally, for maximum group size $w_0$ and $b_0$ separately
+measured bits, replace $9L+N/r$ by $b_0+w_0$.
+If only $M'$ occurrences use deformations of degree at most $R-1$
+or ordinary measurement variables, use $M'$ in the joint degree
+and $q=\lfloor M'(R-1)/Q\rfloor$. All other occurrences must then be
+unchanged local inputs or separately fixed bits.
+
+\paragraph{Relation to interpolation.}
+The integer identity is a form of Newton interpolation on a lower
+set, as in the Boolean case~\cite{dyn-floater}. For example, without
+the Boolean variables, truncating the weight of $b$ at total order
+$M$ in $w$ and evaluating at one gives
+\[
+ \prod_i\binom{\mu_i}{b_i}
+ \binom{M-\sum_i\mu_i}{M-\sum_i b_i}.
+\]
+This follows by the alternating partial sum of the binomial series.
+The last factor couples the groups. Retaining $w$ until the group
+products have been evaluated avoids that coupling.

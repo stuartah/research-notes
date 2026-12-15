@@ -40,20 +40,21 @@
     "homogeneous_value_evaluations": 401408,
     "scope": "all retained/projected, slope/intercept/RHS choices; repeated IDs and separate slots"
   },
-  "ekl_inverse_numeric_bounds": {
+  "repeated_positional_ids": {
     "status": "PASS",
-    "cutoff_range": [
-      2,
-      2000
-    ],
-    "rho_range": [
-      1,
-      2000
-    ],
-    "arithmetic": "exact integer exponent comparisons, no floating-point underflow",
-    "scope": "explicit alpha/cutoff and folding-selector numerical inequalities"
+    "keys": 20736,
+    "best_responses": 432
   },
-  "four_edge_translation_normalization": {
+  "ekl_numeric_bounds": {
+    "status": "PASS",
+    "r_s_range": [
+      3,
+      2000
+    ],
+    "coverage_factor": "at least delta_0/8",
+    "scope": "low-rank mass, folding, row sampler, coverage, clean-coordinate repetition"
+  },
+  "historical_v11_path_normalization": {
     "status": "PASS",
     "binary_group_sizes": [
       2,
@@ -63,10 +64,10 @@
     "interior_assignments": 4160,
     "scope": "all endpoints/translation offsets; loops included by equal endpoint labels"
   },
-  "reused_unchanged_component_checks": {
+  "historical_v1_regression_checks": {
     "status": "REUSED",
     "rerun": false,
-    "reason": "unchanged identities already verified in the component-note workflow",
+    "reason": "retained v1 identities, the older coupon bound is not used in the current proof",
     "script_relative_path": "source/checks/prior/check_identities.py",
     "script_sha256": "8a581cce9600b998f7345f3aea27b75ad137171498c88a8cd7e6a9fa930c77e9",
     "results_relative_path": "data/prior_identity_checks.json",
@@ -79,14 +80,18 @@
       "equivariant_fourier_identity": "PASS: all 256 maps, 3 nonzero characters, 3 rational laws"
     }
   },
-  "script_sha256": "e5cf402244785f38c326f4aad9ddd3bc07dcbc626c302ee082eb93461173a1ab",
+  "script_sha256": "f5449a1abf3707aab50d19101e2ea2299b386a1d62824b2318cb46e3fd10bb9b",
   "component_snapshots": {
-    "latent_construction.tex": "0921cd54e6779f339c3c2fadc51940c1e803968462b4cdd69740b50569bf9347",
-    "rank_bounds.tex": "3a205a0f17ed5f926f607e7c4fbff83ab462a2a57cd735d12b86f21267dcdae7",
-    "verifier.tex": "fc4e5f64ec3691b97d2972dda9658f07eb6c696034befb4775114464f5d3331d",
-    "standard_inputs.tex": "ca08876cbc12e9eb547d7f31195c5db69b3ffc3e5b5b5d966e5f965616f80c51",
-    "soundness.tex": "bdabe8c60a81c896c5cc82355280638f58e14fa1d05322c66c30180d4e0cc51a",
-    "completion.tex": "ca639f83285e8deddd4d7f1a2f526f7ed6d21ef7080b9563561542d19d39f0ff"
-  },
-  "elapsed_seconds": 1.164
+    "comparison.tex": "df35116c442ca29742ec37d0a0f9ff4a4e37734c29853b23789a39e4fedbc694",
+    "completion.tex": "91efa988cf48ad174ce6a1f9c52f7c97d967fd28ce2d5cd7f4af8b4da846ddf8",
+    "implementation_appendix.tex": "92fe7d283b78a590d0bcd2cdedcaab936c2b7324152eefc269b725a538f24691",
+    "latent_construction.tex": "bf9906a32b9cff83328d7e0e1c2db457b23082d2ce30f4977fbf3b7bccfef95a",
+    "latent_interface.tex": "85d9e0a80381660731ea405d96aad23d4271e05b437c363a88c83ce58cd03ca6",
+    "maxcut_appendix.tex": "9a8635693dc4a0c968f8269fa6b53c4d32e1c24e9bbb0c0dd45a3f00b3bc1c7d",
+    "maxcut_corollary.tex": "e0fa85fae1c9451a5b70b168bcea85f918d19770c09663c23c7f72ce184d9e28",
+    "rank_bounds.tex": "31ab807af6e1163a7765a702fa4abc5f776e0e4e731e4ab63f5a504a3bcd04e4",
+    "soundness.tex": "2b6617d9d4bbc714c0cd2caa3ab22a61860effd440f200f3610f2c3dacfc8061",
+    "standard_inputs.tex": "7e8c51301affc55c4f66ffe72c76701bf1ac3ea59b4c62d55afee2f5a9d17ada",
+    "verifier.tex": "d112761de092af5c25dbe299fab16e40c405c2ab28a194e71262965098ec20b3"
+  }
 }

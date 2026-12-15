@@ -1,8 +1,7 @@
-# Licensing and attribution status
+# Licensing and attribution
 
-Licensing of the added exposition, original figures, documentation and
-checking scripts is deferred pending clarification of release rights.
-This draft makes no additional license grant for those additions.
+No additional license is granted for the original exposition, documentation,
+figures or scripts added to this note.
 
 The OpenAI source materials retain their Apache License, Version 2.0,
 terms. A copy is in THIRD_PARTY_LICENSE_OpenAI.txt, and NOTICE.txt

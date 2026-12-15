@@ -1,0 +1,14 @@
+{
+  "binomial_coefficients_checked": 5250,
+  "grouped_jet_examples": 48,
+  "moduli": [
+    2,
+    4,
+    6,
+    9,
+    25,
+    257
+  ],
+  "joint_pairs": 4092,
+  "negative_measurement_instances_across_local_scans": 21117
+}

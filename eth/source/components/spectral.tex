@@ -1,11 +1,13 @@
 % Credited reconstruction of the spectral construction of OpenAI and Kintali.
-% Expanded from the private October 28 recovery note; notation follows its interface.
-\section{The inherited spectral deformation}\label{app:design}
+\section{Spectral deformation and sparse placement}\label{app:design}
 We give the construction supplying the interface in
 Section~\ref{sec:group}. The spectral idea and its fixed-parameter
 organization are due to OpenAI and Kintali \cite{openai,kintali}.
-This appendix makes their use in the recovery argument explicit.
-Assume throughout that $r\ge2$, $R\ge32$ and $Q\ge6R$.
+For comparison see also the interval in O'Donnell~\cite{odonnell}
+and the two-group splitting in Kominers~\cite[Section~4.2]{kominers}.
+We allow high degrees in the placement and keep the group and
+measurement costs separate.
+Assume throughout that $r\ge2$, $R\ge1$ and $Q\ge6R$.
 
 \subsection{Commuting swaps and a low-rank error}
 Index an auxiliary array by
@@ -31,13 +33,16 @@ $W\psi=j(\psi)\psi$ and $V\psi=(-1)^{j(\psi)}\psi$.
 For a uniformly selected basis vector, $j$ is binomial with $Q$ trials
 and success probability $(r-1)/(2r)$, hence mean between $Q/4$ and $Q/2$.
 
-Put $b=\lfloor\E j-(R-1)/2\rfloor$ and take the $R$ consecutive
-integers $b,\ldots,b+R-1$. They lie in $[0,Q]$, and every excluded integer has distance at
-least $R/4$ from the mean under the displayed assumptions. Interpolate
+Take $b$ to be a nearest integer to $\E j-(R-1)/2$, breaking ties
+downwards. The $R$ consecutive integers $b,\ldots,b+R-1$ lie in
+$[0,Q]$ by the bounds on the mean and $Q\ge6R$. The two adjacent
+excluded integers are both at distance $(R+1)/2$ from the interval
+center, which is within $1/2$ of $\E j$. Thus every excluded integer
+has distance at least $R/2$ from the mean. Interpolate
 $f(j)=(-1)^j$ on this interval with $\deg f\le R-1$, and put
 $K=Vf(W)$. An elementary binomial tail bound gives at most
 \begin{equation}\label{eq:bad}
- c\le2D\exp(-R^2/(8Q))
+ c\le2D\exp(-R^2/(2Q))
 \end{equation}
 exceptional basis vectors. For clarity, if $Y$ is a Bernoulli variable,
 $g(\lambda)=\ln\E e^{\lambda(Y-\E Y)}$ satisfies
@@ -55,14 +60,14 @@ array $\zeta\in\Q^{\mathcal B}$,
  \psi\langle\psi,\zeta\rangle.
 \end{equation}
 Thus the error is supplied by $c$ integer linear measurements
-$\langle\psi,\zeta\rangle$. Each has coefficient $\ell_1$ norm at most
-$D$. All reconstruction coefficients are fixed rational numbers.
+$\langle\psi,\zeta\rangle$, one for each basis vector outside the interval.
+We may include an exceptional vector even if its coefficient is zero.
 
 \subsection{Sparse disagreements give a low-degree deformation}
 Expanding $Vf(W)$ gives a linear combination of permutation matrices,
 each a product of all swaps except at most $R-1$ of them. Indeed an
 expanded term in a power $W^k$, $k\le R-1$, contains swaps from at most
-$k$ coordinates; multiplying by $V$ cancels at most those coordinates.
+$k$ coordinates. Multiplication by $V$ cancels at most those coordinates.
 Consequently
 \[
  K[u,w]\ne0\quad\Longrightarrow\quad
@@ -80,74 +85,83 @@ At node $t$, a non-error summand can survive only when
 $a_w(t)=d_u(t)$. This is the local dependence used to assign each
 factor to a group.
 
-\subsection{Deterministic placement of the formula's incidences}
-An incidence is a pair $(e,v)$ with $v\in I_e$.
-Give each variable a schedule $a_v\in[r]^Q$ and each factor a schedule
-$d_e\in[r]^Q$, and label incidence $(e,v)$ by
-$u(e,v)=(a_v,d_e)\in\mathcal B$.
-Let $c_u$ count incidences with label $u$, and let $n_{t,g}$ count
-variables with $a_v(t)=g$. Consider
-\[
- \Phi_{\rm bal}=\sum_u(c_u-M/D)^2,\qquad
- \Xi=\sum_{t,g}(n_{t,g}-N/r)^2.
-\]
-Initially choose the schedules independently and uniformly, only to
-estimate these potentials. In the collision expansion of $\Phi_{\rm bal}$, pairs
-of incidences are independent unless they share a variable or a factor.
-At most five incidences per incidence share a variable or factor,
-including itself, because both incidence degrees are at most three.
-Thus $\E\Phi_{\rm bal}\le5M\le6M$; we retain the latter bound below.
-Direct variance summation gives $\E\Xi\le QN$.
+\subsection{Deterministic placement of sparse incidences}
+Write $L=r^Q$, so $D=L^2$. Assume $N\ge D$ and $L\ge9$.
+A schedule is a word in $[r]^Q$. We choose a schedule $a_v$ for
+each variable and $d_e$ for each factor. At node $t$ the groups
+are indexed by the letters $a_v(t)$ and the assigned group of a
+factor is $d_e(t)$. The goal is to balance the groups and bound the
+number of incidences sharing a pair of schedules. For a related
+greedy labeling with distinct pairs, see O'Donnell~\cite[Lemma 4.1]{odonnell}.
 
-Fix schedules successively, choosing a value for which the conditional
-expectation of $\Phi_{\rm bal}/(6M)+\Xi/(QN)$ does not increase. A choice exists
-by averaging. It is computable in polynomial time for fixed parameters:
-each collision term involves at most four schedules, each taking one
-of the fixed number $r^Q$ of values. The group-size terms involve at
-most two. Their conditional expectations are exact rational numbers.
-At completion,
-$\Phi_{\rm bal}\le12M$ and $\Xi\le2QN$. If $M\ge12D^2$ and $N\ge2Qr^2$, then
+\paragraph{High degrees.}
+Call a variable heavy if it occurs more than $BN/(3L)$ times.
+There are fewer than $9L$ such variables by \eqref{eq:incidences}.
+Measure each heavy bit once at every node, within its own group, and
+use $L_{e,v}(T;X)=X_v$ for its incidences. Its value is then available
+to every group after conditioning on the measurements. If every
+variable has at most three occurrences, there are no heavy bits
+because $BN/(3L)\ge L/3\ge3$.
+
+\paragraph{Variables.}
+Give each light variable weight equal to its degree, and the heavy
+ones weight zero. Order variables by nonincreasing weight. Identify
+the alphabet with $\Z/r\Z$ and order all $L$ words in orbits of the
+simultaneous cyclic shift of every letter. Each orbit contains $r$
+words and uses every letter once at each node. Assign the variables
+in order, cycling through this word list. Each group has size at most
+$\lceil N/r\rceil$ by partitioning into complete orbits and a final
+partial orbit, regardless of weights. Each word receives weight at most
+\[
+ BN/(3L)+M/L\le (10/3)BN/L.
+\]
+Indeed the first weight is at most $BN/(3L)$, and each later weight
+on that word is at most the average of the preceding $L$ weights.
+For a fixed word these preceding blocks are disjoint.
+
+\paragraph{Factors.}
+Keep loads $c_{a,d}$ counting light incidences with pair of schedules
+$(a,d)$. Process one factor $e$ at a time. Let $A_e$ be the set of
+distinct schedules of its light variables. Choose $d_e$ minimizing
+$\sum_{a\in A_e}c_{a,d_e}$ before the update, breaking ties by the word
+order. Since $|A_e|\le3$, the average over choices of $d_e$ is at most
+$10BN/L^2$. Each updated entry increases by at most three, even if
+all variables of a factor have the same schedule. Consequently
 \begin{equation}\label{eq:balance}
- c_u\le M/D+\sqrt{12M}\le2M/D,\qquad
- n_{t,g}\le N/r+\sqrt{2QN}\le2N/r.
+ h:=\max_{a,d}c_{a,d}\le 10BN/D+3\le13BN/D.
 \end{equation}
-This argument proves existence and deterministic construction together.
+All choices are deterministic, with variable indices resolving weight
+ties and factors taken in input order. When all degrees are at
+most three, the variable sorting step can be omitted. Each word then
+has weight at most $3\lceil N/L\rceil\le (10/3)BN/L$ since
+$N/L\ge L\ge9$.
 
 \subsection{Transfer to the original variables}
-Take $h=\max_u c_u\le2M/D$ copies of the auxiliary array. Assign
-incidences of the same label to distinct copies. In the assigned slot
-store the original variable symbol $X_v$, filling unused slots with zero.
-For $(e,v)$ use the corresponding $P_{u(e,v)}$ as $L_{e,v}$.
-If a symbol occurs in several slots it always denotes the same original
-variable; this placement introduces no new Boolean variables.
+Take $h$ copies of the array, assigning light incidences with the same
+label $u(e,v)=(a_v,d_e)$ to distinct copies. In the assigned slot store
+the symbol $X_v$ and fill unused slots with zero. Use the corresponding
+$P_{u(e,v)}$ as $L_{e,v}$ for that incidence. Repeated occurrences always
+refer to the same original variable. If $h=0$ no arrays are needed.
 
-At node $t$, put $v$ in group $a_v(t)$ and assign factor $e$ to group
-$d_e(t)$. A surviving local summand in \eqref{eq:auxdeform} uses only
-symbols in that group, since its schedule satisfies
-$a_w(t)=d_e(t)$. Split each exceptional measurement from
-\eqref{eq:error}, in each array copy, into its $r$ restrictions to these
-groups. Repeated symbols may aggregate coefficients, but cannot increase
-their total absolute sum beyond $D$. If
-\begin{equation}\label{eq:condition}
- 2e^{-R^2/(8Q)}\le\tau/(3r),
-\end{equation}
-then $c\le D\tau/(3r)$ and the number of restricted measurements is
+At node $t$, the surviving local summands of \eqref{eq:auxdeform}
+use only symbols in group $d_e(t)$, since $a_w(t)=d_e(t)$.
+As in Kominers~\cite[Section~4.2]{kominers}, split each exceptional
+measurement of \eqref{eq:error} in each copy by the first letter at $t$. The basis vector there is
+either $e_{aa}$ or $e_{ab}\pm e_{ba}$, so at most two groups occur.
+Fixing a group leaves at most one nonzero local entry and at most
+two choices in each of the remaining $Q-1$ positions. Thus each
+restricted measurement has coefficient $\ell_1$ norm at most
+$2^{Q-1}$, even after repeated symbols are combined.
+
+By \eqref{eq:parameters}, $2\exp(-R^2/(2Q))\le\tau/13$.
+Equations~\eqref{eq:bad} and~\eqref{eq:balance} therefore give at most
 \[
- rhc\le hD\tau/3\le2M\tau/3\le2\tau N.
+ 2hc\le 2(13BN/D)(D\tau/13)=2B\tau N
 \]
-The degree, zero-value and group conditions in
-Section~\ref{sec:group} now follow. All data are explicitly constructible
-in polynomial time for fixed parameters.
-
-For \eqref{eq:parameters}, $D=r^{2Q}$ agrees with the stated
-$s^{2s^4}$, and \eqref{eq:condition} becomes
-$2e^{-s^2/8}\le1/(3s^7)$, valid for all integers $s\ge13$.
-We retain $s\ge64$ from Kintali's parameter choice.
-The threshold $N_0(s)=\max(12D^2,2Qr^2)$ makes \eqref{eq:balance}
-applicable because $M\ge N$.
-Finally, all auxiliary matrices and their coefficients are fixed for
-this $s$. Substituting original variables into an array row only sums
-at most $D$ fixed rational coefficients. The possible node
-representations are also formed from fixed rational data. Their
-denominator primes therefore belong to a fixed finite set. This proves
-the finite-prime-set assertion used in Section~\ref{sec:ring}.
+restricted measurements in addition to the heavy bits. This proves
+all the conditions of Section~\ref{sec:group}. Finally, $W$ and the
+squared basis norms require only powers of two in denominators.
+Interpolation of $f$ uses differences of magnitude at most $R-1$,
+and the factors in \eqref{eq:auxdeform} divide only by integers
+from $1$ through $Q$. These are precisely the sources of denominators
+needed in Section~\ref{sec:ring}.

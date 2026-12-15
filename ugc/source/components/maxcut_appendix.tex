@@ -3,44 +3,88 @@
 This consequence uses the established Khot--Kindler--Mossel--O'Donnell
 reduction \cite{kkmo}, whose analytic input is the Majority Is Stablest
 theorem of Mossel--O'Donnell--Oleszkiewicz \cite{moo}.
-These results are additional inputs to this section, not to
-Theorem~\ref{full:main}.
+Only this section requires these additional inputs.
 For a graph with nonnegative rational edge weights, write
 $\operatorname{MC}(H)$ for its maximum cut weight. Test probabilities
-give weights summing to one; loops contribute zero and may be deleted
+give weights summing to one. Loops contribute zero and may be deleted
 without renormalizing.
 
-\begin{proposition}[The KKMO reduction]\label{mc:kkmo}
-Fix a rational $-1<\rho<0$ and an error $\zeta>0$. There is a
-$\gamma>0$, depending only on $\rho,\zeta$, with the following property.
+\begin{proposition}[KKMO with degree-weighted sampling]\label{mc:kkmo}
+Fix a rational $-1<\rho_{\rm cut}<0$ and an error $\zeta>0$. There is a
+$\gamma_{\rm cut}>0$, depending only on $\rho_{\rm cut},\zeta$, with the following property.
 For every fixed source alphabet, a deterministic polynomial-time map
-sends a bipartite Unique Games instance $G$ to a rational weighted graph
-$H$ such that, with $c=(1-\rho)/2$ and $s=\arccos(\rho)/\pi$,
+sends a nonempty unweighted bipartite Unique Games instance $G$ to a rational weighted graph
+$H$ such that, with $c=(1-\rho_{\rm cut})/2$ and $s=\arccos(\rho_{\rm cut})/\pi$,
 \[
  \operatorname{val}(G)\ge1-\eta
     \ \Longrightarrow\ \operatorname{MC}(H)\ge c(1-2\eta),
  \qquad
- \operatorname{val}(G)\le\gamma
+ \operatorname{val}(G)\le\gamma_{\rm cut}
     \ \Longrightarrow\ \operatorname{MC}(H)\le s+\zeta.
 \]
 The total weight, including possible loops, is one.
 \end{proposition}
 
-This is the quantitative reduction in \cite[Section~8]{kkmo}, before its
-final adjustment of $\rho$. It tests two noisy long-code bits and accepts
-when they differ. The soundness constant is independent of the source
-alphabet. For an irregular source graph, sample the left vertex with
-probability proportional to its degree and then sample each incident
-constraint independently. This makes each sampled constraint uniform.
-All averages and the influence-decoding argument in that section use
-this left-vertex measure; no regularization is needed. Rational $\rho$
-makes every test weight rational, and a fixed alphabet makes the
-long-code tables of constant size.
+\begin{proof}
+Section~8 of \cite{kkmo} assumes regularity on the left. We give the
+adaptation for a nonempty bipartite game with uniform sampling of edge
+occurrences. Omit isolated vertices. Write $m$ for the number of
+occurrences, $L$ for the alphabet size, and $\pi_e$ for the permutation
+from left labels to right labels on $e=(v,w)$.
+
+The cut assigns signs $f_w(x)$ to vertices $(w,x)$ with
+$x\in\{-1,1\}^L$. Choose a left vertex $v$ with probability
+$\deg(v)/m$, then two incident occurrences $e,e'$ independently
+and uniformly with replacement. Independently draw uniform $X$ and
+form $Y$ by flipping each sign independently with probability $c$.
+Put $(P_e x)_{\pi_e(i)}=x_i$. Join $(w,P_e X)$ to $(w',P_{e'}Y)$
+with the probability of this outcome as weight, combining repeated
+edges. The weights are rational and sum to one. For fixed $L$ and
+$\rho_{\rm cut}$ this construction takes polynomial time.
+
+Each sampled occurrence has marginal probability
+$(\deg(v)/m)/\deg(v)=1/m$. Given a labeling violating at most an
+$\eta$ fraction, use the cut $f_w(x)=x_{\mathrm{label}(w)}$.
+With probability at least $1-2\eta$ both occurrences are satisfied.
+Conditional on such a pair, the two signs read the same left
+coordinate of $X,Y$ and disagree with probability $c$.
+
+Conversely, set $g_v(x)=\E_{e\mid v}f_w(P_ex)$. Here $X,Y$ are coordinatewise $\rho_{\rm cut}$-correlated signs.
+Conditional independence of the occurrences given $v,X,Y$ makes the cut weight
+\[
+ \E_v D_v,\qquad D_v=\tfrac12(1-\E[g_v(X)g_v(Y)]) .
+\]
+Suppose this exceeds $s+\zeta$. Since $0\le D_v\le1$, the vertices
+with $D_v>s+\zeta/2$ have degree-weighted mass greater than
+$\zeta/2$, since $\E_v D_v\le s+\zeta/2+\Prob_v[D_v>s+\zeta/2]$.
+For each such $v$, $\E[g_v(X)g_v(Y)]<1-2s-\zeta$. Thus Proposition~7.5 of \cite{kkmo},
+applied to the $[-1,1]$-valued function $g_v$ with correlation $\rho_{\rm cut}$ and tolerance
+$\zeta$, gives a coordinate $i_v$ with
+\[
+ I_{i_v}(g_v)\ge\nu,\qquad
+ I_i(f)=\sum_{S\ni i,\ |S|\le k}\widehat f(S)^2 ,
+\]
+where $k\ge1$ and $\nu>0$ depend only on $\rho_{\rm cut},\zeta$.
+Here the characters are products of signs. No balance assumption
+on $g_v$ is needed. Convexity of the square and permutation of
+coordinates give
+\[
+ \nu\le I_{i_v}(g_v)\le\E_{e\mid v}I_{\pi_e(i_v)}(f_w).
+\]
+Give $v$ the label $i_v$ and label other left vertices arbitrarily.
+For each right vertex $w$, choose one label with probabilities
+$I_j(f_w)/k$, assigning any leftover probability to a fixed label.
+This is possible since $\sum_j I_j(f_w)\le k\|f_w\|_2^2=k$.
+For every selected left vertex the expected fraction of incident
+constraints satisfied is at least $\nu/k$. Averaging with the same
+degree weights gives a labeling of value greater than
+$\zeta\nu/(2k)$. Thus $\gamma_{\rm cut}=\min\{1/2,\zeta\nu/(2k)\}$ suffices.
+\end{proof}
 
 We include the graph-model conversion to make the simple unweighted
-conclusion explicit. The construction is adapted from
-\cite[Appendix~B]{openai-maxcut}; an interval Fourier bound reduces its six
-field coordinates to two.
+conclusion explicit. For comparison see the conversion
+in \cite[Appendix~B]{openai-maxcut}. Here we reuse the same disjoint
+graphs as for the Unique Games constraints.
 
 \begin{lemma}[Removing weights]\label{mc:unweight}
 For every fixed $\tau>0$, a deterministic polynomial-time algorithm
@@ -52,73 +96,31 @@ one to a simple unweighted graph $J$ and an integer $Q>0$ satisfying
 \]
 \end{lemma}
 \begin{proof}
-Replacing $\tau$ by a smaller fixed positive rational if necessary,
-we may assume $\tau$ is rational.
-Delete loops and sum parallel weights. Put
-$A_0=\lceil\max\{2,N^2/\tau\}\rceil$ and
-$L=1+\lceil\log_2 A_0\rceil$. Bertrand's postulate supplies a prime
-$16A_0L<p<32A_0L$, found by trial division in polynomial time for fixed
-$\tau$. Replace each vertex by a cluster
-$\mathbb F_p^2$. For $u<v$, let $I_{uv}\subseteq\mathbb F_p$ consist
-of the first $\lfloor pw_{uv}\rfloor$ residues, and join cluster
-vertices $x,y$ exactly when $x\cdot y\in I_{uv}$. There is at most one
-edge per pair of vertices and there are no within-cluster edges.
-Set $Q=p^4$.
-
-For subsets $A,B$ of two clusters, the number of edges between them
-differs from $w_{uv}|A||B|$ by at most $p^3(H_m+1)$, where
-$m=(p-1)/2$ and $H_m=\sum_{j=1}^m1/j$.
-Indeed, for each nonzero additive character $\psi_h$ of $\mathbb F_p$,
-the matrix $M_h(x,y)=\psi_h(x\cdot y)$ satisfies
-$M_hM_h^*=p^2I$, by character orthogonality, and hence
-$\|M_h\|=p$. For $h\in\{1,\ldots,p-1\}$, the normalized interval
-coefficient $\beta_h=p^{-1}\sum_{t\in I_{uv}}e^{-2\pi iht/p}$ satisfies,
-by summing its geometric series,
-\[
- |\beta_h|\le\frac1{p\sin(\pi h/p)}
- \le\frac1{2\min(h,p-h)},\qquad
- \sum_{h\ne0}|\beta_h|\le H_m.
-\]
-The second inequality uses $\sin(\pi x)\ge2x$ for $0\le x\le1/2$.
-Fourier inversion and Cauchy--Schwarz bound the nonconstant contribution
-on $A\times B$ by $pH_m\sqrt{|A||B|}\le p^3H_m$.
-Rounding $pw_{uv}$ contributes at most $|A||B|/p\le p^3$ more.
-
-A cut defines proportions $a_u$ of each cluster on one side. Its
-normalized size therefore differs by at most
-$N(N-1)(H_m+1)/p<\tau$ from
-\[
- \sum_{u<v}w_{uv}\bigl(a_u(1-a_v)+(1-a_u)a_v\bigr).
-\]
-This expression is the expected weight of an independent random cut
-of $H$, and is at most $\operatorname{MC}(H)$. Conversely, placing
-each entire cluster according to an optimal cut of $H$ gives the
-opposite inequality, with the same error. To check the strict error bound,
-\[
- H_m+1\le2+\log p
- <2+5\log2+(L-1)\log2+\log L
- \le2L+5<16L.
-\]
-Here $L\ge2$ and $\log L\le L-1$. The prime lower bound and
-$A_0\ge N^2/\tau$ now imply the claim. Enumeration takes polynomial
-time for fixed $\tau$, including exact computation of the rational
-rounding integers.
+Choose rational $0<\tau'<\min\{\tau,1\}$. Delete all loops without
+renormalizing. An edge of Max-Cut is a permutation constraint on
+two labels requiring one to be the complement of the other.
+Apply the construction in Appendix~\ref{app:rounding} with
+error $\tau'$ and a null outcome for the missing mass. The clouds
+correspond to the original vertices, regardless of how the edges
+are oriented. The resulting simple graph has maximum cut size
+divided by $Q=q^2m^2$ within $\tau'$ of the original maximum cut
+weight. This includes the case of no nonloop edges.
 \end{proof}
 
 \subsection{Proof of the hardness consequence}
 
 
 \begin{proof}[Proof of Corollary~\ref{mc:optimal}]
-By continuity choose a rational $\rho\in(-1,0)$ such that
+By continuity choose a rational $\rho_{\rm cut}\in(-1,0)$ such that
 $\Delta=\alpha c-s>0$. Choose positive fixed rational
 $\eta,\zeta,\tau$ sufficiently small that
 \[
  2\alpha c\eta+\zeta+(1+\alpha)\tau<\Delta,
  \qquad \eta<1/2.
 \]
-Obtain $\gamma$ from Proposition~\ref{mc:kkmo}, and apply
+Obtain $\gamma_{\rm cut}$ from Proposition~\ref{mc:kkmo}, and apply
 Theorem~\ref{full:main} with completeness error $\eta$ and any
-positive soundness error below $\min\{\gamma,1/2\}$.
+positive soundness error below $\min\{\gamma_{\rm cut},1/2\}$.
 Compose with Proposition~\ref{mc:kkmo} and Lemma~\ref{mc:unweight}.
 The resulting simple graph has normalized optimum at least
 $c(1-2\eta)-\tau$ in the satisfiable case and at most
@@ -135,7 +137,7 @@ composition has polynomial running time.
 Goemans and Williamson's semidefinite-programming algorithm achieves
 the matching approximation threshold, up to arbitrarily small numerical
 error \cite{gw}.
-The UGC-to-Max-Cut implication and the threshold are due to KKMO;
+The UGC-to-Max-Cut implication and the threshold are due to KKMO.
 Theorem~\ref{full:main} supplies their Unique Games premise.
 OpenAI also gives a separate direct proof \cite{openai-maxcut}, beginning
 from affine 2-to-1 games. Its hidden zero-coordinate decoder shares the

@@ -1,84 +1,33 @@
 # On the spectral refutation of the Exponential Time Hypothesis
 
-[Note landing page and current sources](https://github.com/stuartah/research-notes/tree/main/eth)
+Stuart Hadfield · USRA Research Institute for Advanced Computer Science
 
-Stuart Hadfield, living draft version 1.0, December 10, 2026.
+Version 1.1 · 15 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
 
-This source accompanies a reading companion to the claimed spectral
-ETH refutation of OpenAI and
-Shiva Kintali. Its limited purpose is the one-subset recovery regrouping and
-a compact prime-power implementation of the fixed-parameter arithmetic.
-The theorem and spectral architecture are credited in the manuscript.
+Section 2 defines the shared-query model. Section 3 recovers both Boolean and integer coordinates. Section 5 compares the rates. Appendix A supplies the original spectral framework and Appendix B optimizes its range estimate. Appendices C and D analyze the rank and placement estimates. Appendix E inventories the checks.
 
-The introduction distinguishes this recovery-focused account from
-Anthropic's separate tensor-contraction proof, Mazor--Pass's elementary
-alternative and O'Donnell's exposition. It also points to the analysis
-of constants by Dias--Lima and recent consequences for deterministic
-simulation and parameterized algorithms.
-
-The dated status paragraph identifies the sources and the note's local
-variants as unrefereed. The note cites Impagliazzo--Paturi for ETH itself
-and Impagliazzo--Paturi--Zane, Corollary 1 on journal page 523, for
-sparsification. OpenAI's Lemma 3.3 and Eq. (3.14) are explicit points of
-comparison. The PDF carries an upstream attribution and license notice;
-the source manifest records the scripts and exact finite-check files.
-
-Contact: stuart.hadfield@columbia.edu.
+Section 5 and Appendices C and D give the interval construction, its finite bounds and the matching order of the full-array estimate. The earlier two-term calculation is confined to fixed orbit residuals. The same order holds for the post-substitution enumeration charge with a common set of separate bits, even with unrestricted shared linear forms. For the padded interval construction, a dimension lower bound on the attainable image now allows the exposed variables to vary by node. For arbitrary polynomial rows, a gap remains. Counting algorithms may avoid these charges. OpenAI’s Appendix D is asymptotically stronger at fixed density. Kominers already gives the two-group splitting. Subbarao already gives the one-subset identity and its grouped implementation. See Section 1 for the comparison with Ding’s reconstruction and iterator bounds.
 
 ## Build
 
-From the package root, with a standard LaTeX installation:
+Use a standard TeX Live installation with the packages named in `main.tex`. From the note root, run the following commands.
 
-    pdflatex -halt-on-error -interaction=nonstopmode main.tex
-    bibtex main
-    pdflatex -halt-on-error -interaction=nonstopmode main.tex
-    pdflatex -halt-on-error -interaction=nonstopmode main.tex
+```sh
+pdflatex -halt-on-error -interaction=nonstopmode main.tex
+bibtex main
+pdflatex -halt-on-error -interaction=nonstopmode main.tex
+pdflatex -halt-on-error -interaction=nonstopmode main.tex
+pdflatex -halt-on-error -interaction=nonstopmode main.tex
+```
 
-Alternatively use `latexmk -pdf -halt-on-error main.tex`.
-No shell escape or nonstandard class is required. `main.tex` and `bib.bib`
-are at the root; the credited construction and checks appendix are under
-`source/components/`. No external figures or Python are needed for the PDF build.
+The output is main.pdf. Place an unchanged ETH-v1.1-Source.zip next to main.tex to embed the optional source archive. No network, shell escape, external figures or Python are required for typesetting.
 
-## Exact finite checks
+## Reproduce the checks
 
-Python 3.10 or later, standard library only:
+Run `python3 source/verify.py` in the original source checkout with Python 3.10 or later, standard library only and assertions enabled. This validates the SHA-256 hashes in `source/source_manifest.json` and runs the current suites in a temporary directory. The manifest excludes itself and build products. A deliberate source edit will therefore trigger a hash mismatch. Individual scripts can be run separately after editing.
 
-    python3 source/check_recovery.py --output data/check_recovery_results.json
-    python3 source/check_grouped_recovery.py --output data/grouped_recovery_results.json
+The verification script compares JSON values, ignoring interpreter version metadata and allowing a small relative tolerance on floating-point values. The [data guide](../data/README.md) describes each result. Seeded sample sequences can depend on the Python release.
 
-The first suite is retained from the October 28 note. Its fixed seed is
-21458. The second suite, seed 20261210, compares the grouped modular
-algorithm against independent exact rational summation on small supplied
-deformation systems. The measurements have signed coefficients and some
-tuples are infeasible. The tests include orders larger than the residue
-characteristic, and the direct polynomials have nonintegral coefficients.
-The included JSON files give exact test scope and counts.
+## Provenance
 
-These checks do not implement the asymptotic spectral algorithm, certify
-an ETH refutation, reproduce a Lean development or establish novelty.
-
-## Attribution and versions
-
-`source/upstream_source.json` records the primary-source URLs and hashes.
-The external source papers are not redistributed in this package. The
-OpenAI license is retained in `source/THIRD_PARTY_LICENSE_OpenAI.txt` and
-the derivative nature of this exposition is stated in `source/NOTICE.txt`.
-Licensing of the added text and original scripts is deferred pending
-clarification of release rights. See source/LICENSE.md. Upstream terms
-and notices are preserved in the PDF and source package.
-
-The concise AI disclosure is on the first page. The source and checks are
-AI-assisted; the manuscript makes no claim of independent human peer review
-or formal verification. The note gives no practical performance claim.
-
-LIVING DRAFT
-This note is intended for public GitHub and website posting as a living draft,
-updated sporadically. No independent human proof sign-off is asserted.
-See CHANGELOG.md for revisions.
-
-REVISIONS
-Version 1.0 is the initial living draft. Substantive later revisions may
-advance the version; small edits are recorded by date in CHANGELOG.md.
-
-PDF NOTICE ATTACHMENTS
-The standard embedfile package embeds source/NOTICE.txt and the upstream Apache 2.0 license in the PDF without adding visible pages. The same files remain in the source archive.
+The note was generated with OpenAI ChatGPT through interactive, author-directed review. The first-page disclosure describes the limits of that review. [Source records](upstream_source.json) identify the pinned originals. The [notice](NOTICE.txt) and [upstream license](THIRD_PARTY_LICENSE_OpenAI.txt) are also embedded in the manuscript. [Reuse terms](LICENSE.md) remain unchanged. The original papers are not bundled here.

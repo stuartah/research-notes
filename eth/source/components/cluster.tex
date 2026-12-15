@@ -1,0 +1,325 @@
+\section{Using the incidence graph to reduce the degree}\label{app:forest}
+
+Each occurrence sent through an array contributes at most $R-1$ to the
+degree of $H$. If its variable and clause use the same word, we can
+instead leave the occurrence equal to $X_v$ at every node. We group the vertices along a spanning forest. This requires a
+larger input threshold for a given array size. All formulas have width at most three.
+
+\begin{proposition}[Placement using a spanning forest]\label{prop:forest}
+Let $s\ge64$, $r\ge2$ and $Q\ge1$ be integers with $D=r^{2Q}$, $N\ge Ds^{16}$ and
+$M\le3BN$. Set
+\[
+ C=2B,\quad b_0=3B,\quad
+ C_s=C+2(1+3B)/s^2,\qquad \omega_s=4\sqrt B/s^5.
+\]
+If each variable occurs at most three times take $B=C=1$ and $b_0=0$.
+There is a deterministic polynomial-time placement with groups of
+size at most $N/r+\omega_s N$, at most $(b_0/s^2+\omega_s)N$ separately measured
+bits and at most $C_sN$ array incidences. It needs at most
+$\lceil C_sN/D\rceil$ copies of the array.
+\end{proposition}
+\begin{proof}
+Put $H_0=s^2$. Start with the bipartite incidence graph on variables
+and clauses. Measure every variable of degree above $H_0$ as a separate
+bit and remove its edges, keeping all vertices. This costs at most
+$b_0N/H_0$ bits. Reuse the measured bit unchanged at its occurrences.
+There are at most $(1+3B)N$ vertices, as every remaining original
+clause had at least one incidence before the removals.
+
+In each connected component take a rooted spanning tree. Working
+upwards, whenever the remaining subtree at a vertex reaches $H_0$
+vertices, detach it as a part. At most one smaller remainder is left
+in each component. Thus each part has at most
+$1+H_0(H_0-1)\le H_0^2$ vertices, and a component with $v\ge H_0$
+vertices has at most $2v/H_0$ parts. A smaller component needs one
+part and has no crossing edges. A component with $e$ edges and $b$
+parts has at most $e-v+b$ crossing edges, since at least $v-b$
+tree edges stay inside. The clause side has at least $e/3$ vertices.
+In the bounded-occurrence case the variable side also has at least
+$e/3$. Hence the number $M_*$ of crossing edges satisfies
+\[
+ M_*\le C N+2(1+3B)N/H_0=C_s N .
+\]
+Every other remaining occurrence can use its own symbol unchanged.
+
+Give each part an independent uniform word in $[r]^Q$, shared by
+all its variables and clauses. Let $n_{tg}$ be the group sizes and
+$c_{ad}$ the crossing counts by ordered word pair. Consider
+\[
+ Z=\sum_{t,g}(n_{tg}-N/r)^2+
+   D\sum_{a,d}(c_{ad}-M_*/D)^2.
+\]
+For each node, summing the group variances gives at most the sum of
+squared variable counts in the parts, at most $H_0^2 N$.
+A crossing edge joins distinct parts and has a uniform word pair.
+Before multiplying by $D$, expand the cell sum as an ordered
+pair sum. Edges
+sharing no part give zero covariance. Every other pair contributes
+at most one after summing over cells, since its contribution is the
+probability of identical cells minus $1/D$.
+The crossing degree of a part is at most $H_0^3$, giving
+\[
+ \E Z\le QH_0^2 N+2DH_0^3 M_*\le 7B D H_0^3N .
+\]
+Here $Q\le 4^Q\le D$ for every $Q\ge1$. Fix the words successively, always minimizing the
+conditional expectation of $Z$. It suffices to expand the squares
+and enumerate the words of at most four parts per term, with at
+most $r^Q=\sqrt D\le\sqrt N$ choices per part. This is deterministic
+polynomial work, including the rational comparisons. In the resulting
+placement,
+\[
+ |n_{tg}-N/r|\le\sqrt Z\le\sqrt{7B}\,N/s^5\le\omega_s N.
+\]
+Set $h=\lceil C_s N/D\rceil$. Keep at most $h$ crossing occurrences per
+cell, filling the available slots first. By Cauchy--Schwarz the number
+discarded is at most
+\[
+ \sum_{a,d}(c_{ad}-h)_+
+ \le\sqrt{D\sum_{a,d}(c_{ad}-M_*/D)^2}\le\omega_s N .
+\]
+Measure the variable of each discarded occurrence as a separate bit,
+once per distinct variable. Use its value unchanged at that occurrence,
+even if another occurrence uses an array slot. Give the retained
+occurrences distinct slots with the specified words and fill unused
+slots with zeros. Within a part the source and target words agree at
+all nodes, so all internal occurrences are local. This proves every
+claim, including the case of isolated vertices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:improved}]
+Use Theorem~\ref{thm:faces} on each of the $h$ copies. The number of
+measurements needed at any node, apart from individual bits, is at most
+$hD\beta\le (C_s+s^{-16})\beta N$. There are at most $C_sN$ deformed
+occurrences. Each gives degree at most $R-1$ in $T$ and at most one
+in the joint recovery variables. Upon fixing the singleton bits, every
+unchanged occurrence uses a local variable or a known bit. Hence it
+contributes zero to both degrees. Apply the proof of Proposition~\ref{prop:integer-thinning}
+with these degree bounds. In \eqref{eq:degree-cost} the exponent
+$9L+N/r$ is replaced by $(b_0/s^2+2\omega_s+1/r)N$, the sum
+of the bit and group bounds in Proposition~\ref{prop:forest}.
+Bound the second binomial by its value at $u=0$.
+For integers $i,j\ge0$ we have
+$\binom{i+j}j\le2^{(i+j)\Htwo(j/(i+j))}$, with value one at $i=j=0$.
+The exponent is increasing in each argument. Combining this with the
+subset entropy estimate, group bound and separate bit count gives
+\eqref{eq:forest-rate}. All interpolation and measurement denominators
+obey the prime restriction of Section~\ref{sec:ring}. Constructing
+the faces, assigning the words and evaluating the integer weights use
+only polynomial overhead and space, since $D\le N$.
+
+For the limiting assertion use the upper-bound choices of
+Proposition~\ref{prop:orbit-second}. For these parameters $\beta=O(s^{-2}/\sqrt{\ln s})$.
+Replacing $C$ by $C_s$ changes the subset entropy by
+$O_B((\ln s)^{3/2}/s^4)$ by differentiation, and the measurement
+multiplier stays bounded. The extra bit and group errors are
+$O_B(s^{-2})$. These costs fit inside the stated remainder.
+\end{proof}
+
+\subsection{Limits of local placement}\label{sec:locality}
+
+To bound the number of occurrences that any placement can keep
+local, it suffices to consider one node. An occurrence is \emph{local}
+at that node if its variable is in the group assigned to its clause.
+A separately measured bit may also supply its occurrences. Treat all
+other occurrences as requiring array slots. This is a restriction
+on the representation. The proof uses the usual local sparsity
+condition for small vertex sets (see, for example, \cite{kriv}).
+We prove the needed bipartite version with its parameter dependence.
+
+\begin{lemma}[Sparse formulas with few local occurrences]\label{lem:hardplace}
+Fix integers $B\ge1$, $d\ge3B$, put $\alpha=3B/d$, and take
+$0<\epsilon<1$. There is $\sigma>0$ such that for arbitrarily large
+$N$ there are width-three formulas with $N$ declared variables,
+at most $BN$ clauses, maximum occurrence count $d$ and the following
+property. For every placement with groups of size at most $\sigma N$
+and at most $bN$ separately measured bits, the required number of
+array slots per declared variable is at least
+\[
+ 3B-(1+\epsilon)(B+\alpha)-db-o_N(1).
+\]
+The formulas have distinct clauses with three different variables each.
+\end{lemma}
+
+\begin{proof}
+Take $N$ with $\alpha N$ integral. In particular every $N$ is
+allowed for $B=1,d=3$. Match the $d$ sockets of each of
+$\alpha N$ variables uniformly to the three sockets of each of $BN$
+clauses. The other variables are isolated. All literals can be positive.
+The expected number of clauses with a repeated variable is $O_{B,d}(1)$
+by a union bound on the three pairs in each clause. For a pair of
+clauses, conditional on the first using distinct variables, the
+probability the second uses the same three variables is $O_{B,d}(N^{-3})$.
+With probability tending to one, deleting at most $\sqrt N$ clauses
+therefore removes all repetitions.
+
+Consider $k$ active variables and $j$ clauses, with $l=k+j$ and
+$t=\lceil(1+\epsilon)l\rceil$. The probability that their induced
+graph contains at least $t$ edges is at most
+$\binom{3j}t(dk/(3BN))^t$, by exposing specified clause sockets
+without replacement. The bound is zero if $t>3j$. Summing over
+choices for a given $l$ gives at most
+\[
+ \binom{(\alpha+B)N}{l}2^{3l}
+       \left(\frac{dl}{3BN}\right)^{(1+\epsilon)l}
+ \le \left[C_1(l/N)^\epsilon\right]^l,\qquad
+ C_1=8e(\alpha+B)(d/(3B))^{1+\epsilon},
+\]
+when $dl\le3BN$. Choose $\sigma$ with
+$(d+1)\sigma\le\alpha$ and $C_1((d+1)\sigma)^\epsilon\le1/2$.
+The sum for $1\le l\le(d+1)\sigma N$ tends to zero, by domination
+by $2^{-l}$ and convergence for every fixed $l$.
+
+In each group retain its active variables and only the clauses
+assigned there that have a local occurrence. There are at most $dk$
+such clauses. The preceding simultaneous bound thus applies to each
+group, even after deletions. Summing charges at most
+$(1+\epsilon)(\alpha+B)N$ local occurrences, since each active
+variable and each clause is counted at most once. Separate bits
+supply at most $dbN$ more. The number of remaining incidences before
+these charges is $3BN-O(\sqrt N)$. This proves the lemma.
+\end{proof}
+
+\begin{definition}[Fixed orbit residuals and their cost]\label{def:placed}
+For integers $s\ge64$ and $N\ge s^{2s^4+16}$, let
+$\mathcal P_s(F)$ consist of the following choices for a simplified
+width-three formula $F$ on $N$ declared variables.
+Choose integers $r\ge2$, $Q\ge6R$, $R\ge1$,
+$D=r^{2Q}\le s^{2s^4}$ and $h\ge0$. Use the same allowed rational
+orbit matrix $K$ of Appendix~\ref{app:orbits} on all $h$ full arrays,
+with $\beta=\max_t k_t(K)/D$ as in \eqref{eq:rankcost}.
+At each node partition all $N$ declared variables into $r$ groups,
+possibly empty, choose one group per clause
+and allow separately measured bits. Each occurrence outside the
+arrays must be local or supplied by a separate bit at every node.
+A separate bit gives the value of one designated variable.
+The set of slotted occurrences is fixed across nodes.
+Each such occurrence uses a distinct slot with its variable's source
+word and its clause's target word. Put
+\[
+ \xi=\frac{\text{number of slotted occurrences}}N,\qquad
+ \upsilon=\frac{hD\beta}{N},
+\]
+and let $g,b$ be the maximum group size and maximum separate bit
+count, respectively, divided by $N$. Charge the full ranks before
+identifying symbols, the separate maxima and the product of the two
+enumeration bounds. The resulting exponent estimate is
+\begin{equation}\label{eq:placed-proxy}
+ \mathcal C=\Htwo\left(\min\left\{\tfrac12,\frac{\xi(R-1)}Q\right\}\right)
+ +g+b+(\xi+\upsilon)\Htwo\left(\frac{\upsilon}{\xi+\upsilon}\right),
+\end{equation}
+with the final term set to zero if $\xi+\upsilon=0$. For a class $\mathcal F$
+of such formulas define
+\[
+ A_s(\mathcal F)=
+ \sup_{N\ge s^{2s^4+16}}\ \sup_{F\in\mathcal F_N}
+ \ \inf_{P\in\mathcal P_s(F)}\mathcal C(P),
+\]
+where $\mathcal F_N$ denotes its $N$-variable members.
+\end{definition}
+
+\begin{theorem}[Placement estimate for fixed orbit residuals]\label{thm:place-opt}
+For the class $\mathcal F$ with at most three occurrences per variable,
+$A_s(\mathcal F)$ has the two-term expansion \eqref{eq:two-term-rate}
+with $C=1$. For the class with $M\le3BN$ at fixed integer $B\ge1$,
+its leading coefficient, on the scale
+$(\ln s)^{3/2}/s^2$, is $4\sqrt2(2B)/\ln 2$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:improved} supplies admissible representations since
+$N\ge Ds^{16}$. They have $\xi\le C_s$, $\upsilon\le\nu_s$ and
+$g+b\le1/r+2\omega_s+b_0/s^2$. Monotonicity of the two entropy
+charges in this range gives the upper bounds. For the converse write $u=\ln s$,
+$a=\sqrt u/s^2$. It suffices to consider costs $O_B(ua)$, so
+$g,b=O_B(ua)$. For the occurrence bound take $d=3$, $B=1$ and
+$\epsilon=K_0/u$ in Lemma~\ref{lem:hardplace}, with a sufficiently
+large absolute constant $K_0$. For instance $\sigma=e^{-u}$ satisfies
+both conditions there for all large $u$ if $K_0>\ln(16e)+1$.
+Hence $g\le\sigma$. Choosing $N$ sufficiently large for each $s$
+gives a single formula forcing $\xi\ge1-O(1/u)$ for all these
+representations. For the density bound first fix $d,\epsilon$.
+Then $g\le\sigma$ eventually, and by taking $d$ large and $\epsilon$
+small we can force $\xi\ge 2B-\delta$ for any fixed $\delta>0$.
+
+We give the comparison for both cases. Let $C=1$ or $2B$ respectively,
+and write $\xi\ge C(1-\zeta)$ where $\zeta=O(1/u)$ in the first case
+and $\zeta=\delta/C$ in the second. We take $\zeta<1/2$.
+Distinct slots imply $hD\ge \xi N$, hence $\upsilon\ge \xi\beta$. Consequently
+the final term in \eqref{eq:placed-proxy} is at least
+$\xi(1+\beta)\Htwo(\beta/(1+\beta))$. In particular $\beta=O_B(ua)$.
+Also $1/r\le g$. We cannot have $R=1$, since then the face lower
+bound gives $\beta\ge(1-1/r)/2$. Thus $R/Q=O_B(ua)$ from the
+first entropy term and $R-1\ge R/2$. This puts the parameters in
+the range of the tail lower bound in Proposition~\ref{prop:orbit-second},
+including $Q=\Omega_B(1/(ua))$. It follows that
+$R^2/Q\ge4u-O_B(\ln u)$, in particular $1/R=o(1/u)$.
+
+For large $s$ we have $CR/Q\le1/2$. By monotonicity and concavity
+the first entropy term is at least
+$(1-\zeta)(1-1/R)\Htwo(CR/Q)$. Together the three charges are
+at least $(1-\zeta)(1-1/R)$ times $A$ of
+Proposition~\ref{prop:orbit-second} with $\lambda=C$.
+In the occurrence case multiplying by this factor loses at most
+$O(ua)(\zeta+1/R)=O(a)$, within the remainder in
+\eqref{eq:two-term-rate}.
+For general density, take the lower limit as $s\to\infty$ and
+then let $\delta$ tend to zero.
+\end{proof}
+
+\begin{corollary}[Joint estimate for fixed orbit residuals]\label{cor:jointcost}
+The same conclusions hold if we count only variables with a slotted
+occurrence and charge the actual joint sum in \eqref{eq:degree-cost}.
+More precisely, let $vN$ count those variables and set
+$q'=\lfloor \xi N(R-1)/Q\rfloor$. Replace \eqref{eq:placed-proxy} by
+\[
+ g+b+\frac1N\log_2
+ \sum_{j=0}^{\min(vN,q')}\binom{vN}j\binom{\xi N-j+\upsilon N}{\upsilon N}.
+\]
+\end{corollary}
+\begin{proof}
+The upper bound follows from the same construction, bounding the
+second binomial by its value at zero and counting subsets on all
+variables. For the lower bound keep the families of
+Lemma~\ref{lem:hardplace}, so $v\ge \xi/d$ is bounded below for each
+fixed $d$. In the density argument we fix $d$ before sending $s$
+to infinity. Reduce $\upsilon N$ to $\lceil \xi N\beta\rceil$ by monotonicity.
+Write $z=\xi(R-1)/Q$ and $f(p,q)=(p+q)\Htwo(q/(p+q))$.
+The terms at $j=0$ and $j=\lfloor N\min(v/2,z)\rfloor$ respectively
+force
+\[
+ f(\xi,\xi\beta)=O_{B,d}(ua),\qquad
+ v\Htwo(\min\{1/2,z/v\})=O_{B,d}(ua)
+\]
+for a competitive cost, with $u,a$ as in the theorem's proof.
+Here and below the normalized rounding and binomial errors are
+$O_{B,d}(\log(N+1)/N)$, negligible at our input threshold. This
+follows from the entropy upper bound and the lower bound within a
+factor $n+1$ for $\binom nj$, obtained by taking the modal probability
+at bias $j/n$. Changing a count by one affects a logarithmic bound by
+$O_{B,d}(\log(N+1))$.
+
+Consequently $\beta=O_{B,d}(ua)$ and $z=O_{B,d}(a)$, the latter
+by monotonicity since $\Htwo(C_2a/v)\sim 2C_2ua/(v\ln2)$ for fixed $C_2>0$
+uniformly for $v$ bounded away from zero. At $j=\lfloor Nz\rfloor$
+the two binomials together therefore contribute at least
+\[
+ v\Htwo(z/v)+f(\xi-z,\xi\beta)-O_{B,d}(\log(N+1)/N)
+ \ \ge\ \Htwo(z)+f(\xi,\xi\beta)-O_{B,d}(a).
+\]
+Indeed replacing $v$ by one costs $O_{B,d}(z)$ by the entropy
+expansion, and $f(\xi-z,\xi\beta)\ge(1-z/\xi)f(\xi,\xi\beta)$ by monotonicity
+and homogeneity. Thus the joint charge is at least
+$g+b+\Htwo(z)+f(\xi,\xi\beta)-O_{B,d}(a)$. This is the lower estimate
+used in Theorem~\ref{thm:place-opt} after replacing $\upsilon$ by $\xi\beta$.
+For $d=3$ the error fits the two-term remainder. For fixed $d$ it
+vanishes after division by $ua$, before we send $d$ to infinity.
+\end{proof}
+
+The model still charges each slot for the full deformation degree
+and every copy for its full measurement ranks. Reusing occurrences,
+taking ranks after substitution, exploiting cancellation in the
+polynomials, or changing the deformation can all fall outside the
+theorem. The obstruction concerns the cost of this representation,
+even for formulas with positive literals whose decision problem is
+trivial.
+
+\input{source/components/fullarray.tex}

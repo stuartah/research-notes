@@ -15,31 +15,23 @@ positive probability of agreement between local equation and projected
 answers. The next section bounds every such pair by repetition on the
 clean coordinates. The certificate is selected from the equation side's
 message without access to the projected question or projection map.
-The projected side samples its
-entire Fourier distribution using only its own message. Comparisons of
-complete table distributions are made before conditioning on a certificate.
+The projected side samples a frequency from its full Fourier distribution
+using only its own message. We compare complete table distributions
+before conditioning on a certificate.
 
-Here is the order of the fixed parameters.  First prescribe a latent
-stability error $p>0$ and fix its detection threshold $\rho$.  Put
-\begin{equation}\label{snd:eta}
- \eta=2^{-\rho}/16.
-\end{equation}
-The effective set inverse theorem, Corollary~\ref{input:inverse}, permits
-the dimension-independent choices
-\[
- r_s=\rho+5,\qquad \alpha=2^{-128r_s^2}.
-\]
-Choose $\ell$ large enough for the latent gadget and such that
+Fix rational parameters $0<p\le1$ and $0<\delta_0\le1/2$.
+Use the rank threshold $\rho$ from Theorem~\ref{thm:quantitative-latent},
+so detection at ranks at least $\rho$ is at least $1-\delta_0/4$.
+Choose the slice parameters and output dimension by
 \begin{equation}\label{snd:folding-size}
+ r_s=\rho-1,\qquad \alpha=2^{-115r_s^2}(\delta_0/64)^3,\qquad
  \ell\ge\rho,\qquad 2^{-(\ell-r_s)}<\alpha/8.
 \end{equation}
+The rank test gives $2^{-r_s}<\delta_0/2$ and $r_s\ge3$.
+Choosing the density cutoff from $\delta_0$ directly avoids a
+second rank constraint for the covering argument.
 Construct the latent data at this $\ell$ and fix a linear complement
-$V=K\oplus W$, where $K=\F^\ell$.  In particular, $\ell>r_s$.
-These choices are made before the equation tuple length grows.
-For every pair of positive matrix dimensions, a set with retention at
-least $\eta$ has density greater than $\alpha$ on a nonempty slice
-defined by at most $r_s$ row and $r_s$ column equations.
-This set conclusion lets us choose the parameters explicitly.
+$V=K\oplus W$, where $K=\F^\ell$. These choices precede the tuple length.
 
 For a tuple length $k$, let $\mathcal Q_k$ contain the equation questions
 $U$ and their permitted projected questions $O$.  Write a table on any
@@ -55,21 +47,23 @@ function of its own message. Game value does not require efficient rules.
 Write $e_0^\top$ for the functional reading the homogeneous coordinate
 of the relevant answer space.
 
-\subsection{The spectral comparison}
+\subsection{Low-rank mass from the latent test}
 
-We first relate the latent test to the uniform matrix walk.  The tuple
-$U$ has distribution $\omega^{\otimes k}$, independently of all matrix
-samples.  Throughout this section $m=\dim L_U=1+2k$.
+Sample $U\sim\omega^{\otimes k}$, independently of uniform $M,T$, and
+put $m=\dim L_U=1+2k$. At fixed $U,T$, encode the response by its vector
+of indicators
+\[
+ H_{U,T}(M)=\big(\one_{\{F_U(M,T)=u\}}\big)_{u\in K}.
+\]
+Project each component in the matrix variable $M$ by
+$\Pi=\Pi_{\le r_s}$ from Corollary~\ref{ext:set-inverse}. For vectors we
+sum the squared $L^2$ norms of the components, so $\|H_{U,T}\|_2^2=1$.
 
-\begin{lemma}[From latent acceptance to ordinary retention]\label{snd:spectral}
-If the latent table test accepts with probability at least $0.99$, then
+\begin{lemma}[Spectral concentration]\label{snd:spectral}
+If the latent table test accepts with probability at least $\delta_0/2$, then
 \begin{equation}\label{snd:surrogate}
- \bar a:=\E_{U,T}\Prob_{M,v,l}
-  [F_U(M,T)=F_U(M+vl^\top,T)]
- \ge0.9\,2^{-\rho}=14.4\eta.
+ \E_{U,T}\|\Pi H_{U,T}\|_2^2\ge\delta_0/4.
 \end{equation}
-Here $T,M,v,l$ are independent uniform samples in their respective spaces,
-with $v\in K$ and $l\in L_U^*$.
 \end{lemma}
 \begin{proof}
 For $\sigma\in K^*$ use the sign function
@@ -78,11 +72,11 @@ For $\sigma\in K^*$ use the sign function
 \]
 and its normalized Fourier coefficients. Fix a basis
 $e_0,\ldots,e_{m-1}$ of $L_U$.  A frequency is a list
-$g=(g_0,\ldots,g_{m-1})$ in $V^*$, with character
+$g=(g_0,\ldots,g_{m-1})$ of elements of $V^*$, with character
 \[
  \chi_g(P)=(-1)^{\sum_i g_i(Pe_i)}.
 \]
-The latent update $P\mapsto P+al^\top$ has eigenvalue
+The latent update $P\mapsto P+a l$ of \eqref{vrf:matrix-test} has eigenvalue
 \[
  \Lambda_g=\E_{a\sim\mu,l}(-1)^{\sum_i l_i g_i(a)}
  =\Prob_{a\sim\mu}[g_i(a)=0\text{ for every }i].
@@ -91,138 +85,144 @@ Indeed, the average over $l$ is zero unless all displayed scalar
 coefficients vanish, when it is one.  Thus $0\le\Lambda_g\le1$.
 If the restrictions $g_i|_K$ span dimension at least $\rho$, the latent
 detection property applied to $\spanof\{g_i\}$ gives
-$\Lambda_g\le7/8$.
+$\Lambda_g\le\delta_0/4$.
 
 Expanding the equality indicator by a uniform character of $K$, and then
 using Fourier orthogonality, expresses the latent acceptance as
 \[
  \E_{U,\sigma}\sum_g |\widehat f_{U,\sigma}(g)|^2\Lambda_g.
 \]
-Parseval gives total squared mass one for every sign function.  If $B$ is
-the average mass on restriction ranks at least $\rho$, acceptance is at
-most $1-B/8$.  Consequently $B\le0.08$, and at least $0.92$ of the
-average mass is on ranks below $\rho$.
+Parseval gives total squared mass one for every sign function. Let $b$
+be the average mass on restriction ranks below $\rho$. Then
+\[
+ \delta_0/2\le b+(1-b)\delta_0/4\le b+\delta_0/4,
+\]
+so $b\ge\delta_0/4$.
 
-Replacing $a$ by uniform $v\in K$ gives eigenvalue
-$2^{-\dim\spanof\{g_i|_K\}}$.  The preceding low-rank mass therefore
-gives at least $0.9\,2^{-\rho}$ equality acceptance.  This update changes
-only $M$ and leaves $T$ fixed, proving \eqref{snd:surrogate}.
+For fixed $U,T$, character orthogonality on the output space gives
+\[
+ \|\Pi H_{U,T}\|_2^2=\E_\sigma\|\Pi f_{U,\sigma}(\cdot,T)\|_2^2.
+\]
+Indeed, the character sum of the indicators with coefficients
+$(-1)^{\sigma(u)}$ equals $f_{U,\sigma}(\cdot,T)$, and $\Pi$ is linear.
+The frequency of $g$ in $M$ has rows $g_i|_K$ and hence rank
+$\dim\spanof\{g_i|_K\}$. Parseval in $T$ now identifies the average
+in \eqref{snd:surrogate} with exactly the mass on ranks below $\rho$.
 \end{proof}
 
-\subsection{Direct covering by useful row measurements}
+\subsection{Covering with a single bound on rows and columns}
 
-For fixed $(U,T)$ put $f(M)=F_U(M,T)$ on
-$\mathcal M=\Hom(L_U,K)$. The map $A:K\to\F^{r_s}$ measures $r_s$
-linear combinations of the output coordinates. A \emph{row fiber} is
-a nonempty set of matrices satisfying $AM=S$, for a fixed
-$S:L_U\to\F^{r_s}$. Call it \emph{good} if adding column conditions
+For fixed $(U,T)$ put $f(M)=F_U(M,T)$ on $\mathcal M=\Hom(L_U,K)$.
+For each subspace of $K^*$ of dimension $0\le d<r_s$ take one
+map $A:K\to\F^d$ whose rows are its reduced row echelon basis.
+This changes no row fiber, since a change of basis simply relabels
+its right-hand side.
+Call a nonempty row fiber $AM=S$ \emph{good} if there exist column
+conditions
 \begin{equation}\label{snd:constant-slice}
- AM=S,\qquad Mq_j=t_j\quad(1\le j\le r_s)
+ AM=S,\qquad Mq_j=t_j\quad(1\le j\le r_s-d)
 \end{equation}
-leaves a nonempty slice on which $f(M)=u$ for at least an $\alpha/2$
-fraction of matrices, for some $u\in K$. All fractions use the uniform
-distribution on the slice. Shorter lists are padded by zero equations.
+leaving a nonempty slice on which $f(M)=u$ for at least an $\alpha/2$
+fraction of matrices, for some $u\in K$. Shorter column lists are padded
+by zero equations. The case $d=0$ allows a fiber with no row constraints.
 
-Elboim~\cite[Lemma 3]{elboim} uses the same covering principle to
-obtain a linear useful-advice bound, avoiding the source's erasure
-argument. We retain that principle. The second inequality below is the
-additional positive-semidefinite estimate used for our constant.
+As in Elboim~\cite[Lemma~3]{elboim}, take the union of all good row
+fibers. We bound the low-rank mass of the uncovered points in each
+output class using Corollary~\ref{ext:set-inverse}.
 
 \begin{lemma}[Covering by good row fibers]\label{snd:cover}
-Let $B$ be the union of all good row fibers for $f$, let
-$b=\Prob[M\in B]$, and let
-$a=\Prob[f(M)=f(M+vl^\top)]$ for the uniform matrix walk.  Then
+Let $B_{U,T}$ be this union over all allowed $d,A,S$. Under the
+hypothesis of Lemma~\ref{snd:spectral},
 \begin{equation}\label{snd:cover-bound}
- b\ge\frac{a-\eta}{2-\eta},\qquad
- b\ge a-\sqrt{\eta a}.
+ \Prob_{U,T,M}[M\in B_{U,T}]
+ \ge\left(\sqrt{\delta_0/4}-\sqrt{\delta_0}/8\right)^2\ge\delta_0/8.
 \end{equation}
 \end{lemma}
 \begin{proof}
-For each output $u$ consider $D_u=f^{-1}(u)\setminus B$.
-If a nonempty $D_u$ had retention at least $\eta$, the set inverse theorem
-would give a permitted slice of $D_u$-density at least $\alpha$.
-Its containing row fiber would be good, since the same slice has
-$f=u$ with density at least $\alpha$.  The entire slice would then
-belong to $B$, a contradiction.  Each nonempty $D_u$ therefore has
-retention less than $\eta$.
+Write $B=B_{U,T}$ and $H=H_{U,T}$. Each component of
+$G=\one_{B^c}H$ is the indicator of $D_u=f^{-1}(u)\setminus B$.
+On every slice of complexity at most $r_s$, the density of $D_u$ is
+at most $\alpha/2$. Indeed, if the slice uses $d<r_s$ rows and has
+higher density, its row fiber is good and the whole slice is in $B$.
+If it uses $r_s$ rows, it has no columns. Translations
+$M\mapsto M+he_0^\top$ for $h\in\ker A$ stay in that fiber and shift
+the output by $h$ under folding. Each output has density at most
+$2^{-\dim\ker A}\le2^{-(\ell-r_s)}<\alpha/8$ there.
 
-The probability of accepting with both endpoints outside $B$ is at most
-$\eta(1-b)$.  Both endpoints of the walk are uniform, so the probability
-of touching $B$ is at most $2b$.  This proves the first bound.
-
-For the second bound let $\mathsf P$ be the walk operator, let $F(M)$ be
-the unit vector indexed by $f(M)$, and put $G=\one_{B^c}F$.
-Inner products are the sums of the component $L^2$ inner products under
-uniform measure.  For each fixed $v$, the updates $vl^\top$ form a subspace. Averaging
-over this subspace is an orthogonal projection, hence positive
-semidefinite. Their average $\mathsf P$ is also positive semidefinite.
-We have
+Corollary~\ref{ext:set-inverse} applied to each component gives
+$\|\Pi G\|_2^2\le(\delta_0/64)\|G\|_2^2$. In the joint $L^2$
+norm over $U,T,M$, the triangle inequality and projection contraction give
 \[
- \langle F,\mathsf PF\rangle=a,\qquad
- x:=\langle G,\mathsf PG\rangle\le\eta(1-b).
+ \sqrt{\delta_0/4}\le\|\Pi H\|_{L^2}
+ \le\|\one_B H\|_{L^2}+\|\Pi G\|_{L^2}
+ \le\sqrt{\Prob[M\in B]}+\sqrt{\delta_0}/8.
 \]
-Pointwise, $\mathsf PF$ is a probability vector, so
-$\langle\one_BF,\mathsf PF\rangle\le b$.
-Cauchy--Schwarz for the positive semidefinite operator yields
-\[
- a\le b+\langle G,\mathsf PF\rangle
- \le b+\sqrt{xa}\le b+\sqrt{\eta a(1-b)}.
-\]
-Dropping the factor $1-b$ proves the second bound.
+The square
+in \eqref{snd:cover-bound} is at least $9\delta_0/64$.
 \end{proof}
 
-The argument applies the set inverse theorem directly to the sets $D_u$.
-Applying the covering bound before averaging over $(U,T)$ gives the
-stronger probability estimate below.
-
-\begin{lemma}[Useful advice and a local certificate]\label{snd:good-advice}
-If the latent table test accepts with probability at least $0.99$,
-independent unrestricted samples $U,T,A,M$ satisfy
-\begin{equation}\label{snd:g0}
- \Prob[(U,T,A,AM)\text{ is good}]\ge g_0,
- \qquad g_0=10\eta\,2^{-\ell r_s}>0.
-\end{equation}
-For each good local message $(U,T,A,S)$, choose the column equations
-and output $u$ in \eqref{snd:constant-slice} by a fixed deterministic rule.
-These data are its \emph{slice certificate}. With $Z=\spanof\{q_j\}$,
+For each good message $(U,T,A,S)$ choose the column constraints and
+output $u$ in \eqref{snd:constant-slice} by a fixed deterministic rule.
+These data are its \emph{slice certificate}. Write $Z=\spanof\{q_j\}$.
+The list of candidate equation answers satisfies
 \begin{equation}\label{snd:answer-list}
  \mathcal A=Z\cap\{z:e_0^\top z=1\},\qquad
- 1\le|\mathcal A|=2^{\dim Z-1}\le2^{r_s-1}.
+ 1\le|\mathcal A|=2^{\dim Z-1}\le2^{r_s-d-1}.
+\end{equation}
+Indeed, if $e_0^\top$ vanished on $Z$, the translations in the preceding
+proof would also preserve the chosen column conditions, contradicting
+the density required for goodness.
+
+Independently of $U,T,M$, sample a canonical row map $A$ with
+probability proportional to the reciprocal of the lower bound on
+its conditional column probability. Explicitly, write $d=\rank A$ and put
+\[
+ w_d=2^{(\ell-d)(r_s-d)},\qquad
+ Z_{\rm row}=\sum_A w_{\rank A},\qquad
+ \Prob[A=A_0]=w_{\rank A_0}/Z_{\rm row}.
+\]
+There is a single map of rank zero. For $d\ge1$, counting ordered
+independent rows and dividing by the number of bases of their span
+gives the following bound on the number of maps of rank $d$,
+\[
+ \prod_{i=0}^{d-1}\frac{2^\ell-2^i}{2^d-2^i}
+ \le 2^{d(\ell-d)}\prod_{j=1}^d(1-2^{-j})^{-1}
+ \le 4\cdot2^{d(\ell-d)}.
+\]
+Indeed, the product of the factors $1-2^{-j}$ is at least
+$(1/2)(3/4)(1-\sum_{j\ge3}2^{-j})>1/4$. Hence
+\[
+ Z_{\rm row}\le 2^{\ell r_s}
+ \left(1+4\sum_{d\ge1}2^{-d r_s}\right)
+ \le 2\cdot2^{\ell r_s},
+\]
+where the last step uses $r_s\ge3$.
+
+\begin{lemma}[Useful advice and its chosen columns]\label{snd:good-advice}
+Suppose that the latent table test accepts with probability at least
+$\delta_0/2$. Let $J$ be the event that $(U,T,A,AM)$ is good and $M$
+satisfies the columns of its chosen certificate. Then
+\begin{equation}\label{snd:g0}
+ \Prob[J]\ge g_0,\qquad g_0=\frac{\delta_0}{16}\,2^{-\ell r_s}.
 \end{equation}
 \end{lemma}
 \begin{proof}
-For every covered matrix at least one of the $2^{\ell r_s}$ choices of
-$A$ has a good row fiber through it.  Independent uniform $A$ hits at
-least one such choice with probability at least $2^{-\ell r_s}$.
-Let $a_{U,T},b_{U,T}$ be the two probabilities in Lemma~\ref{snd:cover}.
-Its second bound and concavity of the square root give
+For fixed $A$, let $B_A$ be the union of its good row fibers at
+$(U,T)$. Conditional on a good message $(U,T,A,AM)$, the uniform
+matrix $M$ ranges over a translate of $\Hom(L_U,\ker A)$.
+Each of the $r_s-d$ column constraints fixes at most $\ell-d$
+independent bits there, since $\dim\ker A=\ell-d$. The chosen
+conditions are consistent, so they hold with conditional probability
+at least $1/w_d$. Averaging first over the message and then over $A$ gives
 \[
- \Prob[\text{good advice}]
- \ge2^{-\ell r_s}\E b_{U,T}
- \ge2^{-\ell r_s}(\bar a-\sqrt{\eta\bar a}).
+ \Prob[J]\ge
+ \frac{1}{Z_{\rm row}}\sum_A\Prob_{U,T,M}[M\in B_A]
+ \ge\frac{\Prob_{U,T,M}[M\in B_{U,T}]}{Z_{\rm row}}.
 \]
-By Lemma~\ref{snd:spectral}, $\bar a\ge14.4\eta$.
-The function $x-\sqrt{\eta x}$ increases for $x\ge\eta/4$, and
-$14.4-\sqrt{14.4}>10$.  This proves \eqref{snd:g0}.
-
-Fix good advice and its slice certificate.  Its column values define a
-consistent linear map on $Z$, since the slice is nonempty.  If
-$Z\subset\ker e_0^\top$, then for every $h\in K_A:=\ker A$ the
-translation $M\mapsto M+he_0^\top$ preserves both row and column
-conditions.  Folding shifts $F_U$ by $h$. Each translation orbit therefore has
-at most one matrix with $F_U=u$, so the fraction with that output is at most
-\[
- |K_A|^{-1}=2^{-\dim K_A}\le2^{-(\ell-r_s)}<\alpha/8.
-\]
-That contradicts goodness.  Hence $e_0^\top$ is nonzero on $Z$, proving
-\eqref{snd:answer-list}.  Choose the witness by a fixed order on the finite
-collection of possible certificates and outputs.  It then depends only
-on $(U,T,A,S)$ and the fixed family.
+Apply Lemma~\ref{snd:cover} and the bound on $Z_{\rm row}$.
+A matrix witnessing membership in $B_A$ need not itself satisfy
+the chosen columns.
 \end{proof}
-
-The probability in \eqref{snd:g0} is under unrestricted tables on $U$.
-The actual local experiment uses tables sampled on $O$. We compare
-those laws before conditioning on any advice.
 
 \subsection{Comparing the table distributions}
 
@@ -231,11 +231,9 @@ its equation with probability $1-\beta$, or retain a uniformly selected
 variable position with probability $\beta$.  The resulting question $O$
 records the retained equation or variable ID at each ordered block position.
 The selected position of a singleton, and the map $\bar\pi:L_U\to L_O$,
-are not additional inputs to either prover.  Sample independently uniform
-\[
- A:K\to\F^{r_s},\quad T_O:L_O\to W,\quad M_O:L_O\to K,
- \qquad S_O=AM_O.
-\]
+are not additional inputs to either prover.  Sample $A$ independently as in
+Lemma~\ref{snd:good-advice}. Draw $T_O:L_O\to W$ and $M_O:L_O\to K$
+independently and uniformly, and set $S_O=AM_O$.
 The two local messages are exactly
 \begin{equation}\label{snd:messages}
  (U,A,T_O\bar\pi,S_O\bar\pi),\qquad
@@ -271,7 +269,7 @@ For the mixture $(1-\beta)P_0+\beta Q_0$ the divergence is
 $\beta^2(n-1)/3$.  The blocks are independent, including when their IDs
 repeat, because the tables use separate local coordinates.  Multiplying
 their likelihood ratios gives the expression under the square root in
-\eqref{snd:tv}; the usual Cauchy--Schwarz bound on total variation gives
+\eqref{snd:tv}. The usual Cauchy--Schwarz bound on total variation gives
 the prefactor one half.
 
 For a third-position singleton with right-hand side $b_e$, pullback adds
@@ -283,16 +281,15 @@ whole table, including its intercept.  Averaging over $U$ and adjoining
 independent $A$ preserves the bound.
 \end{proof}
 
-Define the following fixed rational constants:
+Define fixed rational constants
 \begin{equation}\label{snd:constants}
- \gamma_1=\frac{\alpha g_0}{8}2^{-\ell r_s},\qquad
- d_0=2^{-\ell r_s}(\alpha/8)^2 2^{-(r_s-1)},\qquad
- \gamma=\gamma_1d_0.
+ \gamma_1=\frac{\alpha g_0}{8},\qquad
+ \gamma=8\gamma_1=\alpha g_0.
 \end{equation}
-Here $\gamma_1$ bounds the transfer probability, $d_0$ the agreement
-probability after transfer, and $\gamma=\gamma_1d_0$ the total agreement
-probability. They depend only on the fixed latent and inverse data,
-not on the instance, tuple length, or labeling.  Choose
+Here $\gamma_1$ is a lower bound on the expected score after transfer,
+and $\gamma$ bounds the resulting agreement probability from below.
+They depend only on the fixed latent and slice data, independently of
+the instance, tuple length, or labeling.  Choose
 \begin{equation}\label{snd:b0}
  0<b_0\le1,\qquad x:=\frac{n-1}{3}b_0^2\le\gamma_1^2,
  \qquad k=t^2,\quad\beta=b_0/t
@@ -314,57 +311,49 @@ includes the affine intercept.
 \subsection{Transferring the selected slice certificate}
 
 \begin{lemma}[Transfer of the chosen certificate]\label{snd:transfer}
-Under latent test acceptance at least $0.99$ and \eqref{snd:b0},
-with probability at least $\gamma_1$ over $D$, the pulled-back
-$U$ message is good and the transferred column slice
+For combined data $D$, let $p_D$ be the conditional probability that
+the hidden matrix $M_O$ satisfies the transferred column conditions
 \begin{equation}\label{snd:projected-columns}
- AM_O=S_O,\qquad M_O\bar\pi q_j=t_j\quad(1\le j\le r_s),
+ AM_O=S_O,\qquad M_O\bar\pi q_j=t_j\quad(1\le j\le r_s-d)
 \end{equation}
-is nonempty, with $F_O(M_O,T_O)=u$ on at least an $\alpha/4$ fraction
-under the uniform distribution on that slice. The certificate remains
-the one chosen from the $U$ message, without seeing $O$.
+of the pulled-back $U$ message, taking $p_D=0$ off good advice.
+If $p_D>0$, let $q_D$ be the fraction of this slice on which
+$F_O(M_O,T_O)=u$, and otherwise set $q_D=0$. Under latent test
+acceptance at least $\delta_0/2$ and \eqref{snd:b0},
+\begin{equation}\label{snd:score-bound}
+ \E_D\,p_D(q_D-\alpha/4)\ge\gamma_1.
+\end{equation}
 \end{lemma}
 \begin{proof}
-First use unrestricted $U,T,A,M$.  Let $J$ mean good row advice and
-satisfaction of its chosen column conditions.  Let $E$ be equality
-$F_U(M,T)=u$ for the chosen output, taken false off good advice.
-Within a good row fiber the nonempty column conditions impose at most
-$\ell r_s$ scalar equations.  Hence
-\[
- \Prob[J]\ge g_0 2^{-\ell r_s},\qquad
- \Prob[J\cap E]\ge(\alpha/2)\Prob[J].
-\]
-The score $\psi=\one_J(\one_E-\alpha/4)$ has range
-$[-\alpha/4,1-\alpha/4]$, of length one.  Its unrestricted expectation
-is at least $\alpha g_0 2^{-\ell r_s}/4=2\gamma_1$.
-Both events depend only on $(U,A,M,T)$, so the comparison of complete table distributions
-\eqref{snd:fixed-tv} gives expectation under the pulled-back distribution at least $\gamma_1$.
-This comparison is made before any conditioning on the projection or
-the advice.
+First use unrestricted $U,T,A,M$. Let $J$ be the event in
+Lemma~\ref{snd:good-advice}, and let $E_u$ mean $F_U(M,T)=u$ for the
+chosen output, taken false off good advice. Conditional on a good
+message and its column conditions, $M$ is uniform on the corresponding
+slice. Thus $\Prob[J\cap E_u]\ge(\alpha/2)\Prob[J]$.
+The score $\psi=\one_J(\one_{E_u}-\alpha/4)$ has range in
+$[-\alpha/4,1-\alpha/4]$, of length one, and expectation at least
+$\alpha g_0/4=2\gamma_1$.
+Both events depend only on $(U,A,M,T)$, so the comparison of complete
+table distributions \eqref{snd:fixed-tv} gives expectation at least
+$\gamma_1$ under pullback. We use this comparison before any
+conditioning on the projection or the advice.
 
-Now fix the combined data $D=(U,O,\bar\pi,A,T_O,S_O)$.  The hidden $M_O$ is uniform
-subject to $AM_O=S_O$.  The pulled-back $U$ message, its certificate, and its
-chosen output are fixed.  Let $p_D$ be the conditional probability of its projected
-column conditions, zero off good advice.  If $p_D>0$, let $q_D$ be the
-equality fraction on that slice; otherwise put $q_D=0$.
-Sharing gives
+Now fix $D$. The pulled-back $U$ message fixes the certificate whenever
+the advice is good. The hidden $M_O$ is uniform subject to $AM_O=S_O$.
+By sharing,
 \[
- F_U(M_O\bar\pi,T_O\bar\pi)=F_O(M_O,T_O),
+ F_U(M_O\bar\pi,T_O\bar\pi)=F_O(M_O,T_O).
 \]
-so the expectation under the pulled-back distribution is exactly
-$\E_D p_D(q_D-\alpha/4)\ge\gamma_1$.
-Outside the joint event that the advice is good, $p_D>0$, and
-$q_D\ge\alpha/4$, the integrand is nonpositive. It is at most one
-everywhere, so this joint event has probability at least $\gamma_1$.  Positive $p_D$ is
-equivalent to nonemptiness of \eqref{snd:projected-columns}.
+The conditional expectation of the score is therefore $p_D(q_D-\alpha/4)$.
+Averaging gives \eqref{snd:score-bound}.
 \end{proof}
 
 \subsection{Independent local Fourier decoding}
 
 The equation response rule uses only the first message in
 \eqref{snd:messages}.  On good advice it selects the fixed certificate
-and samples $a_U$ uniformly from \eqref{snd:answer-list}; otherwise it
-returns any valid answer.
+and samples $a_U$ uniformly from \eqref{snd:answer-list}. On other messages
+it returns any valid answer.
 
 The projected response rule uses only its own message.  Put $K_A=\ker A$
 and choose a representative $M_0:L_O\to K$ satisfying $AM_0=S_O$ by
@@ -377,8 +366,8 @@ $\sigma\in K^*$ and form
 \]
 Sample $\Phi\in X^*$ with probability $|\widehat f_\sigma(\Phi)|^2$,
 using all frequencies. Parseval makes these probabilities sum to one.
-The trace pairing identifies a frequency with a reverse linear map
-$\Phi:K_A\to L_O$:
+The trace pairing identifies a frequency with a map
+$\Phi:K_A\to L_O$ by
 \[
  \chi_\Phi(N)=(-1)^{\operatorname{Tr}(\Phi N)}.
 \]
@@ -390,83 +379,94 @@ $a_O=\Phi(h)$.  The two provers use independent private random tapes.
 In particular, this rule never samples from a subspace selected by the
 other prover's hidden certificate.
 
-Elboim's decoder~\cite[Section 4.3]{elboim} also transfers a
+Elboim's decoder~\cite[Section 4.2]{elboim} also transfers a
 constant-output certificate and samples Fourier information using only
 the projected message. The rule here uses an output character and the
 complete Fourier distribution on the row fiber, without receiving the
 other side's certificate.
 
-This projected rule always returns a valid answer. Folding gives
-\[
- f_\sigma(N+he_0^\top)=-f_\sigma(N)\quad\text{when }\sigma(h)=1.
-\]
-Changing variables in the Fourier coefficient shows that every
-positive-mass frequency satisfies
-$\operatorname{Tr}(\Phi h e_0^\top)=e_0^\top\Phi(h)=1$.
+Folding implies, for every $h\in K_A$,
+$f_\sigma(N+he_0^\top)=(-1)^{\sigma(h)}f_\sigma(N)$.
+Changing variables in the Fourier coefficient shows that
+\begin{equation}\label{snd:folded-frequencies}
+ \widehat f_\sigma(\Phi)\ne0
+ \quad\Longrightarrow\quad e_0^\top\Phi=\sigma|_{K_A}.
+\end{equation}
+Thus the projected answer is valid. This identity also reduces the
+number of frequencies needed in the next estimate.
 
 \begin{lemma}[Agreement from independent local decoding]\label{snd:fourier-decode}
-For every tuple $D$ in the event of Lemma~\ref{snd:transfer},
-these two local rules satisfy $\bar\pi a_U=a_O$ with probability at
-least $d_0$ in \eqref{snd:constants}.
+Conditional on $D$, the two rules satisfy
+\[
+ \Prob[\bar\pi a_U=a_O\mid D]\ge
+ 8p_D(q_D-\alpha/4).
+\]
 \end{lemma}
 \begin{proof}
-Let $Z'=\bar\pi Z$.  The transferred conditions fix the restriction
-$N|_{Z'}$ to a consistent linear map on $Z'$; choose one matrix $N_*$
-on this nonempty affine slice.  Put
+We need only consider $p_D>0$ and $q_D>\alpha/4$.
+Write $Z'=\bar\pi Z$, $z=\dim Z'$, $h_A=\dim K_A$ and
+$\tau_A=2^{-h_A}<\alpha/8$. The homogeneous coordinate is preserved by
+$\bar\pi$, so it is nonzero on $Z'$ and $1\le z\le r_s-d$.
+The transferred conditions fix $N|_{Z'}$ to a consistent linear map.
+Restriction from $X$ onto $\Hom(Z',K_A)$ is surjective, so
+$p_D=2^{-h_A z}$.
+
+Choose any $N_*$ on this slice and put
 \[
  C_\sigma=\E[f_\sigma(N)\mid N|_{Z'}=N_*|_{Z'}].
 \]
-Expanding its constant equality with $u$ gives
-$\E_\sigma(-1)^{\sigma(u)}C_\sigma\ge\alpha/4$, hence
-$\E_\sigma|C_\sigma|\ge\alpha/4$.
-Exactly a fraction $2^{-\dim K_A}$ of $K^*$ has trivial restriction to
-$K_A$.  By \eqref{snd:folding-size} and $|C_\sigma|\le1$,
-\begin{equation}\label{snd:nontrivial-mean}
- \E_\sigma\one_{\sigma|_{K_A}\ne0}|C_\sigma|\ge\alpha/8.
-\end{equation}
+Character orthogonality gives $\E_\sigma(-1)^{\sigma(u)}C_\sigma=q_D$.
+Exactly a fraction $\tau_A$ of the characters restrict trivially to $K_A$.
+Since $|C_\sigma|\le1$,
+\[
+ \E_\sigma\one_{\sigma|_{K_A}\ne0}|C_\sigma|\ge q_D-\tau_A.
+\]
+In a basis of $L_O$ extending one of $Z'$, averaging the free columns
+of $N$ kills exactly the characters whose image is not contained in
+$Z'$. Hence
+\[
+ C_\sigma=\sum_{\Phi\in\Hom(K_A,Z')}
+ \widehat f_\sigma(\Phi)(-1)^{\operatorname{Tr}(\Phi N_*)}.
+\]
+By \eqref{snd:folded-frequencies} at most $2^{h_A(z-1)}=\tau_A/p_D$ terms
+can be nonzero. Indeed, prescribing the homogeneous component leaves
+$z-1$ free coordinates for the image of each basis vector of $K_A$.
+Cauchy--Schwarz on this sum and then on the character average gives
+\[
+ \begin{aligned}
+ \Prob[\sigma|_{K_A}\ne0,\ \operatorname{im}\Phi\subseteq Z'\mid D]
+ &\ge \frac{p_D}{\tau_A}\E_\sigma
+           \one_{\sigma|_{K_A}\ne0}|C_\sigma|^2\\
+ &\ge p_D(q_D-\tau_A)^2/\tau_A.
+ \end{aligned}
+\]
 
-Averaging over matrices with the fixed restriction to $Z'$ keeps
-exactly the frequencies whose image lies in $Z'$. To check this, take
-a basis of $Z'$ and extend it to $L_O$: averaging the remaining columns
-kills every frequency with a nonzero component outside $Z'$. Hence
+On the displayed event the projected answer lies in
+$Z'\cap\{z':e_0^\top z'=1\}=\bar\pi\mathcal A$.
+The equation answer maps uniformly onto this set, since all its points
+have the same number of preimages in $\mathcal A$. The private choices
+are independent given $D$, so the conditional probability of matching
+is $2^{1-z}$. This factor combines with the frequency bound because
+$\dim K_A\ge\ell-d$ and $z\le r_s-d$. In particular,
 \[
- C_\sigma=\sum_{\Phi\in \Hom(K_A,Z')}
-  \widehat f_\sigma(\Phi)(-1)^{\operatorname{Tr}(\Phi N_*)}.
+ \frac{2^{1-z}}{\tau_A}\ge2^{1+\ell-r_s}>\frac{16}{\alpha},
+ \qquad
+ (q_D-\tau_A)^2\ge(q_D-\alpha/8)^2\ge\frac{\alpha}{2}(q_D-\alpha/4).
 \]
-There are $2^{\dim K_A\dim Z'}\le2^{\ell r_s}$ terms.  Cauchy--Schwarz
-on this sum and then on \eqref{snd:nontrivial-mean} yields
-\[
- \E_\sigma\left[\one_{\sigma|_{K_A}\ne0}
-  \sum_{\Phi\in \Hom(K_A,Z')}|\widehat f_\sigma(\Phi)|^2\right]
- \ge2^{-\ell r_s}(\alpha/8)^2.
-\]
-Thus the sample from the complete Fourier distribution has nontrivial
-$\sigma|_{K_A}$ and image in $Z'$ with at least this probability.
-The decoder does not need to know $Z'$. For such a sample, $\Phi(h)$
-lies in $Z'$ and has homogeneous coordinate one by folding.
-
-Since $\bar\pi$ preserves that coordinate,
-\[
- \bar\pi\mathcal A=Z'\cap\{z:e_0^\top z=1\}.
-\]
-Every point of this image has the same number of preimages in
-$\mathcal A$. Thus $\bar\pi a_U$ is uniform on the image and
-matches the projected answer with probability
-$2^{1-\dim Z'}\ge2^{-(r_s-1)}$.
-The two private random choices remain independent after $D$ is fixed.
-Multiplying proves the claimed $d_0$.
+The last inequality leaves the square $(q_D-3\alpha/8)^2$.
+Multiplying gives the claimed agreement bound.
 \end{proof}
 
 \begin{proposition}[A fixed decoding lower bound]\label{snd:advice-decoding}
 For square $k=t^2$ with $t\ge2$ and the fixed rate
 \eqref{snd:b0}, any family satisfying \eqref{vrf:folding} and \eqref{vrf:sharing},
-with latent test acceptance at least $0.99$, supplies local advice
+with latent test acceptance at least $\delta_0/2$, supplies local advice
 strategies with agreement on the whole answer at least $\gamma$ in \eqref{snd:constants}.
 \end{proposition}
 \begin{proof}
-Lemma~\ref{snd:transfer} supplies joint data of probability at least
-$\gamma_1$; Lemma~\ref{snd:fourier-decode} gives conditional agreement
-at least $d_0$ on those data.  Their product is $\gamma$.
+Average Lemma~\ref{snd:fourier-decode} and apply
+\eqref{snd:score-bound}. Keeping the slice probability $p_D$ in both
+estimates avoids a second loss from the size of the slice.
 The bound is independent of the parity instance and family.
 Fixing the private random choices also gives deterministic strategies
 with at least this success probability.
@@ -476,18 +476,19 @@ with at least this success probability.
 \label{snd:clean-section}
 
 We now bound agreement using the ordinary equation--variable game.
-If $\operatorname{OPT}(\mathcal E)\le4/5$, its value is at most $14/15$
+If the parity optimum $\operatorname{OPT}(E)$ is at most $3/5$, then
+the game value is at most $13/15$
 by \eqref{vrf:ordinary-gap}. The repetition theorem,
 Theorem~\ref{input:repetition}, bounds its $j$-fold product value by
-$(1-1/3600)^j$. To apply it, we must reconstruct each response rule
+$(1-1/900)^j$. To apply it, we must reconstruct each response rule
 from that side's own questions on the selected coordinates.
 
 \begin{lemma}[Repetition on clean coordinates]\label{snd:clean}
 On such a NO parity instance, every pair of local randomized strategies
 in the advice experiment \eqref{snd:messages} has full agreement at most
 \begin{equation}\label{snd:clean-bound}
- \left(1-\frac{\beta2^{-\dim W-r_s}}{3600}\right)^k
- \le\exp\left(-\frac{\beta k\,2^{-\dim W-r_s}}{3600}\right).
+ \left(1-\frac{\beta2^{-\dim W-r_s}}{900}\right)^k
+ \le\exp\left(-\frac{\beta k\,2^{-\dim W-r_s}}{900}\right).
 \end{equation}
 \end{lemma}
 \begin{proof}
@@ -517,21 +518,24 @@ More precisely, for every equation occurrence $e$ and position $j$,
  =\omega_e\frac{\beta}{3|E_A|}.
 \]
 Thus a clean coordinate retains exactly the ordinary equation--variable
-question law.  Let $I$ be the clean set.  Fix the data $R$ consisting
+question law.  Let $I$ be the clean set.  Fix the data $\mathcal D_{\rm out}$ consisting
 of $A,I,c_O$ and, for each $i\notin I$, the original equation, its
 retained or projected type, its selected position if projected, and all its
 advice slope columns.  These data include no responses, private randomness, certificate
 choice, or condition of agreement.
 
-For any fixed $R$ of positive probability, the pairs
-$(e_i,v_{e_i,j_i})$, $i\in I$, are independent samples from the ordinary
-equation--variable game.  Coordinate data were independent conditional
+For any fixed $\mathcal D_{\rm out}$ of positive probability, the constraint occurrences
+$(e_i,j_i)$, $i\in I$, are independent samples from the ordinary
+equation--variable game. Each occurrence gives $e_i$ to one player and
+$v_{e_i,j_i}$ to the other. The position $j_i$ may be hidden even
+given both questions, since the same variable can occur twice in an
+equation. Coordinate data were independent conditional
 on $A$, and conditioning a coordinate to be clean does not bias its
 equation or selected position.  The frozen outside data and independent
 intercept impose no additional constraint.
 
 We verify that each side can reconstruct its original advice input
-using only its own clean questions and the fixed $R$.
+using only its own clean questions and the fixed $\mathcal D_{\rm out}$.
 For an equation $x+y+z=b_e$, its valid homogeneous coordinates have
 $z=b_et_0+x+y$.  Pulling back a singleton slope $d_i$ therefore gives
 two equation slopes $(d_i,0)$, $(0,d_i)$, or $(d_i,d_i)$ at positions
@@ -544,35 +548,35 @@ On a clean coordinate every one of these slopes and its intercept
 contribution is zero.
 
 The equation side receives its clean equation occurrences.  Together
-with $R$ they specify the whole tuple $U$.  Both slopes in every clean
-block of the pulled-back advice are zero; $R$ specifies all other coefficients
+with $\mathcal D_{\rm out}$ they specify the whole tuple $U$.  Both slopes in every clean
+block of the pulled-back advice are zero. The data $\mathcal D_{\rm out}$ specify all other coefficients
 and $c_U$.  This reconstructs $T_O\bar\pi,S_O\bar\pi$ without using a
 clean selected position or variable question.  The variable side receives
-the clean variable IDs.  Together with $R$ they specify $O$.  Its clean
-singleton slopes are zero, and $R$ supplies the remaining slopes and
+the clean variable IDs.  Together with $\mathcal D_{\rm out}$ they specify $O$.  Its clean
+singleton slopes are zero, and $\mathcal D_{\rm out}$ supplies the remaining slopes and
 $c_O$, reconstructing $T_O,S_O$ without any clean equation.  The original
 local response rules can now be applied to these reconstructed inputs.
-Repeated IDs in different slots introduce no extra constraint because
-the questions were independently sampled and the answer coordinates are
-separate local copies.
+The equation player supplies a bit for each of the three positions,
+including repeated variable IDs. The acceptance test uses the bit at the
+sampled position. Repeated IDs in different slots also retain separate
+answer coordinates.
 
-For each fixed $R$ these reconstructions define ordinary product-game
+For each fixed $\mathcal D_{\rm out}$ these reconstructions define ordinary product-game
 strategies on the slots $I$.  The equation outputs are satisfying triples
 because the original homogeneous answers are valid.  Full advice agreement
-implies acceptance in every clean slot.  If $I$ is empty use the bound one;
-otherwise the repetition theorem gives
+implies acceptance in every clean slot.  If $I$ is empty use the bound one.
+For nonempty $I$ the repetition theorem gives
 \[
- \Prob[\bar\pi a_U=a_O\mid R]\le(1-1/3600)^{|I|}.
+ \Prob[\bar\pi a_U=a_O\mid\mathcal D_{\rm out}]\le(1-1/900)^{|I|}.
 \]
-The outside data $R$ are fixed constants in these auxiliary strategies.
-They are not an extra random message in the product game.
+The auxiliary strategies use the fixed data $\mathcal D_{\rm out}$ as constants.
 
 Conditional on $A$, $|I|$ is binomial with parameters $k,p_A$.
-Averaging the last bound over $R$ and then $A$ gives
+Averaging the last bound over $\mathcal D_{\rm out}$ and then $A$ gives
 \[
  \Prob[\bar\pi a_U=a_O]
- \le\E_A(1-p_A/3600)^k
- \le\left(1-\frac{\beta2^{-\dim W-r_s}}{3600}\right)^k,
+ \le\E_A(1-p_A/900)^k
+ \le\left(1-\frac{\beta2^{-\dim W-r_s}}{900}\right)^k,
 \]
 since $\rank A\le r_s$.  The exponential inequality proves
 \eqref{snd:clean-bound}.
@@ -585,7 +589,7 @@ and clean-coordinate method is due to Khot--Minzer--Safra
 
 We can now select a single tuple length.  Put
 \begin{equation}\label{snd:c-clean}
- c_{\mathrm{cl}}=2^{-\dim W-r_s}/3600.
+ c_{\mathrm{cl}}=2^{-\dim W-r_s}/900.
 \end{equation}
 Choose any integer $t_*\ge2$ satisfying the exact rational test
 \begin{equation}\label{snd:t0}
@@ -600,32 +604,29 @@ $c_{\mathrm{cl}}b_0t_*>1/\gamma$, since
 $e^{-x}\le(1+x)^{-1}$.
 
 \begin{proposition}[Fixed matrix-game gap]\label{snd:matrix-gap}
-Fix $p$, the latent and inverse data, and the parameters above.
+Fix $p,\delta_0$, the latent and slice data, and the parameters above.
 The weighted matrix game of \eqref{vrf:matrix-test} satisfies
 \[
- \operatorname{OPT}(\mathcal E)\ge1-\xi
+ \operatorname{OPT}(E)\ge1-\xi
  \ \Longrightarrow\ \operatorname{val}(H)\ge1-k\xi-p/2,
  \qquad
- \operatorname{OPT}(\mathcal E)\le4/5
- \ \Longrightarrow\ \operatorname{val}(H)\le99/100.
+ \operatorname{OPT}(E)\le3/5
+ \ \Longrightarrow\ \operatorname{val}(H)\le\delta_0/2.
 \]
 The fixed integer $k$ and every other auxiliary quantity are independent
-of $\mathcal E$ and $\xi$.  All finite sampling weights remain rational.
+of $E$ and $\xi$.  All finite sampling weights remain rational.
 \end{proposition}
 \begin{proof}
 The YES inequality is Lemma~\ref{vrf:complete}.  For a NO instance suppose a labeling had table-test
-acceptance at least $0.99$.  Its table responses satisfy \eqref{vrf:folding} and \eqref{vrf:sharing}.
+acceptance at least $\delta_0/2$.  Its table responses satisfy \eqref{vrf:folding} and \eqref{vrf:sharing}.
 Proposition~\ref{snd:advice-decoding} supplies local strategies with
 agreement at least $\gamma$.  Lemma~\ref{snd:clean} and
 \eqref{snd:t0} bound every such pair's agreement strictly below
 $\gamma$, a contradiction.  Hence no labeling has acceptance at
-least $0.99$, proving the stated conservative bound.
+least $\delta_0/2$, proving the stated conservative bound.
 The parameters were fixed before choosing the parity completeness error
-$\xi$.  Tuple weights are products of rational occurrence weights;
-matrix, row, and position choices are uniform on fixed finite sets;
-the latent law and $\beta$ are rational.  This proves the final assertion.
+$\xi$. Tuple weights are products of rational occurrence weights.
+The latent law, the row-map probabilities and $\beta$ are rational.
+The remaining draws are uniform on finite sets conditional on their
+parameters.
 \end{proof}
-
-% Integration note: the ordinary weighted projection-game repetition input
-% is input:repetition.  The following section of the full exposition may
-% round/subdivide the weighted matrix game and apply repetition again.
