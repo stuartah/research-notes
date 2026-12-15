@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: Please cite the research note using the preferred citation below.
+title: On the proof of optimal hardness of approximation for MaxCut
+authors:
+- family-names: Hadfield
+  given-names: Stuart
+  orcid: https://orcid.org/0000-0002-4607-3921
+version: '1.1'
+url: https://stuarthadfield.me/research-notes/#direct-maxcut
+date-released: '2026-12-15'
+preferred-citation:
+  type: report
+  title: On the proof of optimal hardness of approximation for MaxCut
+  authors:
+  - family-names: Hadfield
+    given-names: Stuart
+    orcid: https://orcid.org/0000-0002-4607-3921
+  version: '1.1'
+  url: https://stuarthadfield.me/research-notes/#direct-maxcut
+  date-published: '2026-12-15'
+  year: 2026
+  notes: Research note, version 1.1

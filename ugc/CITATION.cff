@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: Please cite the research note using the preferred citation below.
+title: On the latent-noise proof of the Unique Games Conjecture
+authors:
+- family-names: Hadfield
+  given-names: Stuart
+  orcid: https://orcid.org/0000-0002-4607-3921
+version: '1.0'
+url: https://stuarthadfield.me/research-notes/#unique-games
+date-released: '2026-12-10'
+preferred-citation:
+  type: report
+  title: On the latent-noise proof of the Unique Games Conjecture
+  authors:
+  - family-names: Hadfield
+    given-names: Stuart
+    orcid: https://orcid.org/0000-0002-4607-3921
+  version: '1.0'
+  url: https://stuarthadfield.me/research-notes/#unique-games
+  date-published: '2026-12-10'
+  year: 2026
+  notes: Research note, version 1.0

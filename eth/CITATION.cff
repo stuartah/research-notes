@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: Please cite the research note using the preferred citation below.
+title: On the spectral refutation of the Exponential Time Hypothesis
+authors:
+- family-names: Hadfield
+  given-names: Stuart
+  orcid: https://orcid.org/0000-0002-4607-3921
+version: '1.0'
+url: https://stuarthadfield.me/research-notes/#eth-recovery
+date-released: '2026-12-10'
+preferred-citation:
+  type: report
+  title: On the spectral refutation of the Exponential Time Hypothesis
+  authors:
+  - family-names: Hadfield
+    given-names: Stuart
+    orcid: https://orcid.org/0000-0002-4607-3921
+  version: '1.0'
+  url: https://stuarthadfield.me/research-notes/#eth-recovery
+  date-published: '2026-12-10'
+  year: 2026
+  notes: Research note, version 1.0
