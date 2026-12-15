@@ -4,7 +4,7 @@ Stuart Hadfield · USRA Research Institute for Advanced Computer Science
 
 Version 1.0 · 10 December 2026 · [stuart.hadfield@columbia.edu](mailto:stuart.hadfield@columbia.edu)
 
-**[Read the PDF](https://github.com/stuartah/research-notes/blob/main/ugc/UGC_Research_Note_v1.pdf)** · [Download PDF](https://github.com/stuartah/research-notes/blob/main/ugc/UGC_Research_Note_v1.pdf?raw=1) · [Download source](https://github.com/stuartah/research-notes/blob/main/ugc/UGC_Research_Note_v1_Source.zip?raw=1)
+**[Read the PDF](https://github.com/stuartah/research-notes/blob/main/ugc/UGC_Research_Note.pdf)** · [Download PDF](https://github.com/stuartah/research-notes/blob/main/ugc/UGC_Research_Note.pdf?raw=1) · [Download source](https://github.com/stuartah/research-notes/blob/main/ugc/UGC_Research_Note_Source.zip?raw=1)
 
 ## Overview
 

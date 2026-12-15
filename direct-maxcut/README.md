@@ -4,7 +4,7 @@ Stuart Hadfield · USRA Research Institute for Advanced Computer Science
 
 Version 1.1 · 15 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
 
-**[Read the PDF](https://github.com/stuartah/research-notes/blob/main/direct-maxcut/Direct_MaxCut_Research_Note_v1.pdf)** · [Download PDF](https://github.com/stuartah/research-notes/blob/main/direct-maxcut/Direct_MaxCut_Research_Note_v1.pdf?raw=1) · [Download source](https://github.com/stuartah/research-notes/blob/main/direct-maxcut/Direct_MaxCut_Research_Note_v1_Source.zip?raw=1)
+**[Read the PDF](https://github.com/stuartah/research-notes/blob/main/direct-maxcut/Direct_MaxCut_Research_Note.pdf)** · [Download PDF](https://github.com/stuartah/research-notes/blob/main/direct-maxcut/Direct_MaxCut_Research_Note.pdf?raw=1) · [Download source](https://github.com/stuartah/research-notes/blob/main/direct-maxcut/Direct_MaxCut_Research_Note_Source.zip?raw=1)
 
 ## Overview
 

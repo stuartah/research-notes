@@ -4,15 +4,17 @@ Research notes by [Stuart Hadfield](https://stuarthadfield.me/).
 
 | Note | Read | Version |
 | --- | --- | --- |
-| [On the proof of optimal hardness of approximation for MaxCut](direct-maxcut/) | [PDF](direct-maxcut/Direct_MaxCut_Research_Note_v1.pdf) | 1.1 |
-| [On the latent-noise proof of the Unique Games Conjecture](ugc/) | [PDF](ugc/UGC_Research_Note_v1.pdf) | 1.0 |
-| [On the spectral refutation of the Exponential Time Hypothesis](eth/) | [PDF](eth/ETH_Research_Note_v1.pdf) | 1.0 |
+| [On the proof of optimal hardness of approximation for MaxCut](direct-maxcut/) | [PDF](direct-maxcut/Direct_MaxCut_Research_Note.pdf) | 1.1 |
+| [On the latent-noise proof of the Unique Games Conjecture](ugc/) | [PDF](ugc/UGC_Research_Note.pdf) | 1.0 |
+| [On the spectral refutation of the Exponential Time Hypothesis](eth/) | [PDF](eth/ETH_Research_Note.pdf) | 1.0 |
 
 Each note's page includes its overview, PDF, LaTeX source and build instructions.
 
 [Website collection](https://stuarthadfield.me/research-notes/) · [Contact](mailto:stuart.hadfield@columbia.edu)
 
 ## Revisions
+
+The PDF and source links on each note’s page track the latest edition. Older links containing `_v1` remain available.
 
 The notes are updated occasionally. Small corrections retain the version number and are recorded by date in each note's changelog. Version numbers advance sparingly for substantive revisions.
 
