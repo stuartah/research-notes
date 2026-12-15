@@ -1,0 +1,26 @@
+\begingroup\setlength\parindent{0pt}\setlength\parskip{6pt}
+\subsection*{From an influential entry to a game label}
+An entry is one of $2^s$ signs. A label is a point in a space whose dimension can be arbitrarily large. Each candidate label determines a translation of the table from the free rows. Sections 7 and 8 use these translations to turn influence into a strategy for the game.
+
+\textbf{Why centering works (Section 6).}
+In the square of the norm in Lemma~\ref{lem:mc-centered}, the pair $q,r$ carries the sign $\chi_{q+r}(L)$. For distinct unordered pairs with the same sum, averaging over $L$ leaves their product unchanged. What remains random is their relative translation. In the notation of Appendix A.2, conditional on $J(q+r)$, this translation is uniform. Subtracting each cross term's spatial mean makes its average under a uniform translation zero. The subtracted term is constant in the position $z$ and has expectation zero over $L$, so this step preserves the expected maximum of the cross-term sum.
+
+\textbf{Which variables are fixed (Section 7).}
+First fix $X=(\omega,D,R,\out)$. Here $X$ denotes a tuple of random data, distinct from the game's left question set. Influence averages over the remaining independent signs $F_D$. Thus one can choose an influential entry before drawing those signs. At a chosen gate $v$, the proof uses three projections.
+\begin{itemize}
+\setlength\itemsep{2pt}\setlength\parskip{0pt}
+\item $P^D_{\le K}$ keeps slice monomials involving at most $K$ entries. This bounds the sum of influences by $K$ for a function of squared norm at most one.
+\item $S_v$ keeps row frequencies that place the common index wholly on one child of each pair. Lemma~\ref{lem:tf-projection} controls the loss after averaging over the rows and slice.
+\item $P_{v,z}$ keeps slice monomials containing entry $(v,z)$. The squared norm of this projection is that entry's influence.
+\end{itemize}
+The first and third act on tables. The second acts on rows. For the selected entry the comparison in~\eqref{eq:mc-extract-influence} takes place in the table variables at each fixed $X$. This matters because the choice of entry can depend on $R$.
+
+\textbf{What survives (Sections 7--8).}
+The even part spreads its influence equally over the $h$ positions. For the odd part, Lemma~\ref{lem:mc-centered} bounds the largest entry influence in terms of the largest label mass. The score passed to the decoder keeps \emph{all} indices with the prescribed pair sum. An affine restriction can merge indices, so retaining this larger class lets Lemma~\ref{lem:decode-affine-restriction} compare the masses before and after restriction.
+
+\textbf{Which average comes first (Section 8).}
+For fixed $Z$ and $y$, the right player uses $a_q=\E_{e\mid y}m_q(G_e;Z)$. The score in~\eqref{eq:mc-extraction-score} starts with the smoothed conditional mean. To compare them, Lemma~\ref{lem:decode-desmoothing} averages over the row increments and edges \emph{inside} each Fourier coefficient, then uses convexity of the squared norm. An increment can translate the context, so the comparison of maxima is made after averaging over uniform $\Gamma$.
+
+\textbf{Order of choices (Section 9 and Appendix B).}
+The bound $\beta$ must be independent of the label dimension so we can choose the soundness target $b$ first. Appendix B constructs the folded game, converts a successful labeling into an outer-game strategy and checks completeness with the alphabet fixed. Once $b$ fixes $n$, the chance $p_0$ determines how many coordinates suffice to make an abort rare. Only then do we ask for error $a$ small compared with $1/T$. The factor $2^{|B|}$ in the graph size can be enormous, but for fixed gap parameters it is constant as the input game grows.
+\par\endgroup

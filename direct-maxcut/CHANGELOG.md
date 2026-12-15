@@ -1,5 +1,14 @@
 # Revision history
 
+## 1.1 — 15 December 2026
+
+- Replaced the truncation argument with centered hashing and separated the influence-to-score lemma.
+- Changed the right endpoint to maximize average conditional mass. The left endpoint samples at a clean coordinate.
+- Expanded the affine-game derivation, including joint covering for nested subspaces, and replaced the weight-removal construction with Walsh characters.
+- Added the randomized and quantum implications, Min-UnCut corollary, full approximation curve and comparison table.
+- Added a notation table, proof guide and local explanations. Clarified how all Walsh characters enter the cut bound.
+- Restored the complete editable manuscript from the earlier source and typeset drafts. Refreshed the finite checks, figure instructions, bibliography and attribution.
+
 ## 1.0 — 10 December 2026
 
 Initial living draft. Later substantive revisions may advance the version;
@@ -26,7 +35,7 @@ small edits are recorded by date.
 ### Preparation changes
 
 - Added current complementary expositions and related work, with the note's scope made explicit.
-- Proposed reuse licenses during preparation; additional grants are deferred pending clarification of release rights. Upstream notices are retained.
+- Retained upstream notices without granting an additional license for original material.
 
 - Topic-focused title and an Overview explaining context, significance and the proof idea.
 - Concise first-page disclosure of extensive interactive AI generation and planned manual assessment.

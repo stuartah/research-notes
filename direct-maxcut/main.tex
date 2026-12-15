@@ -1,8 +1,10 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
-\usepackage{cite}
+\usepackage{cite,booktabs,array,capt-of}
+\newcommand\out{F_{\rm out}}
+\newcommand{\readingnote}[1]{\par\smallskip\noindent\begin{minipage}{\linewidth}\small\hrule width 3.2em\vspace{4pt}#1\end{minipage}\par\smallskip}
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
-\usepackage[margin=1in]{geometry}
+\usepackage[letterpaper,hmargin=0.9in,top=1in,bottom=0.85in]{geometry}
 \usepackage{xcolor,graphicx}
 \usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
 \usepackage{fancyhdr}
@@ -30,161 +32,175 @@
 \setlength{\headheight}{14pt}\renewcommand{\headrulewidth}{0pt}
 \title{\vspace{-16pt}On the proof of optimal hardness\\of approximation for MaxCut}
 \author{Stuart Hadfield\thanks{This note was generated with OpenAI ChatGPT through highly interactive, author-directed review of the cited proofs. AI-assisted checks are not independent peer review or formal verification.}\\[2pt]\small USRA Research Institute for Advanced Computer Science\\[2pt]
-\small\href{mailto:stuart.hadfield@columbia.edu}{\texttt{stuart.hadfield@columbia.edu}}}
-\date{10 December 2026\quad\textnormal{(living draft, version 1.0)}}
+\small\href{mailto:shadfield@usra.edu}{\texttt{shadfield@usra.edu}}}
+\date{15 December 2026\quad\textnormal{(living draft, version 1.1)}}
 \hypersetup{pdftitle={On the proof of optimal hardness of approximation for MaxCut},pdfauthor={Stuart Hadfield},
- pdfsubject={Research note: AI-assisted exposition and minor proof refinements}}
+ pdfsubject={Research note: Direct MaxCut hardness, proof variants and consequences}}
 \begin{document}
 \embedfile[filespec=OpenAI-Apache-2.0.txt,mimetype=text/plain]{source/THIRD_PARTY_LICENSE_OpenAI.txt}
 \embedfile[filespec=Research-Note-NOTICE.txt,mimetype=text/plain]{source/NOTICE.txt}
 \maketitle
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 3pt}
 \begin{abstract}
 This note explains OpenAI's direct proof of optimal MaxCut hardness of
-approximation~\cite{openai}, with minor simplifications of its extraction
+approximation~\cite{openai}, with simplifications of its extraction
 and decoding arguments. We retain the original tree construction and
-approximation threshold. A single Fourier cutoff and an averaged
-influence bound simplify the extraction of label information. A symmetric
-local decoder then samples labels from squared Fourier coefficients at a
-repeated coordinate where the shared context is constant, without
-changing the context's distribution. All reduction-specific arguments
+approximation threshold. Centering the cross terms in a Fourier hashing
+estimate removes the need for truncation and improves the extraction bound.
+The local decoder uses a repeated coordinate where the shared context is
+constant, and its success bound is linear in the extraction score.
+All reduction-specific arguments
 are included, and the established inputs are stated explicitly. The
-hardness theorem and tree construction are due to OpenAI. The changes
-here concern their exposition and analysis, and preserve the original
-approximation threshold.
+hardness theorem and tree construction are due to OpenAI. We also derive the hardness of Min-UnCut and extend the direct reduction to the full approximation curve of O'Donnell and Wu.
 \end{abstract}
 
 \section*{Overview}
-MaxCut is a benchmark for approximation algorithms, with applications
-in statistical physics and circuit layout~\cite{gw}. Its hardness asks
-how close an efficient algorithm can be guaranteed to come to the optimum.
+In MaxCut, the goal is to divide the vertices of a graph into two groups
+so that as many edges as possible run between them. The problem arises
+in statistical physics and circuit layout~\cite{gw}. Finding a maximum
+cut is NP-hard, so a natural question is how large a fraction of the
+optimum a polynomial-time algorithm can guarantee on every graph.
 
+The Goemans--Williamson algorithm~\cite{gw} achieves a guaranteed
+approximation ratio of about $0.87857$ in expectation. On individual graphs it can
+do much better. OpenAI's direct proof~\cite{openai} shows that
+improving this worst-case ratio by any fixed amount is NP-hard, even
+for unweighted graphs. A deterministic polynomial-time algorithm with
+such a guarantee would therefore solve Boolean satisfiability in
+polynomial time.
 
-MaxCut asks us to divide a graph's vertices into two groups so that as
-many edges as possible run between the groups. A central approximation
-benchmark is about $87.9\%$ of the best possible cut value. The theorem
-explained here~\cite{openai} says that guaranteeing a fixed improvement
-beyond this benchmark is NP-hard, even when all edges have equal weight.
-An efficient method with that guarantee could therefore be used to solve
-satisfiability efficiently. This worst-case statement allows individual
-graphs to remain easy.
+The proof starts with a labeling problem. Each constraint specifies
+which pairs of labels two variables may receive, and each variable
+must keep the same label across all its constraints. The proof builds a graph
+in which a labeling that satisfies almost all the constraints gives a
+large cut. The harder step is to go in reverse. This note explains how
+Fourier analysis reveals enough information in a cut above a certain
+threshold to recover a labeling that satisfies a fixed positive
+fraction of the total constraint weight.
 
-The proof translates a hard constraint problem into a graph. A good
-assignment gives a large cut. Conversely, a cut that is too good must
-reveal useful labels for the original problem. This note concentrates on
-recovering those labels from Fourier coefficients and showing how the
-two endpoints choose consistent labels using only their own information. The original theorem and construction are retained,
-with minor simplifications to this part of the proof.
-
-\paragraph{Status (10 December 2026).}
+\paragraph{Status (15 December 2026).}
 This is an unrefereed exposition with proof variants. OpenAI describes
 its released manuscripts as ``raw research data''~\cite{openai-release}.
 The community record reports a 26 October Comparator acceptance of
 OpenAI's MaxCut Lean development, with statement-to-paper correspondence
-unaudited~\cite{community-maxcut,openai-formalization}. That check does
-not cover the rewritten arguments in this note.
+unaudited~\cite{community-maxcut}. The Lean proof uses translation Unique Games~\cite{openai-formalization}, so that check
+does not cover the direct tree argument or the variants in this note.
 
+\begingroup\linespread{.96}\selectfont
 \section{Purpose and proof plan}\label{sec:intro}
-The contribution is an exposition of the cited proof with local changes
-that shorten two steps of its analysis. We focus on how each endpoint
-can recover a label using only its own question. The intended audience
-is readers checking or teaching the original argument. The precise comparisons
-are collected in Appendix~\ref{app:comparison}.
+This note is an exposition of the direct proof of optimal MaxCut hardness
+based on recent results of OpenAI~\cite{openai}. We simplify several steps
+of the analysis, improve quantitative bounds and extend the argument to
+the full MaxCut approximation curve. Appendix~\ref{app:comparison} compares
+our analysis with the original proof and version 1.0 of this note.
 
-
-
-A cut partitions a graph's vertices into two sets and counts the edges
-between them. An $\alpha$-approximation returns a cut of value at least
-$\alpha$ times the maximum. Goemans and Williamson's algorithm \cite{gw} has
-the approximation benchmark
+An $\alpha$-approximation for MaxCut returns a cut whose value is at least
+$\alpha$ times the optimum. The Goemans--Williamson approximation ratio~\cite{gw} is
 \[
  \alpha_{\rm GW}=\min_{0<t<1}\frac{1+B(t)}{1+t}
        =0.878567\ldots,\qquad B(t)=\frac{2}{\pi}\arcsin t.
 \]
-For every fixed $\eta>0$, finite-precision optimization and rounding
-give an expected ratio at least $\alpha_{\rm GW}-\eta$ \cite{gw}.
-Classical NP-hardness results rule out ratios greater than
-$16/17=0.941176\ldots$, by H\aa stad's theorem and the gadgets of
-Trevisan, Sorkin, Sudan, and Williamson \cite{hastad,tssw}.
-Khot, Kindler, Mossel, and O'Donnell \cite{kkmo} reach
-$\alpha_{\rm GW}$ under the Unique Games Conjecture.
-OpenAI's direct proof \cite{openai} reaches the same threshold using
-the published affine 2-to-1 Games construction \cite{dkkms} as its
-hardness input.
+For every fixed $\eta>0$, the Goemans--Williamson algorithm achieves an
+expected ratio of at least $\alpha_{\rm GW}-\eta$ using finite-precision
+optimization and rounding~\cite{gw}. Feige and Schechtman~\cite{feige}
+proved a matching integrality gap for the standard semidefinite
+relaxation (SDP). This limits the guarantee one can prove by comparing
+the cut to the SDP value. Could an algorithm do better when measured
+against the true optimum?
+
+H\aa stad's theorem and the gadgets of Trevisan, Sorkin, Sudan, and
+Williamson~\cite{hastad,tssw} establish NP-hardness for ratios above
+$16/17=0.941176\ldots$. Assuming the Unique Games Conjecture, Khot,
+Kindler, Mossel, and O'Donnell (KKMO)~\cite{kkmo} lowered this threshold
+to $\alpha_{\rm GW}$. OpenAI's direct proof~\cite{openai} reaches the
+same threshold starting from the published affine 2-to-1 Games
+construction~\cite{dkkms}.
 
 \begin{theorem}[OpenAI's optimal MaxCut hardness theorem]\label{thm:main}
 For every fixed $\alpha_{\rm GW}<\alpha\le1$, approximating MaxCut
 within a factor of $\alpha$ is NP-hard, even for simple unweighted graphs.
 \end{theorem}
 
-The theorem rules out a better guaranteed polynomial-time approximation
-unless $\mathrm P=\mathrm{NP}$. It matches the semidefinite-programming
-threshold without a Unique Games assumption. The Gaussian threshold and
-the use of Majority Is Stablest come from the earlier conditional proof.
-OpenAI's separate Unique Games theorem~\cite{openai-ugc}, composed with
-KKMO~\cite{kkmo}, gives another route to this threshold. The direct
-argument studied here starts from the affine 2-to-1 game and is
-independent of the Unique Games proof.
+Thus no deterministic polynomial-time algorithm can improve the
+worst-case ratio by a fixed amount unless $\mathrm P=\mathrm{NP}$.
+The direct proof shares the Gaussian threshold and the use of
+Majority Is Stablest with the earlier conditional proof~\cite{kkmo,moo}.
+One can also obtain the theorem by combining OpenAI's separate Unique
+Games result~\cite{openai-ugc} with KKMO. The argument here is
+independent of that result (see also Moshkovitz~\cite[p.~2]{mosh}).
 
-For a short overview of the tree test, hashing and hidden-coordinate
-decoder, see Latent Seminar~\cite{latent-seminar}. This note gives the
-construction-specific proofs and the local refinements described below.
-Numbered source references use the pinned original release. The
-community revision~\cite{community-maxcut}
-adds context about the Unique Games route and corrects cross-reference
-environment names, with theorem numbers unchanged.
+\paragraph{From cuts back to labels.}
+In a Unique Game, a label at either end of an edge determines the
+required label at the other end. In the affine 2-to-1 game, each right
+label has two possible left labels. A choice that works on one edge
+may fail on another, and the left endpoint must give the same answer
+on every incident edge.
 
-\paragraph{The direct proof.}
-The 2-to-1 starting game has nearly satisfiable YES instances and
-low-value NO instances, with its alphabet fixed before the YES error is
-made small. Its constraints merge two labels, so the Unique Games
-reduction cannot simply be used unchanged. OpenAI's tree code generates
-correlated words whose evaluation at a satisfying label gives a large
-cut. Majority Is Stablest turns any overly large cut into an influential
-\emph{table entry}. The difficult step is to turn that entry into
-consistent \emph{game labels}. This step uses tree symmetries, affine
-hashing and local Fourier decoding. The decoding loss is independent of
-the alphabet size, so soundness can be fixed before choosing the alphabet.
+OpenAI uses a tree of lookup tables to generate a word with one sign
+per label.
+A labeling that satisfies nearly all the constraints gives a large cut.
+In the reverse direction, Majority Is Stablest tells us that if the cut
+is large enough, some \emph{table entry} has appreciable influence on
+the cut decision. The challenge is to recover a \emph{game label}
+from this information. The table has a fixed number of entries even
+as the number of possible labels grows.
 
-\paragraph{The simplified reduction.}
-We retain the tree construction in OpenAI's manuscript of
-23 September 2026 and simplify the two steps that recover game labels.
-First, a single cutoff and an $L^2$ triangle inequality turn excess
-stability into a lower bound on the expected Fourier mass of the best
-label. Averaging this mass directly avoids classifying contexts by
-whether their mass exceeds another threshold.
+\paragraph{Two simplifications.}
+We retain OpenAI's tree and simplify the two steps that recover
+labels. The first is \emph{extraction}. Many labels can contribute
+to the influence of the same entry. The hashing estimate shows that
+if all labels carry little Fourier mass, their contributions are
+unlikely to concentrate at any one entry. Centering the cross terms
+removes the need for truncation. Together with the $L^2$ triangle
+inequality, this gives a direct lower bound on the expected Fourier
+mass of the best label, without a second threshold on that mass.
 
-Second, the decoder samples the context before the game edge and
-chooses a repeated coordinate on which every context row is constant.
-At that coordinate the left endpoint can reconstruct the context
-without knowing the edge's affine map. Both endpoints sample from
-their local Fourier masses. The probability that their labels agree
-is bounded below by a sum of squares. This uses the original row
-coordinates and context distribution throughout, avoiding the source's
-comparison with a planted distribution. The common-pair support also
-sharpens the affine-restriction factor from the source's $2^{2s}$ to
-$2^{s+1}$.
+The second step is \emph{decoding}. We repeat the game and
+sample a collection of random affine functions, the \emph{context},
+before drawing the game edge. We look for a coordinate that all these
+functions ignore. At such a coordinate the left endpoint can
+reconstruct the context without knowing the edge's affine map.
+This avoids planting a special coordinate and comparing two context
+distributions.
 
-Appendix~\ref{app:comparison} records the quantitative changes.
-The bounds are chosen for a short proof. They preserve the
-approximation threshold but leave the reduction's fixed constants
-very large.
+The left endpoint samples a label using its local Fourier masses.
+The right endpoint knows its question but not which incident edge was
+drawn, so it chooses the label with the largest conditional average
+mass. The source also maximizes on the right~\cite[Eq.~(8.2)]{openai}.
+It first averages and smooths the functions, then computes the mass.
+We remove the smoothing and average the masses themselves. The resulting
+success bound is linear in the extraction score. For a gate with $s$ child pairs,
+counting only lifts with common pair sums also improves the affine
+restriction factor from $2^{2s}$ to $2^{s+1}$.
 
-\paragraph{Established inputs and organization.}
-We prove every step specific to the reduction. The external inputs are
-Majority Is Stablest \cite{moo} and the published PCP and Grassmann
-results stated in Appendix~\ref{app:affine}. In particular, we derive
-the required affine starting game, including the order in which its
-alphabet and completeness error are chosen.
+\paragraph{Guide to the proof.}
+For a short account of the tree test, hashing and decoding, see Latent
+Seminar~\cite{latent-seminar}. We give the proofs specific to the
+reduction. References to numbered results in OpenAI's manuscript use
+the release of 23 September 2026. The community revision~\cite{community-maxcut}
+adds context on the Unique Games route and corrects cross-references
+without changing theorem numbers.
 
-Sections~\ref{sec:tree}--\ref{sec:test} define the tree and show how
-satisfying labels give a large cut. Sections~\ref{sec:structure}--\ref{sec:mc-extract}
-turn excess cut value into expected Fourier mass on the best label.
-Section~\ref{sec:decode} turns that mass into a labeling of the starting
-game. Section~\ref{sec:closure} closes the parameters.
-The hashing calculation, starting-game derivation, and removal of weights
-are proved in the appendices.
+Section~\ref{sec:inputs} states the two main inputs, Majority Is Stablest
+and the affine game gap. Sections~\ref{sec:tree}--\ref{sec:test} construct
+the graph and show how satisfying labels give a large cut.
+Sections~\ref{sec:structure}--\ref{sec:mc-extract} extract label mass,
+and Section~\ref{sec:decode} decodes the labels.
+Section~\ref{sec:closure} chooses the parameters in the required order,
+completes the proof and derives the Min-UnCut consequence
+(Corollary~\ref{cor:min}).
+
+Appendices~\ref{app:analytic}--\ref{app:unweighted} give the analytic
+estimates, derive the affine game from published PCP and Grassmann
+results, and remove edge weights. Appendix~\ref{app:curve} uses the
+test of O'Donnell and Wu~\cite{ow} to extend the argument to the full
+MaxCut approximation curve (Corollary~\ref{cor:curve}).
+Table~\ref{tab:comparison} in Appendix~\ref{app:comparison} compares
+the bounds with OpenAI's proof and version 1.0 of this note.
 
 \section{Notation and the two starting ingredients}\label{sec:inputs}
+Table~\ref{tab:notation} collects the notation for the reduction.
 All vector spaces are finite. Expectations on a vector space or Boolean
 cube are uniform unless stated otherwise. Fourier coefficients use
 probability normalization. A norm integrates only the variables in its
@@ -208,7 +224,7 @@ Evaluation identifies the points of $A$ with
 \]
 Indeed, if $h(a)=h_0+\sum_i h_i a_i$, every functional with $q(1)=1$
 has the form $q(h)=h_0+\sum_i h_i a_i$ for a unique $a$.
-We call these functionals \emph{labels}; a nonzero functional need not
+We call these functionals \emph{labels}. A nonzero functional need not
 be a label. For rows $R\in H^k$ and an index $C=(q_1,\ldots,q_k)$, set
 \[
  \widehat f(C)=\E_R\!\left[f(R)\prod_i\chi_{q_i}(R_i)\right],
@@ -249,7 +265,7 @@ The proof is in Appendix~\ref{app:analytic}.
 
 
 \paragraph{The game.}
-A game has finite question sets $X,Y$, a rational edge probability law
+A game $G$ has finite question sets $X,Y$, a rational edge probability law
 $\lambda$, and a constraint $\pi_e$ on each edge $e=(x,y)$.
 Its value is the largest probability of $\pi_e(a_x)=a_y$ over endpoint
 labels. Parallel edges may carry different maps. Zero-marginal questions
@@ -265,9 +281,13 @@ affine map $\F^{n+1}\to\F^n$.
 
 Appendix~\ref{app:affine} derives this statement from the published
 2-to-1 construction \cite{dkkms}, with the needed conditioning and
-parameter order. The order $b\to n\to a$ is essential: an arbitrary
-two-to-one map would not give the affine row substitutions used below.
+parameter order. We need $b\to n\to a$ because the repetition length depends on $n$
+and in turn determines how small $a$ must be. The affine structure permits the row substitutions
+used below. Perfect satisfiability of these affine constraints is decidable by Gaussian elimination,
+which is why the YES promise allows a positive error.
 
+\par\endgroup
+\input{source/components/notation}
 \input{source/components/tree}
 
 \section{The graph test}\label{sec:test}
@@ -282,14 +302,14 @@ For each $x\in X^T$ and word $w\in\{-1,1\}^{B}$, make a vertex $(x,w)$.
 An arbitrary cut is a family of sign functions $\sigma_x(w)$.
 It sees the word and the left question tuple only.
 
-Generate an edge as follows:
+To sample an edge, proceed as follows.
 \begin{enumerate}
 \item Sample $y\in Y^T$ from $\lambda_Y^{\otimes T}$ and, independently
-conditional on $y$, two edge tuples $e,e'$ from $\lambda(\cdot\mid y)$.
+conditional on $y$, two edge tuples $e,e'$ from $\lambda^{\otimes T}(\cdot\mid y)$.
 They have left endpoints $x,x'$ and coordinatewise maps $\pi_e,\pi_{e'}$.
 \item Independently sample the random slice $D$. Outside $D$ use the same
-uniform tables $F,F'$. On $D$, corresponding entries are independent
-uniform sign pairs with correlation $t$.
+uniform tables $F,F'$. On $D$, draw a pair of unbiased signs with correlation $t$ for each entry,
+independently across entries and tables.
 \item Sample uniform common rows $R\in H^k$, and independently resample
 them in the two copies with retention $r$, giving $R_1,R_2$.
 \item Output the unordered edge
@@ -302,6 +322,8 @@ Weights are the probabilities of these outcomes, aggregated at each
 unordered pair. Initially loops are allowed and the total weight is one.
 Their removal is addressed in Appendix~\ref{app:unweighted}.
 
+\readingnote{\textbf{What the cut sees.} The two evaluations receive only their own left question tuple and word. Conditional on $y,D,R,\out$, the edge draws and row updates are independent across copies. The remaining dependence is exactly the coupling of the two slice tables. This is why Lemma 4.2 takes stability in $F_D$ alone.}
+
 \begin{lemma}[Completeness]\label{lem:complete}
 If the game has value at least $1-a$, this graph has a cut of value at least
 \[
@@ -309,7 +331,7 @@ If the game has value at least $1-a$, this graph has a cut of value at least
 \]
 \end{lemma}
 \begin{proof}
-Use evaluation at the tuple of left game labels as the cut:
+Evaluate the word at the tuple of left labels, setting
 $\sigma_x(w)=w(a_{x_1},\ldots,a_{x_T})$.
 All $2T$ constraints are satisfied with probability at least $1-2Ta$.
 On that event the queries evaluate at the same projected label in $A$.
@@ -319,7 +341,7 @@ Finally $r^{2d}\ge1-2\mu$. If $1-2Ta<0$, the first bound is automatic.
 \end{proof}
 
 \paragraph{A large cut gives excess stability.}
-Split a cut into its even and odd parts:
+For a cut $\sigma$, define its even and odd parts by
 \[
  \sigma_x^{\rm ev}(w)=\frac{\sigma_x(w)+\sigma_x(-w)}2,
  \qquad \sigma_x^{\rm od}(w)=\frac{\sigma_x(w)-\sigma_x(-w)}2.
@@ -342,15 +364,15 @@ For every cut,
                                   -\frac12\E[\Stab_t(\overline A_y)]
  \le\frac12+\frac12\E[\Stab_t(\overline G_y)].
 \]
-The expectation is over $y,D,R,F_{\rm out}$; stability is in the
+The expectation is over $y,D,R,F_{\rm out}$. Stability is in the
 slice-table entries.
 \end{lemma}
 \begin{proof}
 Condition on these data. Averaging the independent edges and row
 resamplings gives first-query sign $\overline A_y+\overline G_y$ and
 second-query sign $\overline A_y-\overline G_y$ on correlated slice
-inputs. The two functions have opposite total Fourier parities under
-negation of all slice entries, so their cross terms vanish. The expected
+inputs. Under simultaneous negation of all slice entries, $\overline A_y$ is even and
+$\overline G_y$ is odd. Their Fourier supports are disjoint, so the mixed terms vanish. The expected
 sign product is $\Stab_t(\overline A_y)-\Stab_t(\overline G_y)$.
 A cut edge has indicator $(1-\text{sign product})/2$.
 Nonnegativity of stability proves the inequality.
@@ -367,10 +389,8 @@ The order of choices is
  \ \longrightarrow\ b\ \longrightarrow\ n\ \longrightarrow\ T
  \ \longrightarrow\ a.
 \]
-The decoder's success bound is independent of $n$, so it fixes the needed
-soundness before the alphabet is known. The repetition length then makes
-absence of a clean coordinate sufficiently unlikely. Completeness is
-chosen last.
+The extraction score $\beta$ fixes a target game value $2^{-(s+2)}\beta$ independent of $n$.
+Once the alphabet is known, we take $T$ large enough to attain this guarantee and then choose the completeness error $a$.
 
 \begin{theorem}[The weighted gap]\label{thm:gap}
 For rational $0<t<1$ and fixed $0<\varepsilon<(t-B(t))/4$, it is NP-hard
@@ -385,10 +405,10 @@ to distinguish graphs with rational edge probabilities satisfying
 Choose rational $0<\mu<1/2$ with $t\mu\le\varepsilon/4$.
 Use extraction with stability excess $\delta=\varepsilon$ to fix
 $s,m,\beta,k,d,r$, and set $c=k-2s$. Choose rational
-$0<b<2^{-(s+1)}\beta^2/2$.
+$0<b<2^{-(s+2)}\beta$.
 Proposition~\ref{prop:affine} fixes $n=n(b)$. Next take
 \[
- (1-2^{-nc})^T\le\beta^2/2,
+ (1-2^{-nc})^T\le\beta/2,
  \qquad 0<a<1-b,\qquad 2Ta\le\varepsilon/4.
 \]
 Start with the corresponding NP-hard affine game gap.
@@ -396,74 +416,119 @@ In the YES case, Lemma~\ref{lem:complete} gives a cut of value at least
 $(1+t)/2-\varepsilon/2$.
 In the NO case, a cut of value at least $(1+B(t))/2+\varepsilon/2$
 would give expected odd stability at least $B(t)+\varepsilon$.
-Extraction and decoding would then give game value at least
-$2^{-(s+1)}\beta^2/2>b$, a contradiction. These stronger half-error
+Propositions~\ref{prop:mc-extraction} and~\ref{prop:decode-value} would then give game value at least
+$2^{-(s+2)}\beta>b$, a contradiction. These stronger half-error
 bounds imply the claimed gap.
 
 For fixed $t,\varepsilon$, every alphabet and test parameter is constant.
 The graph has $|X|^T 2^{|B|}$ vertices. Enumerate all edge tuples and
 all row and table samples, then aggregate their probabilities.
-This takes deterministic polynomial time because only $|X|$ and the
-input game grow. Rational conditional probabilities and the rational parameters
+This enumeration takes deterministic polynomial time in the size of the input game. Rational conditional probabilities and the rational parameters
 $t,r$ give rational edge weights of polynomial bit length.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-The Goemans--Williamson ratio is
-$\min_{-1<t\le1}(1+B(t))/(1+t)$, with the same formula for $B(t)$.
-For $t\le0$ the ratio is at least one. It is less than one for
-$0<t<1$ and equals one at $t=1$. Thus its minimum occurs in $(0,1)$.
-For $\alpha>\alpha_{\rm GW}$, continuity gives a rational $0<t<1$ with
-$\alpha(1+t)>1+B(t)$. Choose positive rational $\varepsilon,\eta$
-small enough that
+\begin{corollary}[The unweighted gap]\label{cor:unweighted}
+The bounds in Theorem~\ref{thm:gap} also hold for the fraction of edges cut in simple unweighted graphs with at least one edge.
+\end{corollary}
+\begin{proof}
+We must control the denominator because deleting loops preserves the cut weight but changes the total weight.
+Fix rational $0<\xi<\varepsilon/6$. Before forming the graph, replace each left game
+question by $L$ equally likely copies with identical constraints, where $1/L\le\xi$. This preserves game
+value, since for fixed right answers all copies have the same best response. The proof of Theorem~\ref{thm:gap}
+applies unchanged to this game, including the stronger bounds with error $\varepsilon/2$.
+
+The two independent tuples of copy indices agree with probability $L^{-T}$. A loop requires such
+agreement. Deleting loops therefore leaves mass $W\in[1-\xi,1]$ and preserves all cut weights.
+Lemma~\ref{lem:walsh} with tolerance $\xi$ changes the optimum on the original scale by at most $\xi$ and gives
+$1-2\xi\le |E(J)|/Q\le 1+\xi$. Thus
 \[
- \alpha\left(\frac{1+t}{2}-\varepsilon-\eta\right)
-   >\frac{1+B(t)}{2}+\varepsilon+\eta.
+ \left|\frac{\MC(J)}{|E(J)|}-\frac{\MC(J)}Q\right|=
+ \frac{\MC(J)}{|E(J)|}\left|1-\frac{|E(J)|}Q\right|\le 2\xi.
 \]
-Apply Theorem~\ref{thm:gap}. Delete loops without changing the original
-weight scale, so the remaining mass is at most one.
-Appendix~\ref{app:unweighted} constructs a simple unweighted graph
-whose optimum on a common scale differs by at most $\eta$.
-An $\alpha$-approximation on it separates the YES and NO cases using
-a fixed rational threshold between the displayed bounds.
+The total additional loss is at most $3\xi<\varepsilon/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $\alpha>\alpha_{\rm GW}$, continuity gives rational $0<t<1$ with $\alpha(1+t)>1+B(t)$.
+Choose $\varepsilon>0$ small enough for Theorem~\ref{thm:gap} and for
+\[
+ \alpha\left(\frac{1+t}2-\varepsilon\right)>\frac{1+B(t)}2+\varepsilon.
+\]
+A fixed rational threshold between these bounds separates the cases of Corollary~\ref{cor:unweighted} given an $\alpha$-approximation.
+\end{proof}
+
+\paragraph{Randomized and quantum algorithms.}
+Even an expected ratio $\alpha>\alpha_{\rm GW}$ on every input suffices. Choose $\alpha_{\rm GW}<\alpha'<\alpha$ and use the gap for $\alpha'$.
+The returned cut reaches ratio $\alpha'$ with probability at least $(\alpha-\alpha')/(1-\alpha')$, since the ratio is at most one.
+Repeating independently and checking the best cut gives a bounded-error decision procedure. Thus a uniform polynomial-time
+quantum algorithm returning a classical cut with this expected guarantee would imply $\mathrm{NP}\subseteq\mathrm{BQP}$.
+The analogous classical randomized implication is $\mathrm{NP}=\mathrm{RP}$, since no cut in the NO case can pass the test.
+Related complexity barriers for quantum state preparation, including for compressed encodings and approximation guarantees measured relative to random assignment, are developed in~\cite{state}.
+
+\begin{corollary}[Min-UnCut]\label{cor:min}
+For every fixed $C>1$, approximating the minimum number of uncut edges within a factor of $C$ is NP-hard on simple unweighted graphs.
+\end{corollary}
+\begin{proof}
+We recover the hardness result of~\cite[Theorem~1.1]{minuncut} from Corollary~\ref{cor:unweighted}.
+The ratio of the NO lower bound to the YES upper bound on the uncut fraction tends, as $\varepsilon\downarrow0$, to
+\[
+ \frac{1-B(t)}{1-t}=\frac{2\arccos t}{\pi(1-t)}\longrightarrow\infty\qquad(t\uparrow1).
+\]
+Choose rational $t$ so that the limit in $\varepsilon$ exceeds $C$, then take $\varepsilon$ small enough to preserve the strict inequality.
 \end{proof}
 
 \section{Discussion}\label{sec:conclusion}
-The simplified decoder isolates the role of repetition. It supplies a
-coordinate where the shared context carries no information about the
-unknown affine constraint. Each endpoint can then use its own Fourier
-coefficients, and their collision probability gives a source-game
-labeling. The lower bound on success can be fixed before the source
-alphabet is chosen.
+To rule out a large cut in the NO case, the decoder must satisfy
+more than the allowed fraction $b$ of the game constraints, measured
+by weight. Choosing a smaller $b$ may require a larger alphabet.
+If the decoder's success bound deteriorated as the alphabet grew,
+it could fall below the new value of $b$.
 
-The main remaining obstacle to a shorter construction is the extraction
-of this label information from a table-entry influence. The tree ensures that each monomial of an evaluated word meets exactly
-one noised gate. Averaging over depth also controls the mass of split
-row indices. A simpler generator would need replacements for both
-properties. Reducing the resulting dimensions while preserving the
-order of parameter choices is a further open direction.
+Repetition lets us separate these choices. We first obtain a target
+success probability from the extraction bound and choose $b$ below
+that target. Once the alphabet is
+known, we take enough repetitions to find, with high probability, a
+coordinate that every context row ignores. The alphabet affects the number of repetitions,
+while the target stays fixed. We can then make the YES error small enough to accommodate all
+those repetitions.
+
+One possible direction for further improvement is to reduce the number
+of repetitions required by the decoder. A given coordinate is clean with
+probability $2^{-nc}$, so the sufficient repetition count grows
+exponentially in $nc$. It would be interesting to determine whether the
+decoder can tolerate some dependence of the context rows on the selected
+coordinate while retaining a success bound independent of the alphabet size.
+
+The resulting reduction still has very large constants. A natural
+question is whether a simpler construction could recover labels from
+an influential table entry. The tree serves two purposes here. Each
+monomial in an evaluated word meets exactly one gate on the noisy
+slice, which gives the desired correlation. Averaging over the depth
+of that slice also limits the Fourier mass lost by discarding split
+indices. Can we obtain both properties in smaller dimension while
+preserving the order of parameter choices?
 
 \paragraph{Verification scope.}
-The accompanying source includes finite checks of the hashing,
-restriction and symmetric-decoding identities, together with the tree
-figure generator. These checks can catch errors in specific cases.
-They do not certify the general reduction or its established inputs.
-OpenAI's separate Lean artifacts are described in its
-\href{https://github.com/openai/math/blob/main/lean/docs/102.md}{formalization scope notes}.
-The exposition and the computational checks were developed with the
-extensive AI assistance disclosed in the first-page footnote. Corrections and further
-simplifications are welcome.
+The \href{https://github.com/stuartah/research-notes/tree/main/direct-maxcut}{accompanying source} includes the tree figure generator and finite checks of
+hashing, folding, nested subspaces, affine restriction, decoding,
+weight removal and the mixture test. These checks can detect errors
+in particular examples. They do not establish the general reduction
+or verify the published inputs. The first-page footnote describes the
+extensive AI assistance used in preparing the exposition and checks.
+Corrections and further simplifications are welcome.
 
 \paragraph{Reuse.}
 This is a modified exposition of OpenAI's
 \emph{A Direct Proof of Optimal Max-Cut Hardness}~\cite{openai},
 released in \texttt{openai/math} under the
 \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License, Version 2.0}.
-Upstream material retains those terms. Licensing of the added exposition,
-figure and original scripts is deferred pending clarification of release rights.
+Upstream material retains those terms. This note grants no additional
+license for the original material added here.
 The upstream license and attribution notice are embedded in this PDF
 and included in the source package.
 
+\let\originalbibliographylist\thebibliography
+\renewcommand{\thebibliography}[1]{\originalbibliographylist{#1}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
 \bibliographystyle{unsrt}
 \bibliography{bib}
 
@@ -471,5 +536,6 @@ and included in the source package.
 \input{source/components/analytic_proofs}
 \input{source/components/affine_input}
 \input{source/components/unweighted}
+\input{source/components/curve}
 \input{source/components/comparison}
 \end{document}

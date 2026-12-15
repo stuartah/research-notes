@@ -1,15 +1,16 @@
 Source attribution
 
-The original theorems and constructions are credited to OpenAI and the
-established works cited in the note. The contribution of this exposition
-is limited to the local proof refinements and clarifications stated there.
-The note is heavily AI generated through an interactive, author-directed
-review of the original proofs using OpenAI ChatGPT (Abaqus).
+This note adapts OpenAI's A Direct Proof of Optimal Max-Cut Hardness.
+The original theorem and tree construction are due to OpenAI. Version 1.1
+changes the analysis of hashing, extraction, decoding and the conversion
+to simple graphs. It also combines the reduction with the Max-Cut test
+of Ryan O'Donnell and Yi Wu, cited in Appendix D. The note was generated
+with OpenAI ChatGPT through interactive, author-directed review of the
+original proofs.
 
 The OpenAI repository is distributed under the Apache License, Version 2.0.
 A copy of its license is retained in THIRD_PARTY_LICENSE_OpenAI.txt.
 The source attribution notice and that license are also embedded in the PDF.
-Licensing of the added exposition and original scripts is deferred pending
-clarification of release rights, as explained in LICENSE.md. Upstream
-terms are unchanged. The original source papers are not redistributed
-in this package.
+No additional license is granted for original material added to this note.
+See LICENSE.md for details. Upstream terms are unchanged. The original
+source papers are not redistributed in this package.

@@ -1,0 +1,37 @@
+\section{The full MaxCut approximation curve}\label{app:curve}
+What fraction of edges can we cut if we know that the optimum is at least $u$? For a loopless graph $G$ with nonnegative weights of positive total mass $W$, write
+\[
+ \mathrm{SDP}(G)=\max_{\|v_i\|=1}\frac1{2W}\sum_{i<j}w_{ij}\bigl(1-\langle v_i,v_j\rangle\bigr),
+ \qquad S(u)=\inf_{G:\,\mathrm{SDP}(G)\ge u}\frac{\MC(G)}W.
+\]
+O'Donnell and Wu~\cite{ow} determined this curve, gave a rounding algorithm attaining it up to arbitrary additive error, and obtained matching hardness under the Unique Games Conjecture via KKMO~\cite{kkmo}. Here we combine their analytic test with the direct tree reduction. This gives a second route to the hardness implication, independent of the Unique Games theorem. The analytic input is Lemma~\ref{lem:mixture}.
+
+To see where it helps, let $t_*$ minimize the ratio in Section~\ref{sec:intro}. For $u\ge(1+t_*)/2$ the familiar expression $(1+B(2u-1))/2$ already gives $S(u)$~\cite[Section~2.2]{ow}. The mixture below also covers the rest of the curve.
+
+\begin{corollary}[Direct reduction for the curve]\label{cor:curve}
+Fix $1/2<u<1$ and $0<\varepsilon<(u-S(u))/2$. It is NP-hard to distinguish the following two cases for a simple unweighted graph $J$ with at least one edge.
+\[
+ \frac{\MC(J)}{|E(J)|}\ge u-\varepsilon\qquad\text{or}\qquad\frac{\MC(J)}{|E(J)|}\le S(u)+\varepsilon.
+\]
+\end{corollary}
+\readingnote{\textbf{Curve versus ratio.} The Goemans--Williamson approximation ratio measures the guarantee relative to the optimum. At a given promise $u$, the curve gives an absolute fraction of all edges. A cut of fraction $u$ certifies $\mathrm{SDP}(G)\ge u$, so the rounding bound applies. Corollary D.1 gives the matching hardness with additive slack.}
+
+The interval for $\varepsilon$ is nonempty. A triangle has SDP value $3/4$ and cut fraction $2/3$, settling $u=3/4$. Mix it by weighted disjoint union with one edge for $u>3/4$, or with a sufficiently large even clique for $u<3/4$. The clique has SDP and cut fractions both $n/(2(n-1))<u$, as follows by summing the inner products of unit vectors and using $\|\sum_i v_i\|^2\ge0$, with equality for a balanced cut. Choosing the weights to give SDP value $u$ leaves a positive triangle weight, so $S(u)<u$.
+
+\begin{proof}
+Fix rational $0<\mu\le\xi<\varepsilon/8$ and take $P,K,\tau$ from Lemma~\ref{lem:mixture}. Set $\eta=\xi$ in Lemma~\ref{lem:score} to fix $s,m,\beta$.
+
+\emph{One correlation for the whole slice.} Modify Section~\ref{sec:test} by dropping the minus sign on the second word and drawing a single $\rho\sim P$ for the entire slice. Given $\rho$, couple each pair of corresponding slice entries independently with correlation $\rho$. Resampling $\rho$ separately for each entry would replace $\E[\rho^j]$ by $(\E\rho)^j$ in degree $j$.
+
+The calculation in~\eqref{eq:tf-correlation} holds also for negative correlations. When all constraints are satisfied, evaluation cuts the edge with probability $(1-(1-2u)r^{2d})/2\ge u-\mu$. Thus the YES value is at least $u-\mu-2Ta$. For any cut the two queries now have the same sign convention. The mixed terms vanish by parity as in Lemma~\ref{lem:test-stability}, giving
+\[
+ \operatorname{cut}(\sigma)=\E[V_P(\overline G_y)]-\tfrac12\E[\Stab_\rho(\overline A_y)]\le\E[V_P(\overline G_y)].
+\]
+Indeed, every degree of $\overline A_y$ in the slice entries is even.
+
+\emph{Extraction and decoding.} If the cut has value at least $S(u)+2\xi$, the event $V_P(\overline G_y)>S(u)+\xi$ has probability at least $\xi$, since $V_P\le1$. This event depends only on $y,D,R,F_{\rm out}$. Lemma~\ref{lem:mixture} supplies the influential entry, so Lemma~\ref{lem:score} gives the score bound~\eqref{eq:mc-extraction-score}. Choose rational $0<b<2^{-(s+2)}\beta$, obtain $n$, then take $T$ satisfying~\eqref{eq:decode-repeat-threshold} and $0<a<1-b$ with $2Ta\le\xi$. Proposition~\ref{prop:decode-value} contradicts the NO promise. The ideal gap is therefore $u-2\xi$ versus $S(u)+2\xi$.
+
+\emph{Rational weights and normalization.} With the tree fixed, replace the mixing probability and $\rho_0$ by rational approximations in their allowed ranges. Writing $p=P(\{\rho_0\})$, couple the two mixture choices and then the bit flips for each of the at most $2^s N$ pairs. For approximations $p',\rho'_0$ the total variation error is at most $|p-p'|+2^s N|\rho_0-\rho'_0|/2$. Fixed rational choices therefore change every cut value by at most $\xi$.
+
+Apply this construction to the game with copied left questions from Corollary~\ref{cor:unweighted}. Its proof uses only the independent edge draws conditional on $y$ and Lemma~\ref{lem:walsh} for the normalization step. These are unchanged by the mixture. The extra loss is at most $3\xi$, so the total loss on either side is at most $2\xi+\xi+3\xi=6\xi<\varepsilon$. All choices are fixed constants, and the enumeration in Theorem~\ref{thm:gap} remains polynomial.
+\end{proof}

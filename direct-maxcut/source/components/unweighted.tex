@@ -1,103 +1,38 @@
-\section{Removing weights with one field coordinate}\label{app:unweighted}
+\section{Removing weights with Walsh characters}\label{app:unweighted}
+The equivalence of weighted and unweighted MaxCut for approximation is classical~\cite[Theorem~14]{cst}.
+We use the cluster construction of~\cite[Appendix~B]{openai} with a different choice of edges. A Walsh expansion lets us control all cuts between two clusters at once. The key is to charge part of the error in proportion to the edge weight.
 
-The reduction produces a graph with nonnegative rational weights.
-Write $\MC(H)$ for its maximum cut weight, on the original
-weight scale. Loops contribute zero and are deleted without renormalizing.
-The following elementary conversion is adapted from
-\cite[Appendix~B]{openai}. Restricting its residue sets to intervals
-allows clusters indexed by one field element, rather than six field
-coordinates.
-
-\begin{lemma}[Removing weights]\label{unweight:lemma}
-For every fixed $\tau>0$, a deterministic polynomial-time algorithm sends
-an $N$-vertex rational weighted graph $H$ of total weight at most one to
-a simple unweighted graph $J$ and an integer $Q>0$ such that
+\begin{lemma}[Removing weights]\label{lem:walsh}
+Write $\MC(H)$ for the maximum cut weight. Let $H$ be an $N$-vertex graph with nonnegative rational weights of total mass at most one. Delete loops without renormalizing and combine parallel edges. Let $E$ count the remaining positive pairs and $W$ be their total weight. For fixed $\tau>0$, a deterministic polynomial-time algorithm constructs a simple unweighted graph $J$ and an integer $Q>0$ such that
 \[
- \left|\frac{\MC(J)}{Q}-\MC(H)\right|<\tau.
+ \left|\frac{\MC(J)}Q-\MC(H)\right|<\tau,\qquad \left|\frac{|E(J)|}Q-W\right|<\tau.
 \]
-For fixed $\tau$, the output has
-$O\bigl(N^5(1+\log N)^2\bigr)$ vertices. More precisely, if $E$ is the
-number of positive weighted vertex pairs, it has
-$O\bigl(N(E+1)^2\log^2(E+2)\bigr)$ vertices.
+The graph has $O_\tau(N(E+1)\log(E+2))$ vertices, hence $O_\tau(N^3\log(N+1))$ in the worst case.
 \end{lemma}
+\readingnote{\textbf{Density and cut error.} Each cluster pair permits $Q=M^2$ edges. The constant Walsh character controls edge density. All characters together control the error for every cut. Dividing both counts by $Q$ preserves the cut fraction.}
+
 \begin{proof}
-It suffices to use a smaller fixed positive rational error, so assume
-$\tau$ is rational. Delete loops and combine parallel edges. Let $E$ be
-the number of positive weighted vertex pairs; if $E=0$, output an empty
-graph and $Q=1$. Otherwise set
-\[
- A=\left\lceil\max\{2,2E/\tau\}\right\rceil,
- \qquad L=1+\lceil\log_2 A\rceil,
- \qquad M=8AL.
-\]
-By Bertrand's postulate, choose a prime $M^2<p<2M^2$. Trial division finds
-one in polynomial time for fixed $\tau$.
-Replace each vertex by a cluster indexed by $\mathbb F_p$.
-For each $u<v$, put
-$I_{uv}=\{0,\ldots,\lfloor pw_{uv}\rfloor-1\}\subseteq\mathbb F_p$
-and join $x$ in cluster $u$ to $y$ in cluster $v$ precisely when
-$xy\in I_{uv}$. Empty intervals give no edges. The output is simple,
-with no edges inside a cluster. Set $Q=p^2$.
+Take $\tau$ rational, decreasing it if necessary. Choose rational $0<\theta<\min\{1/2,\tau/8\}$ and let $m\ge1$ be least with $4E(m+1)<\theta\tau\,2^m$. Put $G=\F^m$, $M=2^m$ and $Q=M^2$. Each vertex becomes a copy of $G$. For each positive pair $u<v$ of weight $w$, join $x$ in the first copy to $y$ in the second if $B_{x+y}=1$, using a separate binary vector $B$ for each pair.
 
-We first bound the error on every rectangle: a pair of vertex subsets,
-one in each cluster.
-For an interval $I$ and $S,T\subseteq\mathbb F_p$, Fourier inversion gives
+We choose $B$ by conditional expectations. Start with independent Bernoulli variables $B_g$ of mean $w$ and the potential
 \[
- \#\{(x,y)\in S\times T:xy\in I\}
- =\frac{|I|}{p}|S||T|
-   +\sum_{h=1}^{p-1}\beta_h
-      \sum_{x\in S,y\in T}e^{2\pi ihxy/p},
- \qquad
- \beta_h=\frac1p\sum_{a\in I}e^{-2\pi iha/p}.
+ \Phi=\sum_{\chi,\ \sigma=\pm1}\prod_{g\in G}\bigl(1+\theta\sigma\chi(g)(B_g-w)\bigr),
 \]
-The matrix $(e^{2\pi ihxy/p})_{x,y\in\mathbb F_p}$ times its adjoint
-is $p$ times the identity, so its operator norm is $\sqrt p$.
-The geometric-series formula and
-$\sin(\pi z)\ge2z$ for $0\le z\le1/2$ give
-\[
- |\beta_h|\le\frac1{p\sin(\pi h/p)}
- \le\frac1{2\min\{h,p-h\}},
- \qquad
- \sum_{h=1}^{p-1}|\beta_h|\le H_{(p-1)/2},
-\]
-where $H_m=\sum_{j=1}^m1/j$.
-Since $\sqrt{|S||T|}\le p$, Cauchy--Schwarz bounds the nonconstant
-term by $p^{3/2}H_{(p-1)/2}$.
-Rounding $pw_{uv}$ adds at most $p$ to the error. Thus, writing
-$H_*=H_{(p-1)/2}$, every rectangle satisfies
-\[
- \left|\frac{e_{uv}(S,T)}{p^2}
-       -w_{uv}\frac{|S||T|}{p^2}\right|
- \le\frac{H_*}{\sqrt p}+\frac1p
- \le\frac{H_*+1}{\sqrt p}.
-\]
+where $\chi$ ranges over all $M$ Walsh characters, including the constant one. The expectation is $2M$. Fix the bits in order, always choosing a value in the support that does not increase this expectation conditional on the bits already fixed. Unfixed factors have mean one. Thus each comparison uses only sums and products of rationals of polynomial bit length, and the final $\Phi$ is at most $2M$.
 
-For an arbitrary cut of $J$, let $a_u$ be the fraction of cluster $u$
-on its positive side. Two rectangles describe its crossing edges between
-clusters $u,v$. Its scaled size therefore differs by at most
+Let $D=\max_\chi|\sum_g\chi(g)(B_g-w)|$. Take a maximizing character and the sign making this sum nonnegative. Each product in $\Phi$ is positive, so $\log(1+z)\ge z-z^2$ for $|z|\le1/2$ gives
 \[
- \Delta=\frac{2E(H_*+1)}{\sqrt p}
+ \theta D\le\log(2M)+\theta^2\sum_g(B_g-w)^2\le m+1+\theta^2(2Mw+D).
 \]
-from $\sum_{u<v}w_{uv}\bigl(a_u(1-a_v)+(1-a_u)a_v\bigr)$.
-This expression is the expected weight of an independent random cut of
-$H$, hence is at most $\MC(H)$.
-Conversely, putting each whole cluster on the side prescribed by an
-optimal cut of $H$ gives a cut of scaled size at least
-$\MC(H)-\Delta$.
+Indeed, $(B_g-w)^2\le B_g+w$ and the constant character gives $\sum_g B_g\le Mw+D$. Thus $D/M\le4\theta w+2(m+1)/(\theta M)$.
 
-Finally $H_*+1\le2+\log p$. Because $L\ge2$ and
-$\log L\le L-1$, the choice of $p$ gives
+The matrix $(B_{x+y}-w)_{x,y\in G}$ has Walsh eigenvectors with eigenvalues $\sum_g\chi(g)(B_g-w)$, hence operator norm $D$. For subsets $S,T$ of the two clusters, replacing each edge indicator by $w$ changes the sum over $S\times T$ by at most $D\sqrt{|S||T|}$. For a cut with fractions $a_u,a_v$ on the positive side, the two crossing rectangles together therefore cost at most $MD$, since
 \[
- 2+\log p
- <2L+(2L+5)\log2
- <4L+5<8L.
+ \sqrt{a_u(1-a_v)}+\sqrt{(1-a_u)a_v}\le1
 \]
-Consequently $\Delta<2E/A\le\tau$.
-The output has $Np<128NA^2L^2$ vertices, which gives the sparse bound.
-Since $E\le N(N-1)/2$, the worst-case bound follows.
-All construction steps use integer arithmetic and exact rational
-rounding, and enumerating all vertex pairs takes polynomial time.
+by Cauchy--Schwarz. The full rectangle costs at most $MD$ as well. Summing over pairs and dividing by $Q$ bounds both errors by $4\theta W+2E(m+1)/(\theta M)<\tau$.
+
+For a cut the replacement gives $\sum_{u<v} w_{uv}(a_u(1-a_v)+(1-a_u)a_v)$ on this scale. This is the expected weight of a cut of $H$ with independent vertex choices, hence at most $\MC(H)$. Conversely, an optimal cut of $H$ puts each cluster entirely on one side and attains $\MC(H)$ after replacement. This gives the first claim. Full rectangles give the second.
+
+Finally $m=O_\tau(\log(E+2))$, since $2^m/(m+1)$ grows exponentially. If $m>1$, minimality gives $M\le8Em/(\theta\tau)$. This proves the size bound on $NM$ and ensures polynomial running time.
 \end{proof}
-
-The integer $Q$ is a known common scale, not the number of output edges.
-This suffices for both the gap comparison and approximation ratios.

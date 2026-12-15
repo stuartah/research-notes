@@ -2,17 +2,17 @@
 
 Stuart Hadfield · USRA Research Institute for Advanced Computer Science
 
-Version 1.0 · 10 December 2026 · [stuart.hadfield@columbia.edu](mailto:stuart.hadfield@columbia.edu)
+Version 1.1 · 15 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
 
 **[Read the PDF](https://github.com/stuartah/research-notes/blob/main/direct-maxcut/Direct_MaxCut_Research_Note_v1.pdf)** · [Download PDF](https://github.com/stuartah/research-notes/blob/main/direct-maxcut/Direct_MaxCut_Research_Note_v1.pdf?raw=1) · [Download source](https://github.com/stuartah/research-notes/blob/main/direct-maxcut/Direct_MaxCut_Research_Note_v1_Source.zip?raw=1)
 
 ## Overview
 
-OpenAI’s direct proof settles how well MaxCut can be efficiently approximated. Improving on the Goemans–Williamson algorithm’s worst-case guarantee of about 87.86% of the optimum is NP-hard. The proof is independent of the Unique Games Conjecture (UGC). This note explains the argument and simplifies a key step.
+The Goemans–Williamson algorithm achieves an expected approximation ratio of about 0.87857. OpenAI’s direct proof of matching hardness uses an affine 2-to-1 game and is independent of its proof of the Unique Games Conjecture. This unrefereed note explains the reduction and its assumptions.
 
 ## What this note adds
 
-Shortens the argument that recovers useful information from a very good cut. It spells out what information each part of the proof can use, making the reasoning easier to follow and check. The main result and construction are due to OpenAI.
+Centering the cross terms simplifies the hashing estimate. A decoder that maximizes conditional Fourier mass on the right retains a success bound linear in the extraction score. The note also gives a Walsh construction for removing weights, derives the Min-UnCut consequence and applies the direct reduction to the O’Donnell–Wu approximation curve. Appendix E compares the bounds with the original proof and version 1.0.
 
 ## Original work
 

@@ -43,7 +43,7 @@ for i, (x, y) in enumerate(leaves):
 
 for a, b, label in [(-3, -1, "first child pair"), (1, 3, "second child pair")]:
     ax.plot([a, a, b, b], [1.51, 1.57, 1.57, 1.51], color="#72777b", lw=0.9)
-    ax.text((a+b)/2, 1.65, label, ha="center", fontsize=9, color="#4d5357")
+    ax.text((a+b) * 0.54, 1.86, label, ha="center", fontsize=9, color="#4d5357")
 
 ax.text(0, 2.28, "root", ha="center", fontsize=10)
 ax.text(-3.6, 0.26, "leaves", ha="right", va="center", fontsize=9, color="#4d5357")

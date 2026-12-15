@@ -1,18 +1,13 @@
-% A simplification of Sections 6--7 of the OpenAI direct Max-Cut proof.
-% No special macros are required.  Assumes standard lemma/proposition/proof
-% environments, the preceding tree construction, and its local row lemmas.
-
-\section{A one-cutoff hashing estimate}
+\section{A hashing estimate by centering}
 \label{sec:mc-hash}
 
-The next lemma says that randomly shifting and signing many small label
-contributions cannot usually concentrate their squared mass at one gate
-entry. It applies to vectors because an entry influence is a sum of
-squared Fourier coefficients.
-
-\begin{lemma}[One-cutoff hashing]\label{lem:mc-one-cutoff}
-Let $H$ be a finite vector space over $\mathbb F_2$, let $V$ be a real
-Hilbert space, and let $c(q,z)\in V$ for $q\in H^*$ and
+Each label contributes an array of vectors, one per table entry.
+After randomly shifting and signing each array, how much squared mass
+can their sum concentrate at one entry? The vectors collect the Fourier
+coefficients whose squares sum to the entry's influence.
+\begin{lemma}[Centered hashing]\label{lem:mc-centered}
+Let $H$ be a finite vector space over $\mathbb F_2$, let $\mathcal V$ be a real
+Hilbert space, and fix an integer $s\ge1$. Take $c(q,z)\in\mathcal V$ for $q\in H^*$ and
 $z\in\mathbb F_2^s$.  Write
 \[
  h=2^s,\qquad
@@ -23,17 +18,26 @@ Choose $L,J_1,\ldots,J_s$ independently and uniformly in $H$, and set
  J(q)=(q(J_1),\ldots,q(J_s)),\qquad
  U(z)=\sum_q(-1)^{q(L)}c(q,z+J(q)).
 \]
-Then $\mathbb E[\sum_z\|U(z)\|^2]=M$. If $s\ge2$,
+Put $w_*=\max_q w_q$ and $\Delta=(M^2-\sum_q w_q^2)/h$.
+Then $\mathbb E[\sum_z\|U(z)\|^2]=M$ and
 \begin{equation}\label{eq:mc-hash-simple}
  \mathbb E[\max_z\|U(z)\|^2]
- \le 2\sqrt{2M\max_qw_q}+9h^{-1/4}M.
+ \le w_*+(1+\sqrt2)\sqrt\Delta\le w_*+(1+\sqrt2)M/\sqrt h.
 \end{equation}
-The statement includes $M=0$, when every term vanishes.
 \end{lemma}
 
-The proof is in Appendix~\ref{app:analytic}.
+For fixed $M$, increasing $h$ reduces the second term. The first,
+$w_*$, is unavoidable since a single label could put all its mass at
+one entry. Thus for large $h$, a large expected maximum forces some
+label to carry substantial mass.
 
+Pairs of labels with the same sum give cross terms with the same sign.
+Centering makes distinct unordered pairs orthogonal in expectation
+(Appendix~\ref{app:analytic}). This removes both truncations
+in~\cite[Lemma~6.1]{openai} but retains the degree cutoff for Majority
+Is Stablest.
 
+\input{source/components/roadmap}
 \section{From excess stability to a decoding score}
 \label{sec:mc-extract}
 
@@ -93,13 +97,13 @@ tables have their uniform laws conditional on the tree data. One may take
  \eta=\frac{\delta}{2(1-B(t))-\delta},\qquad
  \Lambda=(1-1/\sqrt8)^2\eta\tau,\qquad
  N=2^{m-1},\qquad
- \beta=\frac{\Lambda^2}{32K^2N}.
+ \beta=\frac{\Lambda}{2KN}.
 \end{equation}
 Here $\eta$ is the guaranteed fraction of contexts with excess
 stability and $N$ bounds the number of nodes on a slice.
 The constants $K,\tau$ are supplied by Lemma~\ref{lem:mis} with error $\delta/2$,
 $s\ge2$ is chosen so that
-$9\cdot2^{-s/4}K\le\Lambda/4$ and $K/2^s\le\Lambda/4$, and $m$
+$K(2^{-s}+(1+\sqrt2)2^{-s/2})\le\Lambda/2$, and $m$
 is then chosen so that Lemma~\ref{lem:tf-projection} gives total split
 loss at most $\eta\tau/8$. None of these choices depends on $\dim A$.
 \end{proposition}
@@ -115,14 +119,19 @@ $B(t)+\delta/2$. Since stability is at most one,
  \ge\frac{\delta/2}{1-B(t)-\delta/2}=\eta.
 \]
 On $\mathcal E$, some slice entry has degree-at-most-$K$ influence at
-least $\tau$. Choose the first such entry $(v_*,z_*)$ in a fixed ordering.
-The event and selection depend only on
-$X=(\omega,D,R,F_{\mathrm{out}})$: stability and influences integrate
-all slice-table entries. They do not depend on a realized value of $F_D$.
+least $\tau$. Lemma~\ref{lem:score} now gives~\eqref{eq:mc-extraction-score}.
+\end{proof}
+\begin{lemma}[From influence to score]\label{lem:score}
+In the setting above, fix $0<\eta,\tau\le1$, $K\ge1$ and $0<\mu<1/2$.
+Choose $\Lambda,N,\beta,s,m$ as in~\eqref{eq:mc-extract-constants} and the conditions following it, using the given $\eta,\tau,K$.
+Suppose that on an event $\mathcal E$ of probability at least $\eta$ determined by $X=(\omega,D,R,F_{\rm out})$, some slice entry of $\bar f_\omega$ has degree-at-most-$K$ influence at least $\tau$. Then~\eqref{eq:mc-extraction-score} holds.
+\end{lemma}
+\begin{proof}
+Choose the first such entry $(v_*,z_*)$ in a fixed ordering. Its selection depends only on $X$ since
+influence averages over $F_D$.
 
 Let $S_v$ be the unsplit row projection at $v$, and put
-$H_v=P_{\le K}^{D}S_v\bar f_\omega$. After choosing $s$ as specified
-in the proposition, take $m$ large enough that
+$H_v=P_{\le K}^D S_v\bar f_\omega$. By the choice of $m$,
 \[
  e_{\mathrm{split}}:=
  \mathbb E_{\omega,D,R,F_{\mathrm{out}}}\!\left[
@@ -139,7 +148,7 @@ integrating both $X$ and the slice tables, set
 \]
 Set both vectors to zero outside $\mathcal E$. Their squared norms obey
 $\|A\|_2^2\ge\eta\tau$ and
-$\|A-B\|_2^2\le e_{\mathrm{split}}$: the table projections are
+$\|A-B\|_2^2\le e_{\mathrm{split}}$. The table projections are
 contractions at each fixed $X$, and the selected node's loss is bounded
 by the sum over the slice. The triangle inequality therefore gives
 \begin{equation}\label{eq:mc-extract-influence}
@@ -179,7 +188,7 @@ All $h=2^s$ entries have equal influence, so
 \end{equation}
 
 We describe the odd part at fixed context. An unsplit free-row index is
-specified by a label $q$ and a set $I\subseteq[s]$: it puts $q$ in child
+specified by a label $q$ and a set $I\subseteq[s]$. It puts $q$ in child
 1 for $g\in I$, and in child 0 otherwise. Write its coefficient as
 $a_{q,I}(F_D)$, and let $\Psi_q=\sum_Ia_{q,I}$. A domain translation
 $z$ acts on that coefficient by
@@ -195,7 +204,7 @@ $J_g=L_{g,0}+L_{g,1}$,
        \Psi_q(F_v(\cdot+J(q)),F_{D\setminus\{v\}}).
 \end{equation}
 The forms $L_\Sigma,J_1,\ldots,J_s$ are independent uniform elements of
-$H$: the map from the $2s$ free rows onto these $s+1$ forms is surjective.
+$H$ because the map from the $2s$ free rows onto these $s+1$ forms is surjective.
 The different $I$ have orthogonal translation characters. Hence
 \begin{equation}\label{eq:mc-psi-mass}
  \|\Psi_q\|_{2,F_D}^2
@@ -209,8 +218,7 @@ Influence is a sum of squared table-entry coefficients. Collect these
 coefficients into a vector to apply the hashing lemma. Write
 $\widehat\Psi_q(B,C)$ for the coefficient using entries
 $B\subseteq\mathbb F_2^s$ at $v$ and entries $C$ at the other slice gates.
-For $z\in\mathbb F_2^s$, form a vector indexed by pairs $(E,C)$ with
-$0\in E\subseteq\mathbb F_2^s$:
+Index vector coordinates by $(E,C)$ with $0\in E\subseteq\mathbb F_2^s$. For $z\in\mathbb F_2^s$, set
 \[
  c(q,z)_{E,C}=\widehat\Psi_q(z+E,C).
 \]
@@ -229,16 +237,13 @@ degree cutoff gives
  \le K m_q(\bar f_\omega;\Gamma,F_{\mathrm{out}}),
  \qquad M_v\le K.
 \end{equation}
-The mass identity in Lemma~\ref{lem:mc-one-cutoff} identifies $M_v$
+The mass identity in Lemma~\ref{lem:mc-centered} identifies $M_v$
 with the free-row expectation of the total odd influence at $v$.
 Consequently \eqref{eq:mc-extract-total} gives
 \begin{equation}\label{eq:mc-extract-conditional-mass}
  \mathbb E\!\left[\sum_{v\in D}M_v\right]\le K.
 \end{equation}
-Every slice has at most $N=2^{m-1}$ nodes. This deterministic bound
-avoids a separate expected-slice-size calculation.
-
-Put
+For each $v$, its context $\Gamma_v$ is obtained from the same uniform row array by Lemma~\ref{lem:tf-free-shifts}. Put
 $A_v=\max_{q\in A}m_q(\bar f_\omega;\Gamma_v,F_{\mathrm{out}})$ and
 \[
  a_{\mathrm{score}}
@@ -246,25 +251,13 @@ $A_v=\max_{q\in A}m_q(\bar f_\omega;\Gamma_v,F_{\mathrm{out}})$ and
 \]
 This is exactly the expectation in \eqref{eq:mc-extraction-score},
 because $v$ is sampled uniformly on its slice. At fixed context,
-Lemma~\ref{lem:mc-one-cutoff} and
+Lemma~\ref{lem:mc-centered} and
 \eqref{eq:mc-extract-vector-mass} bound the expected maximum odd influence
-by $2\sqrt{2KM_vA_v}+9h^{-1/4}M_v$.
-Ordinary Cauchy--Schwarz and $|D|\le N$ yield
+by $KA_v+(1+\sqrt2)M_v/\sqrt h$. Since $|D|\le N$, $\E[\sum_{v\in D} A_v]\le Na_{\rm score}$.
+Adding the even contribution \eqref{eq:mc-extract-even} and using \eqref{eq:mc-extract-influence} and \eqref{eq:mc-extract-conditional-mass}, we obtain
 \[
- \mathbb E\!\left[\sum_{v\in D}\sqrt{M_vA_v}\right]
- \le\sqrt{
-   \mathbb E\!\left[\sum_{v\in D}M_v\right]
-   \mathbb E\!\left[\sum_{v\in D}A_v\right]}
- \le\sqrt{KN\,a_{\mathrm{score}}}.
+ \Lambda\le KN a_{\rm score}+K\left(\frac1h+\frac{1+\sqrt2}{\sqrt h}\right)
+ \le KN a_{\rm score}+\Lambda/2.
 \]
-Combining this with \eqref{eq:mc-extract-influence} and
-\eqref{eq:mc-extract-even}, and using the choices of $s$, gives
-\[
- \Lambda
- \le K/h+2\sqrt2K\sqrt{N\,a_{\mathrm{score}}}
-          +9h^{-1/4}K
- \le\Lambda/2+2\sqrt2K\sqrt{N\,a_{\mathrm{score}}}.
-\]
-Rearranging proves
-$a_{\mathrm{score}}\ge\Lambda^2/(32K^2N)=\beta$.
+Hence $a_{\rm score}\ge\Lambda/(2KN)=\beta$.
 \end{proof}

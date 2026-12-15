@@ -1,65 +1,40 @@
-\section{Comparison with the credited proof}\label{app:comparison}
+\section{Comparison with the original proof and version 1.0}\label{app:comparison}
+Write $c=k-2s$. In the source column $p_0=2^{-n(2k-2s)}$. The source score $p_*\theta$ and this note's $\beta$ need not agree.
+\begin{center}\begin{minipage}{\linewidth}\centering\captionof{table}{Sufficient bounds in the three analyses}\label{tab:comparison}\medskip\par
+\small\renewcommand{\arraystretch}{1.38}
+\begin{tabular}{@{}lccc@{}}
+\hline
+ & OpenAI~\cite{openai} & Version 1.0 & Version 1.1\\\hline
+Upper bound on $w_*/M$ & $\zeta^2/128$ & $\zeta^2/32$ & $\zeta/2$\\
+Table size & $O(\zeta^{-10})$ & $O(\zeta^{-4})$ & $O(\zeta^{-2})$\\
+Split loss & $\frac{s}{2em\mu}$ & $\frac{se^{-2\mu}}{2em\mu}$ & $\frac{se^{-2\mu}}{2em\mu}$\\
+Restriction factor & $2^{2s}$ & $2^{s+1}$ & $2^{s+1}$\\
+Right endpoint & maximizes & samples & maximizes\\
+Sufficient $T$ (round up) & $1/(p_0(p_*\theta)^2)$ & $2^{nc}\log(2/\beta^2)$ & $2^{nc}\log(2/\beta)$\\
+Game value at least & $2^{-2s}p_*\theta/2$ & $2^{-(s+2)}\beta^2$ & $2^{-(s+2)}\beta$\\\hline
+\end{tabular}
+\end{minipage}\end{center}
 
-The theorem and tree construction originate in \cite{openai}.
-The comparisons below refer to the exact version identified in the
-bibliography. Each change preserves its approximation threshold.
+\paragraph{Extraction.}
+The first two rows concern only the hashing estimate with target $\zeta M$, $0<\zeta<1$.
+Centering replaces the two truncations of source Lemma~6.1 and the single truncation of version 1.0.
+The sharpness example in Appendix~\ref{app:analytic} concerns the last column's dispersion condition. At common
+admissible parameters the score bound in Proposition~\ref{prop:mc-extraction} increases from $\Lambda^2/(32K^2 N)$ in version 1.0 to $\Lambda/(2KN)$.
 
-\paragraph{Analytic extraction.}
-Lemma~\ref{lem:mc-one-cutoff} replaces the two cutoffs of source
-Lemma~6.1 with one relative cutoff. Separating repeated-index terms
-avoids uniformly bounding Fourier-row energies. We use the conservative
-corollary
+\paragraph{Decoding.}
+Source Equation (8.2) already uses a maximizing right endpoint. The difference is which mass it maximizes. In our notation the two scores are
 \[
- \E[\max_z\|U(z)\|^2]\le2\sqrt{2M\max_qw_q}+9\,2^{-s/4}M
- \qquad(s\ge2).
+ \underbrace{m_q(T_r\,\E_{e\mid y}G_e;Z)}_{\text{source Eq. (8.2)}}\qquad\text{and}\qquad
+ \underbrace{\E_{e\mid y}[m_q(G_e;Z)]}_{\text{Eq. \eqref{eq:decode-raw-mass}}}.
 \]
-To make this at most $\zeta M$, it suffices that
-$\max_qw_q\le\zeta^2M/32$ and $2^s\ge(18/\zeta)^4$.
-The source's displayed choices use table size $O(\zeta^{-10})$.
-Here $O(\zeta^{-4})$ suffices. These are bounds for the hashing
-estimate, not for the size of the complete reduction.
+Lemma~\ref{lem:decode-desmoothing} compares the expected maxima after averaging over the uniform context. It requires no pointwise comparison at a common fixed context.
 
-Proposition~\ref{prop:mc-extraction} uses a Hilbert-space triangle
-inequality to retain influence and bound expected best-label mass
-directly, giving
-the score in \eqref{eq:mc-extract-constants}.
-The sampler first chooses a uniform depth and then a uniform node on
-the resulting slice. Bounding its size by $N$ avoids a separate
-expected-slice-size calculation.
-
-\paragraph{Rows and symmetric decoding.}
-We use the original $2s$ free gate rows and $c=k-2s$ context rows
-from Lemma~\ref{lem:tf-free-shifts}. Common-pair Fourier
-support leaves exactly $2^{s+1}$ compatible lifts. Thus the restriction
-factor is $2^{s+1}$ rather than the source's $2^{2s}$
-(source Lemma~8.3), improving the corresponding retained-mass factor
-from $2^{-2s}$ to $2^{-(s+1)}$.
-
-Source Equation~(8.4) plants zero coefficients in both the context and
-latent noise rows. The present decoder samples a uniform context and chooses an already
-clean coordinate, preserving the context law. The right endpoint samples its conditional mass
-profile, while the left endpoint samples its lifted mass profile. Their
-collision score is at least $\beta^2$. The exact abort loss is at most
-$(1-2^{-nc})^T$, and a sufficient repetition is
-\[
- T\ge2^{nc}\log(2/\beta^2).
-\]
-The source displays $2^{n(2k-2s)}/(p_*\theta)^2$, where $p_*$
-and $\theta$ are its extraction constants.
-This trades a weaker constant for a shorter, symmetric information flow.
+Source Equations (8.4)--(8.6) plant zeros in both context and latent noise rows. Both versions of this note choose an already clean coordinate in a uniform context, with abort probability $(1-2^{-nc})^T$. Counting only lifts with common pair sums gives the restriction factor in Lemma~\ref{lem:decode-affine-restriction} (compare source Lemma~8.3).
 
 \paragraph{Other retained refinements.}
-Oddness forces a nonzero root index. Keeping that term in the split-count
-telescoping improves the source's $s/(2em\mu)$ estimate to
-$s e^{-2\mu}/(2em\mu)$ in Lemma~\ref{lem:tf-projection}.
+Oddness forces a nonzero root index. Keeping that term in the split-count telescoping improves the source's $s/(2em\mu)$ estimate to $se^{-2\mu}/(2em\mu)$ in Lemma~\ref{lem:tf-projection}.
 
-Appendix~\ref{app:affine} replaces the power recursion with geometric
-thresholds $\tau_i=\tau_r2^{i-r}$ for the unbounded left list; bounded
-right lists retain the published recursion. Weighted averaging removes
-intersection-rank preservation. Independent-extension coincidence,
-advice-rank conditioning, and tuple normalization are tracked explicitly.
+Appendix~\ref{app:affine} replaces the power recursion with geometric thresholds $\tau_i=\tau_r 2^{i-r}$ for the unbounded left list. Bounded right lists retain the published recursion. Comparing the joint laws of $Q\le L$ uses only unconditional covering. The right list allows the codimension to drop under intersection with $X_V$.
 
-Appendix~\ref{app:unweighted} uses one field coordinate per vertex
-instead of six. Restricting the residue sets to intervals gives the
-required bound by a geometric-series estimate and the norm of the
-finite Fourier transform.
+\paragraph{Unweighted graphs.}
+Version 1.0 used intervals in a prime field. With $N$ vertices and $E$ positive pairs it produced $O_\tau(N(E+1)^2\log^2(E+2))$ vertices. Appendix~\ref{app:unweighted} uses Walsh characters and conditional expectations, giving $O_\tau(N(E+1)\log(E+2))$ vertices. It also controls the total edge count on the same scale as the optimum. This allows the cut fractions in Appendix~\ref{app:curve} to be compared after deleting loops and removing weights.

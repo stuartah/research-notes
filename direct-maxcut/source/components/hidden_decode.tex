@@ -1,14 +1,10 @@
-% Symmetric mass decoder using the original affine-row coordinates.
-\section{Decoding by symmetric Fourier mass}
+\section{Decoding by conditional Fourier mass}
 \label{sec:hidden-decoding}\label{sec:decode}
 
-The extraction proposition supplies expected Fourier mass on the best
-right label after all but the $2s$ gate rows have been fixed. To turn
-that mass into a game strategy, both endpoints must choose labels using
-their own questions. They share a random context and choose a repeated
-coordinate on which that context is constant. At this coordinate the
-left endpoint can lift the context without knowing the constraint.
-The two endpoints then sample independently from their Fourier masses.
+The right endpoint sees its question but does not receive the constraint on the input edge. We first
+remove row smoothing and average the mass of each label over the edges consistent with the right question.
+Choosing a maximizer of this average retains the extraction score. We then show how to lift the context so that
+the left endpoint can sample a compatible label without seeing the edge map.
 
 Fix the cut tables and write $A=(\F^n)^T$ and $H=\Aff(A,\F)$. For a
 slice $D$ and a node $v\in D$, Lemma~\ref{lem:tf-free-shifts} gives
@@ -19,51 +15,58 @@ slice $D$ and a node $v\in D$, Lemma~\ref{lem:tf-free-shifts} gives
 \]
 The coordinate change is linear, preserves the uniform row law, and
 commutes with affine pullback. Use the masses from
-\eqref{eq:mc-label-mass}. For a bounded function they sum to at most one.
+\eqref{eq:mc-label-mass}. For functions taking values in $[-1,1]$ these masses sum to at most one.
 
-For an edge tuple $e$ ending at $y$, retain the functions $G_e$,
-$G_y=\E_{e\mid y}[G_e]$, and $\overline G_y=T_rG_y$ from
-Section~\ref{sec:test}. At fixed public data define
+Let $Z=(D,v,\Gamma,F_{\rm out})$ have the law in Proposition~\ref{prop:mc-extraction}, independently of the edge tuple
+$e\sim\lambda^{\otimes T}$ with right questions $y$. Write $m_q(f;Z)$ for the mass at the indicated node and context. Recall
+$G_y=\E_{e\mid y}G_e$ and $\overline G_y=T_rG_y$ from Section~\ref{sec:test}. Define
 \begin{align}
- a_q(y,D,v,\Gamma,F_{\rm out})
-   &=\E_{e\mid y}\!\left[m_q(G_e;\Gamma,F_{\rm out})\right],
+ a_q(y,Z)
+   &=\E_{e\mid y}\!\left[m_q(G_e;Z)\right],
  \label{eq:decode-raw-mass}\\
- a_{\max}(y,D,v,\Gamma,F_{\rm out})&=\max_{q\in A}a_q(y,D,v,\Gamma,F_{\rm out}).
+ a_{\max}(y,Z)&=\max_{q\in A}a_q(y,Z).
  \label{eq:decode-raw-score}
 \end{align}
-The conditional average is part of the fixed game and cut family. It
-does not reveal the actual marked constraint. Moreover
-$0\le\sum_q a_q\le1$.
+Here the conditional law averages over all $T$ edges, including parallel edges with different projections.
+We square the Fourier coefficients before averaging over edges. In particular,
+$0\le\sum_q a_q(y,Z)\le1$.
+
+\readingnote{\textbf{Why maximize in Section 8?} Given $y,Z$, the right endpoint can average over the unknown edges before choosing a label. Sampling from the same masses would give a term $\sum_q a_q^2$. Choosing a maximizer gives $\max_q a_q$ instead. The left endpoint samples without knowing which label the right chose.}
 
 \subsection{Remove smoothing before decoding}
 
 \begin{lemma}[Raw conditional score]
 \label{lem:decode-desmoothing}
-Under the original uniform context law,
-\begin{equation}
- \E[a_{\max}(y,D,v,\Gamma,F_{\rm out})]\ge\beta,
- \label{eq:decode-unplanted-score}
+Assume the extraction conclusion~\eqref{eq:mc-extraction-score} for $G_y$, with $y\sim\lambda_Y^{\otimes T}$, so that
+\[
+ \E_{y,Z}\!\left[\max_{q\in A} m_q(\overline G_y;Z)\right]\ge\beta.
+\]
+Then, under the same law of $(y,Z)$,
+\begin{equation}\label{eq:decode-unplanted-score}
+ \E_{y,Z}[a_{\max}(y,Z)]\ge\beta.
 \end{equation}
-where $\beta$ is the extraction score in
-\eqref{eq:mc-extract-constants}.
 \end{lemma}
 \begin{proof}
-Represent row resampling by independent additive increments $E_i$:
-$E_i=0$ with probability $r$, and otherwise $E_i$ is a uniform affine
-row. In the free-row and context coordinates write the increment as
-$(E_L,E_\Gamma)$. At fixed context, $m_q$ is the squared norm of the
-orthogonal Fourier projection onto indices with common pair sum $q$ in
-the Hilbert space of $(L,F_D)$. Free-row translations preserve this
-norm, and convexity gives
+As in~\cite[Lemma~8.1]{openai}, represent resampling by independent increments $E_i$. With probability
+$r$ set $E_i=0$ and otherwise draw it uniformly from $H$. Take these increments independently of the
+edges and $Z$. In the new coordinates write $E=(E_L,E_\Gamma)$ and put $Z_E=(D,v,\Gamma+E_\Gamma,F_{\rm out})$. To see
+why the shift of context matters, display the free rows and context separately. With $F=(F_D,F_{\rm out})$
+we have
 \[
- m_q(\overline G_y;\Gamma,F_{\rm out})
- \le \E_E\!\left[a_q(y,D,v,\Gamma+E_\Gamma,F_{\rm out})\right].
+ \overline G_y(L,\Gamma,F)=\E_{E,e\mid y}[G_e(L+E_L,\Gamma+E_\Gamma,F)].
 \]
-Taking the maximum over $q$, bounding the maximum of an average by the
-average of the maximum, and integrating the uniform context proves the
-claim from Proposition~\ref{prop:mc-extraction}. Translation by the
-possibly correlated increment $E_\Gamma$ preserves the uniform context
-law. No noise row is sampled by either endpoint strategy.
+At fixed $Z$, the mass $m_q$ is the squared norm of a Fourier projection in $(L,F_D)$. Translating $L$ by
+$E_L$ only multiplies each coefficient by a sign, whereas translating $\Gamma$ changes the function whose
+coefficients are measured. Convexity of the squared norm therefore gives
+\[
+ m_q(\overline G_y;Z)\le\E_{E,e\mid y}[m_q(G_e;Z_E)]=\E_E[a_q(y,Z_E)].
+\]
+Maximizing after averaging gives
+\[
+ \max_q m_q(\overline G_y;Z)\le\max_q\E_E[a_q(y,Z_E)]\le\E_E[a_{\max}(y,Z_E)].
+\]
+Conditional on $D,v,F_{\rm out}$ and the increments, translation by $E_\Gamma$ preserves the uniform context law.
+Averaging over $y,Z$ proves the claim, even though $E_L$ and $E_\Gamma$ can be correlated. Neither endpoint needs to sample the increments.
 \end{proof}
 
 \subsection{Restriction of common-pair mass}
@@ -91,7 +94,7 @@ tables fixed,
 \begin{proof}
 The dual restriction $\iota^*$ has one-dimensional kernel
 $\{0,\lambda\}$. Choose one lift of a base index $Q$ with a common
-pair sum: lift the common sum first, then lift one member of each pair
+pair sum. Lift the common sum first, then lift one member of each pair
 and obtain the other by subtraction. Every
 coordinatewise lift has the form
 $\widetilde Q_{g,b}=\widetilde Q^0_{g,b}+u_{g,b}\lambda$.
@@ -99,7 +102,7 @@ Common pair sums require all $u_{g,0}+u_{g,1}$ to equal one common bit.
 There are exactly $2^{s+1}$ compatible choices. Fourier restriction
 adds their coefficients, so Cauchy--Schwarz gives the displayed factor.
 Summing over base indices and averaging over $F_D$ counts every
-compatible lift once. Its common pair sum $\widetilde q$ is a label:
+compatible lift once. Its common pair sum $\widetilde q$ is a label because
 $\iota(1)=1$ implies $\widetilde q(1)=q(1)=1$, and
 $\rho(\widetilde q)=q$.
 \end{proof}
@@ -122,42 +125,40 @@ events are independent across coordinates and each has probability
  p_0=2^{-nc}=2^{-n(k-2s)}.
  \label{eq:decode-plant-probability}
 \end{equation}
-Constants are unrestricted.
+Constants are unrestricted. A related use of vanishing coefficients appears in OpenAI's Min-UnCut
+proof~\cite[Lemma~5.2, pp.~24--25]{minuncut}, which hides several coordinates at once. Here a single clean coordinate suffices.
 
-\begin{proposition}[Symmetric adaptive decoding]
-\label{prop:decode-value}
-The extraction score implies
+\begin{proposition}[Decoding with a maximizing right endpoint]\label{prop:decode-value}
+Under the hypothesis of Lemma~\ref{lem:decode-desmoothing},
 \begin{equation}
  \val(G)\ge2^{-(s+1)}
- \left[\beta^2-(1-p_0)^T\right].
+ \left[\beta-(1-p_0)^T\right].
  \label{eq:decode-game-value}
 \end{equation}
-In particular, if
+In particular, $\val(G)\ge 2^{-(s+2)}\beta$ whenever
 \begin{equation}
- (1-p_0)^T\le\beta^2/2,
+ (1-p_0)^T\le\beta/2.
  \label{eq:decode-repeat-threshold}
 \end{equation}
-then $\val(G)\ge2^{-(s+1)}\beta^2/2$.
+
 \end{proposition}
 \begin{proof}
-Use shared randomness to sample $D,v,F_{\rm out}$ and a uniform context
-$\Gamma$ at their extraction laws. Choose the first clean coordinate
-$a^*$ if one exists; otherwise set $a^*=1$ and declare an abort. The
-mark depends only on public data sampled before the input edge.
+Draw $Z$ publicly before the input edge. Mark the first clean coordinate $a^*$ if one exists.
+Otherwise set $a^*=1$ and declare an abort, in which case both endpoints return fixed labels.
 
-Given a random original input edge $e_0=(x_0,y_0)$, insert it at $a^*$
-and publicly sample independent original-game edges in the other
-$T-1$ positions. Conditional on the public data, the resulting tuple
-has exactly the product edge law. This remains true on abort seeds.
+Insert the random input edge $e_0=(x_0,y_0)$ at $a^*$ and publicly sample independent game edges
+at the other $T-1$ positions. Given $Z$, the resulting tuple $e$ has law $\lambda^{\otimes T}$, since its marked position
+is fixed and every position has the same edge law. We define this tuple even on aborts to keep the averaging law unchanged.
 
-On a nonabort seed the right endpoint forms its tuple $y$ and samples a
-full label $q\in A$ with probabilities
-$a_q(y,D,v,\Gamma,F_{\rm out})$, putting unused probability on one fixed
-label. It outputs the marked component. This distribution is computed
-from its endpoint, public data, and the fixed conditional edge law; it
-does not use the actual marked projection.
+If a clean coordinate exists, the right endpoint forms its tuple $y$ and takes
+\[
+ q^*(y,Z)\in\arg\max_{q\in A}a_q(y,Z),
+\]
+breaking ties by a fixed ordering of $A$. It returns the marked component of $q^*$. Only the right
+questions of the auxiliary edges enter this choice. The entire game and cut family are fixed, so the
+right endpoint can compute~\eqref{eq:decode-raw-mass} from $y,Z$ without the realized edge maps. No efficiency bound on the labeling strategy is needed.
 
-The left endpoint replaces the marked factor of $A$ by $\F^{n+1}$:
+The left endpoint forms $x$ from its own question and the auxiliary edges. It replaces the marked factor of $A$ by $\F^{n+1}$, giving
 \[
  \widetilde A=\prod_{a=1}^T A_a,
  \quad A_a=\begin{cases}\F^{n+1},&a=a^*,\\\F^n,&a\ne a^*,\end{cases}
@@ -171,60 +172,50 @@ map $\rho$ is the unknown marked constraint and is used only in the
 analysis.
 
 Because the marked linear block of every context row is zero,
-$\widetilde\Gamma=\rho^*\Gamma$ is known without knowing $\rho$:
-constants and unmarked coefficients are unchanged, while the marked
-linear blocks stay zero. The left endpoint forms
+the left endpoint can form $\widetilde\Gamma=\rho^*\Gamma$ without $\rho$.
+It copies the constants and unmarked coefficients and sets all marked coefficients to zero. The left endpoint forms
 \[
  \widetilde G(\widetilde R,F)
  =\sigma_x^{\rm od}
    \bigl(W_{\widetilde A}(\widetilde R,F)\circ\kappa\bigr)
 \]
 and samples $\widetilde q\in\widetilde A$ with probabilities
-$m_{\widetilde q}(\widetilde G;\widetilde\Gamma,F_{\rm out})$, again
-putting unused probability on one fixed label. This uses only its own
-endpoint and public data.
+$m_{\widetilde q}(\widetilde G;\widetilde\Gamma,F_{\rm out})$, putting unused probability on one fixed label. It returns the marked component of $\widetilde q$.
 
-Gate symmetries force the common-pair support in
-Lemma~\ref{lem:decode-affine-restriction}, and word generation commutes
-with affine pullback. Thus, conditional on an edge tuple $e$, the left
-probability assigned to labels projecting to $q$ is at least
+Gate symmetries give the common-pair support of $\widetilde G$. Since word generation commutes with affine pullback, restricting its free rows to $\rho^*L$ gives $G_e$ at context $\Gamma$. By Lemma~\ref{lem:decode-affine-restriction}, for every $Z$ with a clean coordinate, edge tuple $e$ and full label $q$,
 \[
- 2^{-(s+1)}m_q(G_e;\Gamma,F_{\rm out}).
+ \Pr[\rho(\widetilde q)=q\mid e,Z]\ge 2^{-(s+1)}m_q(G_e;Z).
 \]
-Use independent sampling coins for the two endpoints. In the success
-analysis, condition on $y$ and on the public tree, context, and table data
-sampled before the edge tuple, but not on the realized auxiliary edges.
-Average the input and auxiliary edges jointly under their product law.
-Their conditional law is exactly the law $e\mid y$ in
-\eqref{eq:decode-raw-mass}, so the match probability is at least
+Now condition on $y,Z$ and average over the input and auxiliary edges jointly. Their conditional law
+is $\lambda^{\otimes T}(\cdot\mid y)$. In particular we average over the auxiliary projections, which the left endpoint used
+but the right endpoint ignored. Since $q^*$ is fixed given $y,Z$,
+\begin{align*}
+ \Pr[\rho(\widetilde q)=q^*\mid y,Z]&\ge 2^{-(s+1)}\E_{e\mid y}[m_{q^*}(G_e;Z)]\\
+ &=2^{-(s+1)}a_{\max}(y,Z).
+\end{align*}
+A full match satisfies the marked constraint. Let $\mathcal C$ denote the event that a clean coordinate exists.
+Since $0\le a_{\max}\le1$, Lemma~\ref{lem:decode-desmoothing} gives
 \[
- 2^{-(s+1)}\sum_{q\in A}a_q(y,D,v,\Gamma,F_{\rm out})^2.
+ \E[\one_{\mathcal C}a_{\max}]\ge\E[a_{\max}]-\Pr[\mathcal C^c]\ge\beta-(1-p_0)^T.
 \]
-A full-label projection match satisfies the marked original constraint.
-The unused probability can only add successful outcomes.
-
-Since $\sum_q a_q\le1$, the collision score lies in $[0,1]$. Pointwise,
-$\sum_q a_q^2\ge a_{\max}^2$, and Jensen's inequality with
-Lemma~\ref{lem:decode-desmoothing} gives
-\[
- \E\!\left[\sum_q a_q^2\right]
- \ge\E[a_{\max}^2]\ge(\E[a_{\max}])^2\ge\beta^2.
-\]
-Removing abort seeds loses at most their probability
-$(1-p_0)^T$, proving \eqref{eq:decode-game-value}.
-
-Finally fix every shared random variable, including both sampling
-coins and the auxiliary edges. The fixed seed defines one label at
-every original endpoint, hence a deterministic labeling. Some seed
-attains the proved average.
+Multiplying by $2^{-(s+1)}$ gives the claimed success bound even when the score depends on $\mathcal C$. Fixing
+the shared data, the auxiliary edges and the uniform random number used to sample the left label
+gives a deterministic labeling on all input questions. Some fixed choice attains at least the average success probability, proving~\eqref{eq:decode-game-value}.
 \end{proof}
 
 For $0<p_0<1$, the least integer satisfying
 \eqref{eq:decode-repeat-threshold} is
 \[
  T_{\min}=\left\lceil
-       \frac{\log(2/\beta^2)}{-\log(1-p_0)}\right\rceil.
+       \frac{\log(2/\beta)}{-\log(1-p_0)}\right\rceil.
 \]
 A simpler sufficient choice is any integer
-$T\ge p_0^{-1}\log(2/\beta^2)$, since $1-p_0\le e^{-p_0}$.
+$T\ge p_0^{-1}\log(2/\beta)$, since $1-p_0\le e^{-p_0}$.
 If $c=0$, every coordinate is clean and $T=1$ suffices.
+
+\begin{remark}[Symmetric sampling]
+Alternatively, the right endpoint can sample $q$ with probabilities $a_q(y,Z)$, assigning any remaining probability to a fixed label and using a coin independent of the left sample.
+The conditional match bound on $\mathcal C$ then becomes $2^{-(s+1)}\sum_q a_q^2$. Since $\sum_q a_q\le1$,
+we have $a_{\max}^2\le\sum_q a_q^2\le a_{\max}$. Jensen's inequality and the same abort estimate yield
+$\val(G)\ge 2^{-(s+1)}[\beta^2-(1-p_0)^T]$. Maximization avoids squaring the extraction score.
+\end{remark}

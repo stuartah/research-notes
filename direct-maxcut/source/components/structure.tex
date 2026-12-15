@@ -1,7 +1,7 @@
 \section{Finding labels in the row coefficients}
 \label{sec:tf-fourier}\label{sec:structure}
 \subsection{A common index at each gate}
-For a node $v$, define a set of leaves $P(v)$ recursively: at a leaf
+For a node $v$, define a set of leaves $P(v)$ recursively. At a leaf
 use that leaf, and at an internal node use the union of the two sets
 for its first child pair.  Adding $h$ to every row in $P(v)$ multiplies
 that subtree's output at $a$ by $(-1)^{h(a)}$.  Indeed, multiplying both
@@ -14,7 +14,7 @@ For a full row Fourier index $C=(q_i)_{i=1}^k$, write
  |C|=\#\{i:q_i\ne0\},\qquad q_v=\sum_{i\in P(v)}q_i.
 \]
 Let $q_{v,g,b}$ be the corresponding index at child $(g,b)$.  The
-Fourier coefficient at fixed tables is $\widehat f_C(F)$; smoothing
+Fourier coefficient at fixed tables is $\widehat f_C(F)$. Smoothing
 multiplies it by $r^{|C|}$.
 
 \begin{lemma}[Gate symmetries]\label{lem:tf-symmetries}
@@ -47,20 +47,22 @@ On table entries, an argument translation permutes coordinates and
 table negation acts diagonally on their Fourier characters.  Both
 preserve total degree in whole gate tables, proving the commutation
 claims.  If $\varphi$ is odd, adding $1$ on $P(\mathrm{root})$ negates
-$f$; hence its supported row characters have
+$f$, so its supported row characters have
 $q_{\mathrm{root}}(1)=1$.  At a node with $q_v\ne0$, each of its $s$
 pairs has a nonzero child by \eqref{eq:tf-common}.  Induction forces
 at least $s^m=d$ nonzero leaf indices.
 \end{proof}
 
 \subsection{Keeping one whole index per pair}
-For extraction, we want each child pair to carry its common index in
-one child and zero in the other. Row smoothing makes the mass of the
-remaining indices small on a random slice.
+When one child carries the whole sum $q_v\ne0$, a single bit tells us
+which child it is. Row smoothing limits the mass we lose by discarding
+indices that split on a random slice.
 Call a row index \emph{unsplit at $v$} if each pair of child indices is
 $(q_v,0)$ or $(0,q_v)$.  In particular, when $q_v=0$ all child indices
 must be zero.  Let $S_v$ be the orthogonal row Fourier projection
 onto these indices.
+
+\readingnote{\textbf{Example for Section 5.2.} For $q_v=q\ne0$, both $(q,0)$ and $(u,q+u)$ sum to $q$. If $u\notin\{0,q\}$, the second pair splits the index. When $q_v=0$, even $(u,u)$ with $u\ne0$ is split.}
 
 \begin{lemma}[The cost on a random slice]\label{lem:tf-projection}
 Suppose $|f|\le1$ in \eqref{eq:tf-word-function} and $\varphi$ is odd.
@@ -77,10 +79,11 @@ chosen independently of the random slice.
 \begin{proof}
 Fix a supported index $C$.  Let $N_j$ count nonzero node indices at
 depth $j$, and let $B_j$ count nodes there where the index is split.
-A nonzero parent has at least $s$ nonzero children; if split, it has
+A nonzero parent has at least $s$ nonzero children. If split, it has
 at least one extra.  A zero parent has no required nonzero children,
 but if split it has at least two.  Thus
-$B_j\le N_{j+1}-sN_j$.  Averaging slice membership and telescoping,
+$B_j\le N_{j+1}-sN_j$.  Given $J=j$, each node at depth $j$ lies in
+the slice with probability $s^{-j}$. Averaging over depths gives
 \begin{equation}
  \E_D[\sum_{v\in D}\mathbf1_{\{C\text{ split at }v\}}]
  \le\frac1m\sum_{j=0}^{m-1}\frac{N_{j+1}-sN_j}{s^j}
@@ -125,7 +128,7 @@ also for the smoothed function.
 \end{lemma}
 \begin{proof}
 Recover a representative row as $L_{g,b}$ and every other row in its
-set by adding $L_{g,b}$ to the recorded difference; this proves
+set by adding $L_{g,b}$ to the recorded difference. This proves
 bijectivity.  In a row character, the coefficient of $L_{g,b}$ is
 the sum of $q_i$ over that set, namely $q_{v,g,b}$.
 Group the full Fourier expansion by its shift index $Q$.  Membership
@@ -135,8 +138,8 @@ pair sums and the same table-action multipliers, so grouping also
 preserves those identities.
 \end{proof}
 
-For $q\ne0$, an unsplit index is specified uniquely by
-$I\subseteq[s]$, the pairs placing $q$ in their second child; its
+For a fixed $q\ne0$, an unsplit \emph{shift} index is specified
+by the subset $I\subseteq[s]$ of pairs placing $q$ in their second child. Its
 character is
 \[
  \prod_{g\notin I}\chi_q(L_{g,0})

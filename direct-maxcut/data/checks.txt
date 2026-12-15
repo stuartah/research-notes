@@ -1,0 +1,42 @@
+tuple length 1, ell 1: 4 related pairs
+tuple length 1, ell 2: 0 related pairs
+tuple length 2, ell 1: 112 related pairs
+tuple length 2, ell 2: 1792 related pairs
+PASS: 1,908 related pairs checked
+{
+  "hash_arrays": 160,
+  "row_fibers": [
+    {
+      "s": 2,
+      "lift_count": 8,
+      "lifts_per_label": 4,
+      "sharp_factor": "8"
+    },
+    {
+      "s": 3,
+      "lift_count": 16,
+      "lifts_per_label": 8,
+      "sharp_factor": "16"
+    },
+    {
+      "s": 4,
+      "lift_count": 32,
+      "lifts_per_label": 16,
+      "sharp_factor": "32"
+    }
+  ],
+  "split": {
+    "valid_odd_indices": 1024,
+    "maximum_exact_average_projection_loss": "6568408355712890625/36893488147419103232",
+    "maximum_exact_average_projection_loss_decimal": 0.1780370652258964,
+    "analytic_upper_bound_decimal": 0.4462603202968597
+  },
+  "nested": {
+    "planes": 35,
+    "joint_TV": "13/35",
+    "ratio_trials": 5575
+  },
+  "decoder_contexts": 385,
+  "walsh_cuts": 1360,
+  "mixture_functions": 81
+}

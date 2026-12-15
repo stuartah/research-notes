@@ -21,9 +21,11 @@ The root signs form the word $W(R,F)\in\{-1,1\}^A$.
 Thus $s$ counts child pairs, $m$ is tree depth, $k=(2s)^m$ counts leaves,
 and $d=s^m$ is the degree of each leaf monomial below.
 
+\readingnote{\textbf{Reading~\eqref{eq:tf-gate}.} In a Walsh term, including bit $g$ multiplies the prefactor's $Z_{g,0}$ by $Z_{g,0}Z_{g,1}$, leaving $Z_{g,1}$. Omitting it leaves $Z_{g,0}$. The traversal follows one child in every pair and the slice follows both children in one pair. Their unique intersection accounts for a single factor of $t$ in~\eqref{eq:tf-correlation}.}
+
 The slice chooses the gate tables whose entries will be correlated in
-the graph test. A random slice $D$ is chosen as follows.  Choose a depth $J$ uniformly
-from $\{0,\ldots,m-1\}$.  At each reached node above depth $J$, choose
+the graph test. Choose a depth $J$ uniformly
+from $\{0,\ldots,m-1\}$.  At each reached node above depth $J$, independently choose
 one child pair uniformly and continue through both of its children.
 The reached nodes at depth $J$ constitute $D$.  Thus $|D|=2^J$, and a
 fixed node at depth $j$ belongs to $D$ with probability $s^{-j}$,
@@ -50,7 +52,7 @@ tables on a slice negates the whole word.
 
 Choose uniform tables $F$, and obtain $F'$ by keeping the tables
 outside a fixed slice $D$ unchanged and independently coupling each
-entry on $D$ with correlation $t$.  Choose uniform rows $R$, and
+entry on $D$ with correlation $t\in[-1,1]$.  Choose uniform rows $R$, and
 independently retain each row with probability $r$ in each of two
 copies, replacing it otherwise by a fresh uniform row.  For every
 $a\in A$,
@@ -62,7 +64,7 @@ In particular, if $r=1-\mu/d$ and $0<\mu<1/2$, then
 $r^{2d}\ge1-2\mu$.
 \end{lemma}
 \begin{proof}
-Expand a gate table in its argument:
+The Walsh expansion of a gate table in its argument is
 $F_v(z)=\sum_{I\subseteq[s]}\widehat F_v(I)(-1)^{\sum_{g\in I}z_g}$.
 Its term indexed by $I$ becomes
 \[
@@ -80,8 +82,8 @@ child.  Induction gives exactly one common node at the slice depth,
 so $a_P$ contains exactly one factor from a slice table.
 
 For a noised slice table,
-$\mathbb E[\widehat F'_v(I)\mid F_v]=t\widehat F_v(I)$; all its other
-factors remain unchanged.  Thus
+$\mathbb E[\widehat F'_v(I)\mid F_v]=t\widehat F_v(I)$. All other
+factors of $a_P$ remain unchanged.  Thus
 $\mathbb E[a_P(F')\mid F,D]=t a_P(F)$.
 At a fixed label, the leaf signs in the two row copies are independent
 across leaves, are unbiased, and have correlation $r^2$.  Distinct

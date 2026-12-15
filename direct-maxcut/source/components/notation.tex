@@ -1,0 +1,44 @@
+\begingroup\setlength\parindent{0pt}\setlength\parskip{6pt}
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering\captionof{table}{Notation for the reduction}\label{tab:notation}\medskip\par\begin{minipage}{\linewidth}
+\setlength\parskip{6pt}The cut is given a word. The proof has access to the random rows and tables that generated it. Its task is to recover a game label from the way the cut responds to those hidden variables.
+
+\begingroup\small
+\renewcommand\arraystretch{1.10}
+\begin{tabular}{@{}p{.28\linewidth}@{\hspace{9pt}}p{.695\linewidth}@{}}
+\toprule
+\textbf{Game and graph test} & \textbf{Sections 2--4}\\
+$X,Y,\lambda$ & Left and right question sets and the probability law on edges $e=(x,y)$. The map $\pi_e$ sends left labels to right labels.\\
+$a,b,n,T$ & YES error, NO value bound, dimension of a right label over $\F$, and number of game coordinates.\\
+$B=(\F^{n+1})^T,\ A=(\F^n)^T$ & Left and right label spaces for the repeated questions. A vertex word is indexed by $B$ after composition with $\pi_e$.\\
+$t,\ B(t)=2\arcsin(t)/\pi$ & Correlation of paired signs on the slice and the sign correlation for standard Gaussians of correlation $t$.\\
+\midrule
+\textbf{Tree and slice} & \textbf{Sections 3--5}\\
+$s,m,\ k=(2s)^m,\ d=s^m$ & Pairs per gate, tree depth, leaves in the tree and leaves in a single monomial, respectively.\\
+$R\in H^k,\ F=(F_v)_v$ & Rows in $H=\mathrm{Aff}(A,\F)$ and gate tables. The output word $W(R,F)$ has one sign per point of $A$.\\
+$D,\ F_D,\ \out$ & Random slice, its gate tables and all other tables. For slice stability only $F_D$ varies.\\
+$N=2^{m-1},\ h=2^s$ & Maximum number of gates on a slice and entries per gate. A slice at depth $J$ has $2^J h$ sign variables.\\
+$\mu,\ r=1-\mu/d$ & Smoothing parameter and probability of retaining each row in each copy. $T_r$ averages over these row updates.\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{minipage}\end{minipage}\par
+\par
+\noindent\begin{minipage}{\linewidth}
+\centering Table~\ref{tab:notation}: Notation for the reduction \textit{(continued)}\par\medskip
+\begin{minipage}{\linewidth}
+\begingroup\small
+\renewcommand\arraystretch{1.10}
+\begin{tabular}{@{}p{.28\linewidth}@{\hspace{9pt}}p{.695\linewidth}@{}}
+\toprule
+\textbf{Labels and scores} & \textbf{Sections 5--9}\\
+$q\in H^*,\ q(1)=1$ & Evaluation at a point of $A$. Here $1$ is the constant affine form. A general row frequency need not be an evaluation.\\
+$L,\ \Gamma,\ c=k-2s$ & At a chosen gate $v$, the $2s$ free shifts and the $c$ remaining rows in the new coordinates of Lemma~\ref{lem:tf-free-shifts}.\\
+$K,\tau,\eta$ & Slice Fourier degree cutoff, influence threshold and lower bound on the probability of finding an influential entry.\\
+$\Lambda,\beta$ & Lower bounds on retained influence in~\eqref{eq:mc-extract-influence} and on expected maximum label mass in~\eqref{eq:mc-extraction-score}, respectively.\\
+$Z=(D,v,\Gamma,\out)$ & Public data for decoding. Sample $D$ as in Section 3, then $v$ uniformly in $D$, with independent uniform context rows and outside tables conditional on $D,v$.\\
+$p_0=2^{-nc}$ & Probability that all $c$ context rows ignore a specified coordinate. Constants in the rows are unrestricted.\\
+\bottomrule
+\end{tabular}
+\endgroup\par\smallskip
+\textbf{Two uses of a gate table.} A fixed table is a function of $s$ input bits. When the table itself is sampled, its $2^s$ entries are independent signs. Expanding the former gives the tree traversal. Expanding in the latter identifies an influential entry.
+\par\end{minipage}\end{minipage}\par\medskip\endgroup
