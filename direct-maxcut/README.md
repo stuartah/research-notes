@@ -8,7 +8,7 @@ Version 1.1 · 15 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.ed
 
 ## Overview
 
-The Goemans–Williamson algorithm achieves an expected approximation ratio of about 0.87857. OpenAI’s direct proof of matching hardness uses an affine 2-to-1 game and is independent of its proof of the Unique Games Conjecture. This unrefereed note explains the reduction and its assumptions.
+The Goemans–Williamson algorithm achieves an expected approximation ratio of about 0.87857. OpenAI’s direct proof of matching hardness uses an affine 2-to-1 game and is independent of its [proof of the Unique Games Conjecture](../ugc/). This unrefereed note explains the reduction and its assumptions.
 
 ## What this note adds
 
@@ -20,7 +20,12 @@ Centering the cross terms simplifies the hashing estimate. A decoder that maximi
 
 The PDF gives the precise comparisons, references and proof status.
 
-## Build and checks
+## Related reading
+
+- [Latent Seminar’s short overview](https://lowrank.github.io/latent-seminar/OpenAI-Math/102-unique-games-approximation)
+- [Current community revision](https://mathcommunity.github.io/oai-math-revised/papers/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/)
+
+## Build and verify
 
 From this note's folder, or the unpacked source archive, run:
 
@@ -29,11 +34,6 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
 [Build instructions and checking scripts](source/README.md) · [Revision history](CHANGELOG.md)
-
-## Related reading
-
-- [Latent Seminar’s short overview](https://lowrank.github.io/latent-seminar/OpenAI-Math/102-unique-games-approximation)
-- [Current community revision](https://mathcommunity.github.io/oai-math-revised/papers/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/)
 
 [All research notes](https://github.com/stuartah/research-notes) · [Website](https://stuarthadfield.me/research-notes/)
 
