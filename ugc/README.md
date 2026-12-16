@@ -24,7 +24,7 @@ Appendix E compares the analysis with the original proof and version 1.0. This u
 
 ## Related reading
 
-- [Dana Moshkovitz’s exposition](https://eccc.weizmann.ac.il/report/2026/353/)
+- [Moshkovitz’s exposition](https://eccc.weizmann.ac.il/report/2026/353/)
 - [Elboim’s short proof](https://github.com/lgboim/unique-games-short-proof/blob/5804efc42d4a4921baf221bd55730223b6af4ad1/papers/ugc_short_proof.pdf)
 - [acprk’s remark R17 on the detection threshold](https://github.com/acprk/openai-math-remarks/tree/5d85bdd9e13f4ba837e72f295f78a9300c9e835b/remarks/R17-latent-gadget-threshold)
 - [Community revision and formal verification record](https://mathcommunity.github.io/oai-math-revised/papers/The-Unique-Games-Theorem-September-23-2026/)
