@@ -147,7 +147,8 @@ from this information. The table has a fixed number of entries even
 as the number of possible labels grows.
 
 \paragraph{Two simplifications.}
-In \emph{extraction}, many labels can influence the same entry.
+We retain OpenAI's tree and simplify the two steps that recover labels.
+The first is \emph{extraction}. Many labels can influence the same entry.
 If each carries little Fourier mass, hashing is unlikely to concentrate their
 mass at one entry. Centering the cross terms removes both truncations.
 The $L^2$ triangle inequality then gives a lower bound on the expected mass

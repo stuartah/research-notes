@@ -13,7 +13,7 @@
 
 - Added an exact one-gate decoder check. The current contact is [shadfield@usra.edu](mailto:shadfield@usra.edu).
 - Distinguished manuscript and release dates, added the source locator for Table 2 and linked [version 1.0](https://github.com/stuartah/research-notes/tree/f342248c79890a13af80679d3ae80cac5eceeb04/direct-maxcut) and the [finite checks](source/checks/).
-- Explained the hashing table size and the scope of the sharpness example in Section 1.
+- Restored the attribution to OpenAI’s tree at the start of “Two simplifications” and explained the hashing table size and the scope of the sharpness example in Section 1.
 - Made the influence threshold explicit and clarified the odd-part reduction in Appendix A.
 - Distinguished local parameters and fixed the 3Lin error before taking disjoint copies in Appendix B.
 
