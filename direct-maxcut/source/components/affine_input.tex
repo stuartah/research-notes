@@ -7,8 +7,8 @@ parameters needed here.  We extract that order from the published
 construction of Dinur, Khot, Kindler, Minzer, and Safra (DKKMS)
 \cite{dkkms}, following Appendix A of \cite{openai}.
 The proof below also explains the conditioning of its sampler.
-The notation $q,r,\beta$ is local to this appendix and independent of
-the main reduction's parameters with those names.
+The parameters $q,r,\beta,\delta,\eta$ and the thresholds $\tau_i$ are local
+to this appendix.
 Its Grassmann agreement input is unconditional by the expansion theorem
 of \cite[Theorem 1.12, p.~12]{kms} and the expansion-to-agreement implications
 of \cite[Theorems 1.9--1.11]{bks}. These locators refer to the versions
@@ -81,8 +81,7 @@ $\dim(H_U\cap X_V)=f$.  Counting nonzero vectors gives
 Hence the retained raw mass is at least
 $1-\eta$, where $\eta=2^{\ell-k_0}+2^{\ell-2k_0}$.
 Independent equation sampling fails legitimacy with probability
-$O(k_0^2/|Z|)$. Sufficiently many disjoint copies of the instance make
-this at most $1/4$.  We will take $\eta\le1/4$, so the probability of
+$\rho=O(k_0^2/|Z|)$. When $\rho,\eta\le1/4$, the probability of
 retaining a sample before either conditioning is at least $1/2$.
 
 \paragraph{Folding by a common representative.}
@@ -291,9 +290,7 @@ The outer-game strategy therefore succeeds with probability at least
 independent of $k_0$.
 Lemma 5.4 of~\cite[p.~41]{dkkms} gives the outer-game bound for uniform subspace advice. To make the conditioning explicit, start with the underlying repeated game~\cite[Section~3.4, p.~21]{kmsouter} with $q$ independent advice vectors. Its soundness bound $R_{k_0}$ tends to zero since $q$ is fixed and $\beta k_0\to\infty$.
 
-Let $\rho$ be the
-probability that an independently sampled equation tuple is
-nonlegitimate, and put $\nu=2^{q-k_0}$.
+Put $\nu=2^{q-k_0}$.
 For any legitimate $U,V$, the space $X_V$ has dimension at least
 $k_0$.  A union bound over the nonzero coefficient vectors in
 $\mathbb F_2^q$ shows that $q$ independent uniform vectors in $X_V$
@@ -309,21 +306,22 @@ game has value at most
  \frac{R_{k_0}}{(1-\rho)(1-\nu)}.
 \]
 
-Take $k_0$ large enough that $\nu\le1/4$ and $R_{k_0}<c_*/4$, and
-take enough disjoint copies of the 3Lin instance that $\rho\le1/4$.
-The displayed upper bound is then less than $c_*$, contradicting the
-decoded strategy.  Copying preserves the 3Lin value and all alphabet
-dimensions.
+Take $k_0$ large enough that $\nu\le1/4$ and $R_{k_0}<c_*/4$.
+If $\rho\le1/4$, the displayed upper bound is less than $c_*$,
+contradicting the decoded strategy.
 
 \paragraph{Closing the parameter order.}
 Take $\delta=b/4$.  The agreement and right-list constants fix $\ell$
 using only $b$. Set $n=\ell-1$. For a sufficiently large integer $j_0$, take $k_0=j_0^4$ and $\beta=j_0^{-3}$. Then $\beta k_0=j_0$ and $\beta\sqrt{k_0}=1/j_0$. Thus the outer-game bound and $h_\ell$ both vanish, and we can meet $3k_0-r>\ell$, all preceding margins, and the published
 ambient-dimension requirements.
-Raw valid acceptance is at most $\delta$. The retained mass is at
-least $1/2$, so normalized value is at most $2\delta<b$.
 
-Only now choose the 3Lin completeness error
-$\epsilon\le a/(2k_0)$.  If a global assignment $z$ satisfies all
+Now choose the 3Lin completeness error $\epsilon\le a/(2k_0)$.
+Take enough disjoint copies of the resulting instance that $\rho\le1/4$.
+This preserves the 3Lin value and all alphabet dimensions.
+In the soundness case, raw valid acceptance is at most $\delta$. The retained mass is at
+least $1/2$, so the normalized value is at most $2\delta<b$.
+
+For completeness, if a global assignment $z$ satisfies all
 equations of a sampled $U$, label the folded representative by
 $z|_R$ and the right space by $z|_D$.  The unfolding agrees with
 $z$ because $h_U=z|_{H_U}$.

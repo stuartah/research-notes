@@ -1,5 +1,5 @@
 \section{Comparison with the original proof and version 1.0}\label{app:comparison}
-Write $c=k-2s$. In the source column $p_0=2^{-n(2k-2s)}$. The source score $p_*\theta$ and this note's $\beta$ need not agree.
+\href{https://github.com/stuartah/research-notes/blob/f342248c79890a13af80679d3ae80cac5eceeb04/direct-maxcut/Direct_MaxCut_Research_Note_v1.pdf}{Version 1.0} is archived on GitHub. Write $c=k-2s$. In the source column $p_0=2^{-n(2k-2s)}$. The source score $p_*\theta$ and this note's $\beta$ need not agree.
 \begin{center}\begin{minipage}{\linewidth}\centering\captionof{table}{Sufficient bounds in the three analyses}\label{tab:comparison}\medskip\par
 \small\renewcommand{\arraystretch}{1.38}
 \begin{tabular}{@{}lccc@{}}
@@ -17,6 +17,9 @@ Game value at least & $2^{-2s}p_*\theta/2$ & $2^{-(s+2)}\beta^2$ & $2^{-(s+2)}\b
 
 \paragraph{Extraction.}
 The first two rows concern only the hashing estimate with target $\zeta M$, $0<\zeta<1$.
+The source bounds follow from the choices at the end of the proof of Lemma~6.1
+in~\cite[p.~17]{openai}: $\gamma=\zeta^2/128$ and $D=512/\zeta^2$, so
+$192D^4/\zeta^2$ has order $\zeta^{-10}$.
 Centering replaces the two truncations of source Lemma~6.1 and the single truncation of version 1.0.
 The sharpness example in Appendix~\ref{app:analytic} concerns the last column's dispersion condition. At common
 admissible parameters the score bound in Proposition~\ref{prop:mc-extraction} increases from $\Lambda^2/(32K^2 N)$ in version 1.0 to $\Lambda/(2KN)$.

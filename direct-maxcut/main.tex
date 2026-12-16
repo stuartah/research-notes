@@ -147,14 +147,14 @@ from this information. The table has a fixed number of entries even
 as the number of possible labels grows.
 
 \paragraph{Two simplifications.}
-We retain OpenAI's tree and simplify the two steps that recover
-labels. The first is \emph{extraction}. Many labels can contribute
-to the influence of the same entry. The hashing estimate shows that
-if all labels carry little Fourier mass, their contributions are
-unlikely to concentrate at any one entry. Centering the cross terms
-removes the need for truncation. Together with the $L^2$ triangle
-inequality, this gives a direct lower bound on the expected Fourier
-mass of the best label, without a second threshold on that mass.
+In \emph{extraction}, many labels can influence the same entry.
+If each carries little Fourier mass, hashing is unlikely to concentrate their
+mass at one entry. Centering the cross terms removes both truncations.
+The $L^2$ triangle inequality then gives a lower bound on the expected mass
+of the best label without a second threshold. For a target fraction $\zeta$ of total mass,
+$O(\zeta^{-2})$ entries suffice, down from $O(\zeta^{-10})$ in~\cite{openai}.
+This order is sharp for general arrays under the dispersion condition in
+Appendix~\ref{app:hash-size}.
 
 The second step is \emph{decoding}. We repeat the game and
 sample a collection of random affine functions, the \emph{context},
@@ -178,7 +178,7 @@ restriction factor from $2^{2s}$ to $2^{s+1}$.
 For a short account of the tree test, hashing and decoding, see Latent
 Seminar~\cite{latent-seminar}. We give the proofs specific to the
 reduction. References to numbered results in OpenAI's manuscript use
-the release of 23 September 2026. The community revision~\cite{community-maxcut}
+the manuscript dated 23 September 2026 and released on 6 October. The community revision~\cite{community-maxcut}
 adds context on the Unique Games route and corrects cross-references
 without changing theorem numbers.
 
@@ -253,7 +253,7 @@ For $t$-correlated uniform bits, stability is the expected product
 $\E[h(x)h(x')]$. It is nonnegative when $t\ge0$.
 
 \begin{lemma}[Degree-cutoff Majority Is Stablest]\label{lem:mis}
-For $0<t<1$ and $\xi>0$, there are $K\ge1$ and $\tau>0$, depending
+For $0<t<1$ and $\xi>0$, there are $K\ge1$ and $0<\tau\le1$, depending
 only on $t,\xi$, such that every mean-zero
 $h:\{-1,1\}^{\Omega}\to[-1,1]$ satisfies
 \[
@@ -509,7 +509,7 @@ indices. Can we obtain both properties in smaller dimension while
 preserving the order of parameter choices?
 
 \paragraph{Verification scope.}
-The \href{https://github.com/stuartah/research-notes/tree/main/direct-maxcut}{accompanying source} includes the tree figure generator and finite checks of
+The \href{https://github.com/stuartah/research-notes/tree/main/direct-maxcut}{accompanying source} includes the tree figure generator and \href{https://github.com/stuartah/research-notes/tree/main/direct-maxcut/source/checks}{finite checks} of
 hashing, folding, nested subspaces, affine restriction, decoding,
 weight removal and the mixture test. These checks can detect errors
 in particular examples. They do not establish the general reduction

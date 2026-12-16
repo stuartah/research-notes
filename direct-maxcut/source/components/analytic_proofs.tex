@@ -22,7 +22,7 @@ The lower bound on atom probabilities in that theorem is $1/2$ for
 the uniform cube. The theorem's logarithmic parameter is
 $\log(1/(1/2))=\log2$.
 
-Choose $\eta$ small enough that the displayed error is at most
+Take $0<\eta\le1/4$ so the error is at most
 $\xi/4$, put
 $K=\max\{1,\lceil\log(1/\eta)/\log2\rceil\}$, and set
 $\tau=4\eta$.
@@ -38,7 +38,7 @@ Finally,
 All choices depend only on $t,\xi$, as required.
 \end{proof}
 
-\subsection{Centering the cross terms}
+\subsection{Centering the cross terms}\label{app:hash-size}
 \begin{proof}[Proof of Lemma~\ref{lem:mc-centered}]
 Write $c_q(z)=c(q,z)$ and $\chi_q(L)=(-1)^{q(L)}$. Decompose
 \[
@@ -98,5 +98,6 @@ Write $G(P)$ for the supremum of the Gaussian rounding value over increasing odd
 \[
  \max_i\sum_{A\ni i}(1-\kappa)^{|A|-1}\widehat f(A)^2\le\gamma\quad\Longrightarrow\quad V_P(f)\le G(P)+\xi/2\le S(u)+\xi.
 \]
+Only the Gaussian rounding function is required to be odd. The proof of Theorem~9.3 replaces $f$ by its odd part, which cannot lower $V_P$ or raise any of the indicated influences.
 Here $\gamma$ makes the dimension-independent error $O((\log(1/\gamma))^{-1/8})$ at most $\xi/2$. Take $\tau=\gamma/2$ and choose $K$ with $(1-\kappa)^K\le\gamma/2$. In each sum the degrees above $K$ contribute at most $\gamma/2$ by Parseval, and the remaining terms contribute at most $\Inf_i^{\le K}(f)$.
 \end{proof}

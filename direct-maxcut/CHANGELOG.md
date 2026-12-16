@@ -9,6 +9,14 @@
 - Added a notation table, proof guide and local explanations. Clarified how all Walsh characters enter the cut bound.
 - Restored the complete editable manuscript from the earlier source and typeset drafts. Refreshed the finite checks, figure instructions, bibliography and attribution.
 
+### Clarifications — 15 December 2026
+
+- Added an exact one-gate decoder check. The current contact is [shadfield@usra.edu](mailto:shadfield@usra.edu).
+- Distinguished manuscript and release dates, added the source locator for Table 2 and linked [version 1.0](https://github.com/stuartah/research-notes/tree/f342248c79890a13af80679d3ae80cac5eceeb04/direct-maxcut) and the [finite checks](source/checks/).
+- Explained the hashing table size and the scope of the sharpness example in Section 1.
+- Made the influence threshold explicit and clarified the odd-part reduction in Appendix A.
+- Distinguished local parameters and fixed the 3Lin error before taking disjoint copies in Appendix B.
+
 ## 1.0 — 10 December 2026
 
 Initial living draft. Later substantive revisions may advance the version;
@@ -22,7 +30,7 @@ small edits are recorded by date.
 
 ### Contact information update (10 December 2026)
 
-- Added stuart.hadfield@columbia.edu beneath the first-page affiliation as a clickable contact address. Version 1.0 retained.
+- Added a clickable contact address to version 1.0.
 
 ### Disclosure wording update (10 December 2026)
 

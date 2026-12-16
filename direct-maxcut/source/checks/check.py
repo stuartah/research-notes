@@ -7,6 +7,7 @@ from random import Random
 import json
 from row_checks import character as chi, restriction_fibers, odd_split_telescoping
 import folding_checks
+import tree_decoder
 
 if not __debug__:
     raise SystemExit("Run without -O. Assertions implement the checks.")
@@ -155,5 +156,6 @@ if __name__ == '__main__':
     folding_checks.main()
     print(json.dumps(dict(hash_arrays=hashing(),row_fibers=restriction_fibers(),
                           split=odd_split_telescoping(),nested=nested_spaces(),
-                          decoder_contexts=decoding(),walsh_cuts=walsh(),
+                          decoder_contexts=decoding(),tree_decoder=tree_decoder.check(),
+                          walsh_cuts=walsh(),
                           mixture_functions=mixture()),indent=2))

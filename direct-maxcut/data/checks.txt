@@ -37,6 +37,12 @@ PASS: 1,908 related pairs checked
     "ratio_trials": 5575
   },
   "decoder_contexts": 385,
+  "tree_decoder": {
+    "cuts": 3,
+    "tables": 16,
+    "left_rows": 4096,
+    "right_rows": 256
+  },
   "walsh_cuts": 1360,
   "mixture_functions": 81
 }
