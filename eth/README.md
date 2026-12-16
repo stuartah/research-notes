@@ -1,6 +1,6 @@
 # On the spectral refutation of the Exponential Time Hypothesis
 
-Stuart Hadfield · USRA Research Institute for Advanced Computer Science
+Stuart Hadfield
 
 Version 1.1 · 15 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
 
