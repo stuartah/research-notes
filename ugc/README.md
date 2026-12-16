@@ -4,11 +4,34 @@ Stuart Hadfield · USRA Research Institute for Advanced Computer Science
 
 Version 1.1 · 15 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
 
-This unrefereed, AI-assisted note explains OpenAI’s latent-noise proof. It gives explicit sufficient parameters for detection, derives the label length from direct soundness, and describes how to obtain simple unweighted games and the Max-Cut consequence. See Section 1 for sources and scope.
+**[Read the PDF](https://github.com/stuartah/research-notes/blob/main/ugc/UGC_Research_Note.pdf)** · [Download PDF](https://github.com/stuartah/research-notes/blob/main/ugc/UGC_Research_Note.pdf?raw=1) · [Download source](https://github.com/stuartah/research-notes/blob/main/ugc/UGC_Research_Note_Source.zip?raw=1)
+
+## Overview
+
+How hard is it to distinguish a game in which almost all constraints can be satisfied from one in which only a tiny fraction can be satisfied? This note follows OpenAI’s proof of the Unique Games Conjecture from its latent-noise test to the final game. The central question is how reliably linear observations detect noise hidden in the construction.
+
+## What this note adds
+
+- **Noise detection.** The note gives a sufficient rank for a prescribed probability of missing the noise. A counting argument over planes explains why a change propagating up the construction remains uniformly distributed over nonzero differences.
+- **Decoding and label length.** By tracking what each endpoint can recover on its own, the analysis bounds the number of bits per label directly from the soundness target. This avoids repeating the final game, though the underlying parity questions still use parallel repetition.
+- **From games to MaxCut.** The note constructs simple, unweighted bipartite games and derives the MaxCut hardness consequence. The [companion note](../direct-maxcut/) covers a separate proof that bypasses Unique Games.
+
+Appendix E compares the analysis with the original proof and version 1.0. This unrefereed, AI-assisted note builds on Elboim’s decoding argument and acprk’s threshold analysis. The formal verification of the original reduction does not cover these variants.
+
+## Original work
+
+- [OpenAI, The Unique Games Theorem](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf)
+
+## Related reading
+
+- [Dana Moshkovitz’s exposition](https://eccc.weizmann.ac.il/report/2026/353/)
+- [Elboim’s short proof](https://github.com/lgboim/unique-games-short-proof/blob/5804efc42d4a4921baf221bd55730223b6af4ad1/papers/ugc_short_proof.pdf)
+- [acprk’s remark R17 on the detection threshold](https://github.com/acprk/openai-math-remarks/tree/5d85bdd9e13f4ba837e72f295f78a9300c9e835b/remarks/R17-latent-gadget-threshold)
+- [Community revision and formal verification record](https://mathcommunity.github.io/oai-math-revised/papers/The-Unique-Games-Theorem-September-23-2026/)
 
 ## Build and verify
 
-Run these commands from the extracted directory.
+Run both commands in this folder or in the extracted source directory.
 
 ```sh
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
@@ -16,3 +39,5 @@ python3 source/verify.py
 ```
 
 [Build guide](source/README.md) · [Checks](data/README.md) · [Revision history](CHANGELOG.md) · [Attribution](source/NOTICE.txt) · [Licensing](source/LICENSE.md)
+
+[All research notes](https://github.com/stuartah/research-notes) · [Website](https://stuarthadfield.me/research-notes/)
