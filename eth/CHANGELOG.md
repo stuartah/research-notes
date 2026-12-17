@@ -1,5 +1,11 @@
 # Revision history
 
+## 1.1 — 17 December 2026
+
+- Revised the abstract, date line and verification statement. Linked the public version and checks.
+- Separated the source archive and manifest from the PDF while retaining the upstream notices.
+- Added CC BY 4.0 for the original exposition and manuscript source.
+
 ## 1.1 — 15 December 2026
 
 - Combine signed joint interpolation, interval measurements and forest placement. Update the finite rates and their comparison with previous bounds.

@@ -2,7 +2,7 @@
 
 Stuart Hadfield
 
-Version 1.1 · 15 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
+Version 1.1 · 17 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
 
 **[Read the PDF](https://github.com/stuartah/research-notes/blob/main/eth/ETH_Research_Note.pdf)** · [Download PDF](https://github.com/stuartah/research-notes/blob/main/eth/ETH_Research_Note.pdf?raw=1) · [Download source](https://github.com/stuartah/research-notes/blob/main/eth/ETH_Research_Note_Source.zip?raw=1)
 
@@ -32,6 +32,8 @@ OpenAI’s Appendix D gives a stronger asymptotic result at fixed density. Secti
 - [Mazor–Pass’s elementary proof](https://eccc.weizmann.ac.il/report/2026/347/)
 - [Dias–Lima on constants and crossover sizes](https://arxiv.org/abs/2611.00517)
 
+Original exposition and manuscript source are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adapted OpenAI material remains under Apache 2.0. See the [licensing details](source/LICENSE.md).
+
 ## Build and verify
 
 Run both commands in this folder.
@@ -41,7 +43,7 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 python3 source/verify.py
 ```
 
-The output is main.pdf. Place an unchanged ETH-v1.1-Source.zip next to main.tex to embed the optional source archive. The finite checks run separately. This is an unrefereed, AI-assisted revision. The established results are attributed in the manuscript. Priority for the variants has not been established.
+The output is main.pdf. The finite checks run separately. This is an unrefereed, AI-assisted revision. The established results are attributed in the manuscript. Priority for the variants has not been established.
 
 [Build and review guide](source/README.md) · [Test records](data/README.md) · [Revision history](CHANGELOG.md) · [Attribution](source/NOTICE.txt) · [Licensing](source/LICENSE.md)
 

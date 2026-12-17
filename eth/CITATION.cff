@@ -7,7 +7,7 @@ authors:
   orcid: https://orcid.org/0000-0002-4607-3921
 version: '1.1'
 url: https://stuarthadfield.me/research-notes/#eth-recovery
-date-released: '2026-12-15'
+date-released: '2026-12-17'
 preferred-citation:
   type: report
   title: On the spectral refutation of the Exponential Time Hypothesis
@@ -17,6 +17,6 @@ preferred-citation:
     orcid: https://orcid.org/0000-0002-4607-3921
   version: '1.1'
   url: https://stuarthadfield.me/research-notes/#eth-recovery
-  date-published: '2026-12-15'
+  date-published: '2026-12-17'
   year: 2026
   notes: Research note, version 1.1

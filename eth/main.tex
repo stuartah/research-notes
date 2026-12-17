@@ -33,35 +33,39 @@
 \author{Stuart Hadfield\thanks{This note was generated with OpenAI ChatGPT through highly interactive, author-directed review of the cited proofs. AI-assisted checks are not independent peer review or formal verification.}\\[2pt]
 \small USRA Research Institute for Advanced Computer Science\\[2pt]
 \small\href{mailto:shadfield@usra.edu}{\texttt{shadfield@usra.edu}}}
-\date{15 December 2026\quad\textnormal{(living draft, version 1.1)}}
+\date{\normalsize Research note $\cdot$ Version 1.1 $\cdot$ 17 December 2026}
 \hypersetup{pdftitle={On the spectral refutation of the Exponential Time Hypothesis},
 pdfauthor={Stuart Hadfield},pdfsubject={Recovery, exact arithmetic and spectral parameters}}
 \begin{document}
 \embedfile[filespec=OpenAI-Apache-2.0.txt,mimetype=text/plain]{source/THIRD_PARTY_LICENSE_OpenAI.txt}
 \embedfile[filespec=Research-Note-NOTICE.txt,mimetype=text/plain]{source/NOTICE.txt}
-\embedfile[filespec=source-manifest.json,mimetype=application/json]{source/source_manifest.json}
-\IfFileExists{ETH-v1.1-Source.zip}{\embedfile[filespec=ETH-v1.1-Source.zip,mimetype=application/zip]{ETH-v1.1-Source.zip}}{}
+\nocite{openai,kintali,subbarao,ding1}
 \maketitle
 
 \begin{abstract}
-We derive the fixed-rate decision theorem for 3-SAT from the
-spectral counting argument of OpenAI~\cite{openai} and
-Kintali~\cite{kintali}. Starting from Subbarao's Boolean
-aggregation~\cite{subbarao}, we interpolate signed integer
-measurements jointly with Boolean variables. A spanning forest
-keeps many clause occurrences local. We adapt Ding's interval
-construction~\cite{ding1} to measure only the Walsh characters
-needed at each interpolation node. For $N$ variables and fixed
-clause density this gives a polynomial-space counting algorithm
-with exponent $O(N(\log\log N)^{3/2}/\sqrt{\log N})$.
-For the padded intervals with the stated cut rule, the same
-order is necessary in a rational common-query model that
-charges polynomial dimension on attainable measurements. The bound allows repeated variables and
-different separately revealed bits at each node. For arbitrary
-polynomial deformations we give a weaker bound. OpenAI's
-tensor-contraction algorithm gives a smaller asymptotic exponent.
+This note explains and refines the spectral argument underlying OpenAI's refutation
+of the Exponential Time Hypothesis (ETH), which asserts that 3-SAT cannot be
+solved in subexponential time. Following Kintali, we explain how counting satisfying assignments of
+sparse formulas suffices to decide general 3-SAT. The spectral method
+divides the variables into small groups. If each clause involved only
+variables from a single group, the total count would simply be the
+product of the individual counts. To limit the dependencies introduced
+by clauses that span several groups, we use a spanning forest to place
+clauses alongside the variables they contain. Building on Subbarao's
+aggregation method and Ding's interval construction, we encode the
+remaining dependencies as weighted sums of bits and recover the exact
+count by polynomial interpolation. For 3-CNF formulas with $N$ variables and $O(N)$ clauses,
+our algorithm uses polynomial space and runs in time
+$2^{O(N(\log\log N)^{3/2}/\sqrt{\log N})}$. This reduces the exponent
+in OpenAI's interpolation bound by a factor of order $\sqrt{\log\log N}$,
+although OpenAI's separate tensor-contraction algorithm achieves a smaller
+asymptotic exponent. For our choice of padded intervals and cuts, we show
+that our interpolation exponent is optimal within a restricted model
+of polynomial recovery over the rationals. We leave open whether the structure of SAT clauses lets us recover
+the count from fewer evaluations.
 \end{abstract}
 
+\begingroup\small
 \section*{Overview}
 The Exponential Time Hypothesis (ETH) is widely used to argue that exact
 algorithms for many problems cannot avoid exponential running time~\cite[p.~368]{ip}.
@@ -77,17 +81,17 @@ every fixed $\varepsilon>0$, where $n$ is the number of variables.
 The rate is chosen before the input. The constants in the bound
 are very large, as the example in Section~\ref{sec:decision} illustrates.
 
-The central question here is how to recover an exact count after the
-proof has split the variables into small groups. We collect repeated
-terms into a weighted sum that can still be evaluated group by group.
-We then ask how many evaluation points this requires, which divisions
-are legitimate, and how the choice of groups affects the running time.
+The analysis tracks how the grouping affects the number of evaluations
+and which divisions are valid in the exact computation.
 
-\paragraph{Status (15 December 2026).}
+\paragraph{Status (17 December 2026).}
 This is an unrefereed exposition with proof variants. OpenAI describes
 its released manuscripts as ``raw research data''~\cite{openai-release}.
-We follow the written argument. We have not audited the accompanying
-formal proofs.
+The \href{https://mathcommunity.github.io/oai-math-revised/papers/The-Exponential-Time-Hypothesis-is-False-October-25-2026/}{community record}
+of 17 December reports an independent build of the Lean formalization.
+The correspondence between the formal statements and the paper remains
+unaudited. We follow the written argument and have not audited the formal proofs.
+\par\endgroup
 
 \section{Purpose and proof plan}\label{sec:purpose}
 This note is an exposition of the spectral counting argument of
@@ -885,16 +889,25 @@ dimension lower bound of Theorem~\ref{thm:attain} extend beyond
 the padded interval construction to arbitrary polynomial rows
 when the separately revealed variables may change from node to node?
 
-\paragraph{Reuse.}
-This is a modified exposition of the spectral argument in
-OpenAI's \emph{The Exponential Time Hypothesis is False}~\cite{openai},
-following Kintali~\cite{kintali}. The OpenAI source is released in
-\texttt{openai/math} under the
-\href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License, Version 2.0}.
-Upstream material retains those terms. This note grants no additional
-license for the original material added here.
-The upstream license and attribution notice are embedded in this PDF
-and included in the source package.
+\paragraph{Verification scope.}
+The \href{https://stuarthadfield.me/research-notes/}{author's website}
+hosts the latest public version. The
+\href{https://github.com/stuartah/research-notes/tree/main/eth}{GitHub repository}
+includes the revision history and
+\href{https://github.com/stuartah/research-notes/tree/main/eth/source}{finite checks}
+described in Appendix~\ref{app:checks}. These tests cover individual examples
+and do not establish the general bounds. Corrections and further simplifications are welcome.
+
+\paragraph{Attribution and licensing.}
+This note adapts the spectral argument in OpenAI's
+\emph{The Exponential Time Hypothesis is False}~\cite{openai},
+following Kintali~\cite{kintali}. Material adapted from OpenAI remains
+subject to the \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License, Version 2.0}.
+Original contributions to this note, including the exposition and
+corresponding \LaTeX{} source, are licensed under the
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International License}.
+Other third-party material retains its respective licensing terms.
+The Apache license and attribution notice accompany both the PDF and source distribution.
 
 \paragraph{Source editions.}
 Ding's eight papers are cited in their original verification editions
