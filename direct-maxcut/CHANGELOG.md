@@ -2,6 +2,7 @@
 
 ## 1.1 — 17 December 2026
 
+- Integrated seven explanatory notes into the main text and proofs, removed their short rules and restored full body type. The source archive now includes the Hexagon citation.
 - Revised the abstract, clarified the Fourier–Walsh terminology and updated the website and source links. Simplified the heading of Appendix E. The mathematical statements and proofs are unchanged.
 - Licensed original contributions to the note under CC BY 4.0. OpenAI material retains its Apache 2.0 terms. The grant excludes third-party material and scripts.
 - [15 December snapshot](https://github.com/stuartah/research-notes/tree/911fa3dbf8ecf16cfd6b24d600aa5131ef5c4a0f/direct-maxcut)

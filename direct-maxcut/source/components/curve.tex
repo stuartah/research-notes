@@ -6,7 +6,13 @@ What fraction of edges can we cut if we know that the optimum is at least $u$? F
 \]
 O'Donnell and Wu~\cite{ow} determined this curve, gave a rounding algorithm attaining it up to arbitrary additive error, and obtained matching hardness under the Unique Games Conjecture via KKMO~\cite{kkmo}. Here we combine their analytic test with the direct tree reduction. This gives a second route to the hardness implication, independent of the Unique Games theorem. The analytic input is Lemma~\ref{lem:mixture}.
 
-To see where it helps, let $t_*$ minimize the ratio in Section~\ref{sec:intro}. For $u\ge(1+t_*)/2$ the familiar expression $(1+B(2u-1))/2$ already gives $S(u)$~\cite[Section~2.2]{ow}. The mixture below also covers the rest of the curve.
+The Goemans--Williamson ratio measures the guarantee relative to the
+optimum. The curve $S(u)$ gives an absolute fraction of the total edge
+weight. A cut of fraction $u$ certifies $\mathrm{SDP}(G)\ge u$, so the
+rounding guarantee applies. Corollary~\ref{cor:curve} gives matching
+hardness up to additive error.
+
+To see where the mixture helps, let $t_*$ minimize the ratio in Section~\ref{sec:intro}. For $u\ge(1+t_*)/2$ the familiar expression $(1+B(2u-1))/2$ already gives $S(u)$~\cite[Section~2.2]{ow}. The mixture below also covers the rest of the curve.
 
 \begin{corollary}[Direct reduction for the curve]\label{cor:curve}
 Fix $1/2<u<1$ and $0<\varepsilon<(u-S(u))/2$. It is NP-hard to distinguish the following two cases for a simple unweighted graph $J$ with at least one edge.
@@ -14,7 +20,6 @@ Fix $1/2<u<1$ and $0<\varepsilon<(u-S(u))/2$. It is NP-hard to distinguish the f
  \frac{\MC(J)}{|E(J)|}\ge u-\varepsilon\qquad\text{or}\qquad\frac{\MC(J)}{|E(J)|}\le S(u)+\varepsilon.
 \]
 \end{corollary}
-\readingnote{\textbf{Curve versus ratio.} The Goemans--Williamson approximation ratio measures the guarantee relative to the optimum. At a given promise $u$, the curve gives an absolute fraction of all edges. A cut of fraction $u$ certifies $\mathrm{SDP}(G)\ge u$, so the rounding bound applies. Corollary D.1 gives the matching hardness with additive slack.}
 
 The interval for $\varepsilon$ is nonempty. A triangle has SDP value $3/4$ and cut fraction $2/3$, settling $u=3/4$. Mix it by weighted disjoint union with one edge for $u>3/4$, or with a sufficiently large even clique for $u<3/4$. The clique has SDP and cut fractions both $n/(2(n-1))<u$, as follows by summing the inner products of unit vectors and using $\|\sum_i v_i\|^2\ge0$, with equality for a balanced cut. Choosing the weights to give SDP value $u$ leaves a positive triangle weight, so $S(u)<u$.
 

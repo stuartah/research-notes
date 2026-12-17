@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
   "files": {
-    "CHANGELOG.md": "a7789ed73215d22b781e02cc3de0b2ae3a5bb7407d4d8b4aaf1f0258e7c08d7e",
+    "CHANGELOG.md": "cf590444fdfb4ae4171697fcbd5df1d2042e79e18c085d0d7eedff6e575cb18b",
     "CITATION.cff": "342d7d592e0ddad2eb91266f4df2bf52a0779eee87d8fa1ea0b477effd891ac8",
     "README.md": "0fccdcd08699913241b0f24a7820cc4f43a3c7986fce8adedcab7109bfbe980b",
     "bib.bib": "350b6f940979c427da2bdcd0d0bb4cd46f9b13ca09e4a28f5e8b407e47fe0a4f",
@@ -20,7 +20,7 @@
     "data/rotation.json": "641e9410d7d1d488779ac2fd351b51dbe77624e3480f6e1e62643c41332305fc",
     "data/sparse.json": "a8b8eddc2cad4e2a09ccff0b722024232c5a1b699389d581c832de6d955af2d8",
     "fig/README.md": "708e1fa72cbcb853531a6f55efa96ae31f10e7fb08184f52798d8e04d1651c05",
-    "main.tex": "381e2cbcab1404f39fdc039bb6e37d45fe7ac988fddb2a1271fbc09a0554bc78",
+    "main.tex": "f14f65938be595a0be25aafad28aa874149cdcb9bd697b523951de4326b1c569",
     "source/LICENSE.md": "30c79c02319eadaf808ea8d3430fa0014312794cdc24ab110b14429ff3d365b1",
     "source/NOTICE.txt": "78d7cfe824737e090f926d1544c72b5f41edf5c896feb851019d56f35fb8af7d",
     "source/README.md": "c48957a4bd343f54a8cdcaaaab2a2c5e62665fcf5ba36d4af893d11c38e44991",
@@ -40,7 +40,7 @@
     "source/check_sparse.py": "7ecbe8843edb7c49462638faf241d2e86f20ee406233c1d4494d46e8943baac2",
     "source/components/attain.tex": "450a888ddedea210a0bedf787b3ecb0bb68c5cf936c0be945dd80dcdfe5e2457",
     "source/components/bands.tex": "f0b4eef581d616e3601076270736e2eb2c1f7578a1abf82756ac22073e353ff3",
-    "source/components/checks.tex": "80fb841b562a437daed0f8d102cd43403694748f6f921eed12a6858553f3a2a8",
+    "source/components/checks.tex": "bce6be46c4bf89e1d2c32f5e533ffc620252ea9b1b86b53d970ba9f339ff4f9d",
     "source/components/cluster.tex": "be398ee600e506077b15392b8bfe9f6f4c1cf41c5c5f489c61d860521e2e22a2",
     "source/components/constant.tex": "afe73c93ad7ef37aba873a93d443e7c14f0f0819c7268d5f884f1ec6ff8e7689",
     "source/components/fullarray.tex": "fe3b9b23abe6339aa872642d0ea39541d9fc385b5a212aa3843298f2c20ac1cf",

@@ -2,6 +2,7 @@
 
 ## 1.1 — 17 December 2026
 
+- Set the Overview and Appendix E in normal body type and improved spacing between groups of checks.
 - Revised the abstract, date line and verification statement. Linked the public version and checks.
 - Separated the source archive and manifest from the PDF while retaining the upstream notices.
 - Added CC BY 4.0 for the original exposition and manuscript source.

@@ -9,10 +9,15 @@ Write $\MC(H)$ for the maximum cut weight. Let $H$ be an $N$-vertex graph with n
 \]
 The graph has $O_\tau(N(E+1)\log(E+2))$ vertices, hence $O_\tau(N^3\log(N+1))$ in the worst case.
 \end{lemma}
-\readingnote{\textbf{Density and cut error.} Each cluster pair permits $Q=M^2$ edges. The constant Walsh character controls edge density. All characters together control the error for every cut. Dividing both counts by $Q$ preserves the cut fraction.}
 
 \begin{proof}
-Take $\tau$ rational, decreasing it if necessary. Choose rational $0<\theta<\min\{1/2,\tau/8\}$ and let $m\ge1$ be least with $4E(m+1)<\theta\tau\,2^m$. Put $G=\F^m$, $M=2^m$ and $Q=M^2$. Each vertex becomes a copy of $G$. For each positive pair $u<v$ of weight $w$, join $x$ in the first copy to $y$ in the second if $B_{x+y}=1$, using a separate binary vector $B$ for each pair.
+We replace each vertex by a cluster of $M$ vertices. Each pair of
+clusters admits $Q=M^2$ edges. The constant Walsh character controls
+the edge density, and the full family of characters controls the error
+uniformly over all cuts. Dividing both the cut size and the edge count
+by $Q$ preserves the cut fraction.
+
+Take $\tau$ rational, decreasing it if necessary. Choose rational $0<\theta<\min\{1/2,\tau/8\}$ and let $m\ge1$ be least with $4E(m+1)<\theta\tau\,2^m$. Put $G=\F^m$, $M=2^m$ and $Q=M^2$. Identify each cluster with a copy of $G$. For each positive pair $u<v$ of weight $w$, join $x$ in the first copy to $y$ in the second if $B_{x+y}=1$, using a separate binary vector $B$ for each pair.
 
 We choose $B$ by conditional expectations. Start with independent Bernoulli variables $B_g$ of mean $w$ and the potential
 \[

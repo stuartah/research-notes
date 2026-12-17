@@ -2,7 +2,6 @@
 \usepackage[T1]{fontenc}
 \usepackage{cite,booktabs,array,capt-of}
 \newcommand\out{F_{\rm out}}
-\newcommand{\readingnote}[1]{\par\smallskip\noindent\begin{minipage}{\linewidth}\small\hrule width 3.2em\vspace{4pt}#1\end{minipage}\par\smallskip}
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
 \usepackage[letterpaper,hmargin=0.9in,top=1in,bottom=0.85in]{geometry}
 \usepackage{xcolor,graphicx}
@@ -327,7 +326,7 @@ Weights are the probabilities of these outcomes, aggregated at each
 unordered pair. Initially loops are allowed and the total weight is one.
 Their removal is addressed in Appendix~\ref{app:unweighted}.
 
-\readingnote{\textbf{What the cut sees.} The two evaluations receive only their own left question tuple and word. Conditional on $y,D,R,\out$, the edge draws and row updates are independent across copies. The remaining dependence is exactly the coupling of the two slice tables. This is why Lemma 4.2 takes stability in $F_D$ alone.}
+Each evaluation receives only its own left question tuple and word. Conditional on $y,D,R,\out$, the edge draws and row updates are independent across copies. The remaining dependence is exactly the coupling of the two slice tables. This is why Lemma 4.2 takes stability in $F_D$ alone.
 
 \begin{lemma}[Completeness]\label{lem:complete}
 If the game has value at least $1-a$, this graph has a cut of value at least

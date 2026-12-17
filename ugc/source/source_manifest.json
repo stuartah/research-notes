@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
   "files": {
-    "CHANGELOG.md": "a1751bd6b3a6de158f5f118285d7467ab24fdc9ed4255927e9d3491a1344ad87",
+    "CHANGELOG.md": "25b898a972a7503f96138e5b559a24aea0f2795c73626a87707a6d11e4d0573f",
     "CITATION.cff": "0b0269ff1b382615b5a3fbb2995b9c06defed29aa31c09580eb89e190f652e10",
     "README.md": "9d0efd61b6d8c61085549578613bdf726b008c6942a81d81db94f2861764e5da",
     "bib.bib": "edf0c744eea25d28a6db07d67ec6c0153aa53c7a8df3275aa31e71e2f2b311c7",
@@ -13,7 +13,7 @@
     "data/prior_identity_checks.json": "907c948b2f428bb3f9e83f92ed5f64ddef39d7bf65b677b95b7c57d2d7aa85b9",
     "data/zigzag.json": "8923e37954c49fc569d28ffbb01403495947b05c2b8a41a3a888d78d95a53fe2",
     "fig/README.md": "425106023333e7ed479e0a0d096ea1670aa973684daf26d5bfc3737a6df08413",
-    "main.tex": "2e047999098ca45d1f647bd719f73c3e13e697940667bf3ba2a9eac99146d5ea",
+    "main.tex": "73cc02281770cd71952ac8edeeac5b4375bd65d632683ae3698cdc4b206d4cb2",
     "source/LICENSE.md": "7aefcf3d094c4fd78df75a98f0176e602d28f7e68256b250072ac5ec9eadf55e",
     "source/NOTICE.txt": "fc5106006bd8e183c6820b347fc779b4a9ae52a2aa95984fdbaacd6eea43e1aa",
     "source/README.md": "e8a1d65053b25cb4b19e20aad6b108fb48fbf5d081b3d6cf819f40547b579bf0",

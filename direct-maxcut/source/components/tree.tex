@@ -17,11 +17,12 @@ select exactly one child from each pair. A gate with child signs $Z_{g,b}$ outpu
  \qquad (-1)^{z_g}=Z_{g,0}Z_{g,1}.
  \label{eq:tf-gate}
 \end{equation}
+In the Walsh expansion of~\eqref{eq:tf-gate}, a term containing bit $g$
+multiplies $Z_{g,0}$ by $Z_{g,0}Z_{g,1}$, leaving $Z_{g,1}$.
+A term omitting $g$ retains $Z_{g,0}$.
 The root signs form the word $W(R,F)\in\{-1,1\}^A$.
 Thus $s$ counts child pairs, $m$ is tree depth, $k=(2s)^m$ counts leaves,
 and $d=s^m$ is the degree of each leaf monomial below.
-
-\readingnote{\textbf{Reading~\eqref{eq:tf-gate}.} In a Walsh term, including bit $g$ multiplies the prefactor's $Z_{g,0}$ by $Z_{g,0}Z_{g,1}$, leaving $Z_{g,1}$. Omitting it leaves $Z_{g,0}$. The traversal follows one child in every pair and the slice follows both children in one pair. Their unique intersection accounts for a single factor of $t$ in~\eqref{eq:tf-correlation}.}
 
 The slice chooses the gate tables whose entries will be correlated in
 the graph test. Choose a depth $J$ uniformly
@@ -29,7 +30,10 @@ from $\{0,\ldots,m-1\}$.  At each reached node above depth $J$, independently ch
 one child pair uniformly and continue through both of its children.
 The reached nodes at depth $J$ constitute $D$.  Thus $|D|=2^J$, and a
 fixed node at depth $j$ belongs to $D$ with probability $s^{-j}$,
-conditional on $J=j$. Figure~\ref{fig:tree-traversals} illustrates the
+conditional on $J=j$. The monomial traversal follows one child in each
+pair, while the slice follows both children in one pair. Their unique
+intersection at depth $J$ accounts for the single factor of $t$
+in~\eqref{eq:tf-correlation}. Figure~\ref{fig:tree-traversals} illustrates the
 intersection property used in the next lemma.
 
 \begin{figure}[!htbp]

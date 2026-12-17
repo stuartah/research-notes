@@ -2,6 +2,7 @@
 
 ## 1.1 — 17 December 2026
 
+- Set the Overview and Appendix E in normal body type, retaining compact tables.
 - Revised the abstract and clarified the contributions of Moshkovitz, Elboim and remark R17, including the exponential detection estimate discussed in Appendix E.
 - Updated the formal verification status and linked the finite checks. The full source and checks are available as a separate download.
 - Licensed the original exposition and manuscript source under CC BY 4.0. The terms for upstream material are unchanged.

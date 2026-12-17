@@ -91,9 +91,13 @@ Let $1/2<u<1$ and $\xi>0$, with $S(u)$ as in Appendix~\ref{app:curve}. There is 
  \max_i\Inf_i^{\le K}(f)\ge\tau.
 \]
 \end{lemma}
-\readingnote{\textbf{Gaussian normalization.} Draw $\rho\sim P$, then standard jointly Gaussian $X,Y$ with correlation $\rho$. The objective $(1-\E[g(X)g(Y)])/2$ is the cut probability for conditionally independent signs of means $g(X),g(Y)$.}
 
 \begin{proof}
+To interpret the Gaussian rounding value, draw $\rho\sim P$ and then
+jointly Gaussian $X,Y$ with standard normal marginals and correlation $\rho$.
+Given $X,Y$, sample two signs independently with means $g(X)$ and $g(Y)$.
+The probability that they differ is $(1-\E[g(X)g(Y)])/2$.
+
 Write $G(P)$ for the supremum of the Gaussian rounding value over increasing odd functions into $[-1,1]$. O'Donnell and Wu's $S(u)$ is the infimum of $G(P)$ over the two-point mixtures above, whereas our $S(u)$ is their $\mathrm{GapSDP}(u)$. Their rounding bound~\cite[Theorem~5.2 and Corollary~5.4]{ow} gives $\inf_P G(P)\le S(u)$. Choose $P$ with $G(P)\le\inf_{P'}G(P')+\xi/2$. By Definition~8.6 and Theorem~9.3 of~\cite{ow}, for sufficiently small $\gamma>0$ there is $0<\kappa<1$ such that
 \[
  \max_i\sum_{A\ni i}(1-\kappa)^{|A|-1}\widehat f(A)^2\le\gamma\quad\Longrightarrow\quad V_P(f)\le G(P)+\xi/2\le S(u)+\xi.

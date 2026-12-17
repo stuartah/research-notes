@@ -46,7 +46,6 @@
 This note explains and simplifies OpenAI's latent-noise proof of the Unique Games Conjecture. The conjecture asserts that it is NP-hard to distinguish instances where almost all constraints can be satisfied from those where even the best labeling satisfies only a small fraction. The proof uses specially constructed noise that rarely changes the intended label but can be detected by sufficiently many independent parity checks. We simplify the decoding argument by making explicit what each decoder can infer from its own message. Building on a subsequent analysis of the noise construction (remark R17), we strengthen the detection guarantee from a constant probability to one arbitrarily close to unity. Together, these steps let us avoid repeating the final game. For completeness $1-\varepsilon$ and soundness $\delta$, the resulting simple unweighted bipartite games use $O(\varepsilon^{-6}\log^2(1/\delta))$ bits per label. The proof is self-contained apart from explicitly stated results from the literature.
 \end{abstract}
 
-\begingroup\small
 \section*{Overview}
 The Unique Games Conjecture connects hardness of approximation across
 many optimization problems~\cite{khotsurvey,raghavendra}.
@@ -72,6 +71,7 @@ recovers consistent answers to an earlier problem about parity
 equations. The key question is how reliable the checks must be
 for this recovery to work.
 
+\newpage
 \paragraph{Status (17 December 2026).}
 This is an unrefereed exposition with proof variants. OpenAI describes
 its released manuscripts as ``raw research data''~\cite{openai-release}.
@@ -82,7 +82,8 @@ The formal proof does not cover
 this note's variants, including its use of Ellis--Kindler--Lifshitz in
 place of the source's Khot--Minzer--Safra input.
 
-\par\endgroup
+
+
 \section{Purpose and proof plan}\label{sec:introduction}
 This note follows the argument from OpenAI's noise test to the
 final Unique Games instance~\cite{openai}. We simplify the decoding
@@ -323,6 +324,5 @@ The Apache license and attribution notice accompany both the PDF and source dist
 \input{source/components/rank_bounds}
 \input{source/components/implementation_appendix}
 \input{source/components/maxcut_appendix}
-\small
 \input{source/components/comparison}
 \end{document}
