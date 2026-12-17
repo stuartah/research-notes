@@ -30,29 +30,33 @@
 \pagestyle{fancy}\fancyhf{}
 \lhead{\small Optimal hardness of approximation for MaxCut}\rhead{\small\thepage}
 \setlength{\headheight}{14pt}\renewcommand{\headrulewidth}{0pt}
-\title{\vspace{-16pt}On the proof of optimal hardness\\of approximation for MaxCut}
+\title{\vspace{-30pt}On the proof of optimal hardness\\of approximation for MaxCut}
 \author{Stuart Hadfield\thanks{This note was generated with OpenAI ChatGPT through highly interactive, author-directed review of the cited proofs. AI-assisted checks are not independent peer review or formal verification.}\\[2pt]\small USRA Research Institute for Advanced Computer Science\\[2pt]
 \small\href{mailto:shadfield@usra.edu}{\texttt{shadfield@usra.edu}}}
-\date{15 December 2026\quad\textnormal{(living draft, version 1.1)}}
+\date{\normalsize Research note $\cdot$ Version 1.1 $\cdot$ 17 December 2026}
 \hypersetup{pdftitle={On the proof of optimal hardness of approximation for MaxCut},pdfauthor={Stuart Hadfield},
  pdfsubject={Research note: Direct MaxCut hardness, proof variants and consequences}}
 \begin{document}
 \embedfile[filespec=OpenAI-Apache-2.0.txt,mimetype=text/plain]{source/THIRD_PARTY_LICENSE_OpenAI.txt}
 \embedfile[filespec=Research-Note-NOTICE.txt,mimetype=text/plain]{source/NOTICE.txt}
-\maketitle
+\maketitle\vspace{-19pt}
+\nocite{openai}
 \setlength{\abovedisplayskip}{6pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{6pt plus 2pt minus 3pt}
 \begin{abstract}
-This note explains OpenAI's direct proof of optimal MaxCut hardness of
-approximation~\cite{openai}, with simplifications of its extraction
-and decoding arguments. We retain the original tree construction and
-approximation threshold. Centering the cross terms in a Fourier hashing
-estimate removes the need for truncation and improves the extraction bound.
-The local decoder uses a repeated coordinate where the shared context is
-constant, and its success bound is linear in the extraction score.
-All reduction-specific arguments
-are included, and the established inputs are stated explicitly. The
-hardness theorem and tree construction are due to OpenAI. We also derive the hardness of Min-UnCut and extend the direct reduction to the full approximation curve of O'Donnell and Wu.
+This note explains OpenAI's direct proof of optimal hardness of approximation
+for MaxCut, independent of the Unique Games Conjecture. We retain the
+original construction based on a tree of lookup tables and simplify the
+extraction and decoding arguments. Centering the cross terms in a Fourier
+hashing estimate removes the need for truncation and reduces the sufficient
+table size from $O(\zeta^{-10})$ to $O(\zeta^{-2})$ for a target mass
+fraction $\zeta$. A local decoder recovers labels for the underlying affine
+2-to-1 game using a coordinate on which the shared context is constant,
+with a success bound linear in the extraction score. We also give a
+Walsh-character construction for removing edge weights. We derive the
+hardness of approximating Min-UnCut and extend the direct reduction to
+the full MaxCut approximation curve of O'Donnell and Wu. The proof is
+self-contained apart from explicitly stated results from the literature.
 \end{abstract}
 
 \section*{Overview}
@@ -64,7 +68,7 @@ optimum a polynomial-time algorithm can guarantee on every graph.
 
 The Goemans--Williamson algorithm~\cite{gw} achieves a guaranteed
 approximation ratio of about $0.87857$ in expectation. On individual graphs it can
-do much better. OpenAI's direct proof~\cite{openai} shows that
+do much better. OpenAI gives a direct argument~\cite{openai} that
 improving this worst-case ratio by any fixed amount is NP-hard, even
 for unweighted graphs. A deterministic polynomial-time algorithm with
 such a guarantee would therefore solve Boolean satisfiability in
@@ -79,7 +83,7 @@ Fourier analysis reveals enough information in a cut above a certain
 threshold to recover a labeling that satisfies a fixed positive
 fraction of the total constraint weight.
 
-\paragraph{Status (15 December 2026).}
+\paragraph{Status (17 December 2026).}
 This is an unrefereed exposition with proof variants. OpenAI describes
 its released manuscripts as ``raw research data''~\cite{openai-release}.
 The community record reports a 26 October Comparator acceptance of
@@ -212,7 +216,7 @@ squared Fourier coefficients.
 We use two Fourier expansions for different purposes. Coefficients in
 the \emph{affine rows} identify candidate game labels. Coefficients in
 the \emph{Boolean table entries} measure which entries affect the cut.
-The Walsh expansion of a gate in Section~\ref{sec:tree} is in its
+The Fourier--Walsh expansion of a gate in Section~\ref{sec:tree} is in its
 $s$ argument bits. This differs from expansion in its $2^s$ random
 table entries. Write $[s]=\{1,\ldots,s\}$.
 
@@ -510,7 +514,11 @@ indices. Can we obtain both properties in smaller dimension while
 preserving the order of parameter choices?
 
 \paragraph{Verification scope.}
-The \href{https://github.com/stuartah/research-notes/tree/main/direct-maxcut}{accompanying source} includes the tree figure generator and \href{https://github.com/stuartah/research-notes/tree/main/direct-maxcut/source/checks}{finite checks} of
+The latest version of this note is available on the
+\href{https://stuarthadfield.me/research-notes/}{author's website}.
+The \href{https://github.com/stuartah/research-notes/tree/main/direct-maxcut}{GitHub repository}
+contains the manuscript source, revision history, tree figure generator and
+\href{https://github.com/stuartah/research-notes/tree/main/direct-maxcut/source/checks}{finite checks} of
 hashing, folding, nested subspaces, affine restriction, decoding,
 weight removal and the mixture test. These checks can detect errors
 in particular examples. They do not establish the general reduction
@@ -518,15 +526,15 @@ or verify the published inputs. The first-page footnote describes the
 extensive AI assistance used in preparing the exposition and checks.
 Corrections and further simplifications are welcome.
 
-\paragraph{Reuse.}
-This is a modified exposition of OpenAI's
-\emph{A Direct Proof of Optimal Max-Cut Hardness}~\cite{openai},
-released in \texttt{openai/math} under the
+\paragraph{Attribution and licensing.}
+This note adapts OpenAI's \emph{A Direct Proof of Optimal Max-Cut Hardness}~\cite{openai}.
+Material adapted from that work remains subject to the
 \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License, Version 2.0}.
-Upstream material retains those terms. This note grants no additional
-license for the original material added here.
-The upstream license and attribution notice are embedded in this PDF
-and included in the source package.
+Original contributions to this note, including the exposition, figure and
+corresponding \LaTeX{} source, are licensed under the
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International License}.
+Other third-party material retains its respective licensing terms.
+The Apache license and attribution notice accompany both the PDF and source distribution.
 
 \let\originalbibliographylist\thebibliography
 \renewcommand{\thebibliography}[1]{\originalbibliographylist{#1}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}

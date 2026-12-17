@@ -1,6 +1,6 @@
 # Building the Direct MaxCut research note
 
-Version 1.1 · 15 December 2026 · Stuart Hadfield
+Version 1.1 · 17 December 2026 · Stuart Hadfield
 
 The complete text is editable in main.tex and source/components. The bibliography is bib.bib. The sole graphical input is the vector tree diagram in fig. No manuscript PDF, recovery archive, shell escape or network access is needed to compile.
 

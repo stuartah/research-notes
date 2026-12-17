@@ -1,9 +1,13 @@
 # Licensing and attribution
 
-No additional license is granted for the original exposition, documentation,
-figures or scripts added to this note.
+Stuart Hadfield's original contributions to On the proof of optimal
+hardness of approximation for MaxCut (version 1.1), including the figure
+and manuscript source, are licensed under Creative Commons Attribution
+4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
 
-The OpenAI source materials retain their Apache License, Version 2.0,
-terms. A copy is in THIRD_PARTY_LICENSE_OpenAI.txt, and NOTICE.txt
-identifies the sources and modifications. Both files are also embedded
-in the PDF. Cited third-party works retain their original terms.
+This grant excludes OpenAI material, which remains under Apache 2.0,
+other third-party material, and the checking and figure-generation scripts. The original
+OpenAI papers are not included in this package.
+
+See NOTICE.txt and THIRD_PARTY_LICENSE_OpenAI.txt for attribution and upstream terms.

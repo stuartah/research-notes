@@ -2,7 +2,7 @@
 
 Stuart Hadfield
 
-Version 1.1 · 15 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
+Version 1.1 · 17 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
 
 **[Read the PDF](https://github.com/stuartah/research-notes/blob/main/direct-maxcut/Direct_MaxCut_Research_Note.pdf)** · [Download PDF](https://github.com/stuartah/research-notes/blob/main/direct-maxcut/Direct_MaxCut_Research_Note.pdf?raw=1) · [Download source](https://github.com/stuartah/research-notes/blob/main/direct-maxcut/Direct_MaxCut_Research_Note_Source.zip?raw=1)
 
@@ -37,4 +37,4 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 
 [All research notes](https://github.com/stuartah/research-notes) · [Website](https://stuarthadfield.me/research-notes/)
 
-Attribution and upstream notices are included in the PDF and [source](source/NOTICE.txt). See the [licensing information](source/LICENSE.md).
+Original contributions to the manuscript are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). OpenAI material retains its Apache 2.0 terms. Attribution and upstream notices are included in the PDF and [source](source/NOTICE.txt). See the [licensing information](source/LICENSE.md).
