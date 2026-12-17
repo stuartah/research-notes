@@ -4,7 +4,7 @@ Research notes by [Stuart Hadfield](https://stuarthadfield.me/).
 
 | Note | Read | Version |
 | --- | --- | --- |
-| [On the proof of optimal hardness of approximation for MaxCut](direct-maxcut/) | [PDF](direct-maxcut/Direct_MaxCut_Research_Note.pdf) · [Source ZIP](direct-maxcut/Direct_MaxCut_Research_Note_Source.zip) | 1.1 |
+| [On the proof of optimal hardness of approximation for MaxCut](direct-maxcut/) | [PDF](direct-maxcut/Direct_MaxCut_Research_Note.pdf) · [Source ZIP](direct-maxcut/Direct_MaxCut_Research_Note_Source.zip) · [Hexagon 2612.03595v1](https://hexagonmath.org/2612.03595v1) | 1.1 |
 | [On the latent-noise proof of the Unique Games Conjecture](ugc/) | [PDF](ugc/UGC_Research_Note.pdf) · [Source ZIP](ugc/UGC_Research_Note_Source.zip) | 1.1 |
 | [On the spectral refutation of the Exponential Time Hypothesis](eth/) | [PDF](eth/ETH_Research_Note.pdf) · [Source ZIP](eth/ETH_Research_Note_Source.zip) | 1.1 |
 
