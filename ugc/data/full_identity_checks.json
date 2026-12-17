@@ -82,7 +82,7 @@
   },
   "script_sha256": "f5449a1abf3707aab50d19101e2ea2299b386a1d62824b2318cb46e3fd10bb9b",
   "component_snapshots": {
-    "comparison.tex": "df35116c442ca29742ec37d0a0f9ff4a4e37734c29853b23789a39e4fedbc694",
+    "comparison.tex": "21c125254ad0f218db8c2ce42af53279e10783fd82e57008ab6810ed0a66b6bf",
     "completion.tex": "91efa988cf48ad174ce6a1f9c52f7c97d967fd28ce2d5cd7f4af8b4da846ddf8",
     "implementation_appendix.tex": "92fe7d283b78a590d0bcd2cdedcaab936c2b7324152eefc269b725a538f24691",
     "latent_construction.tex": "bf9906a32b9cff83328d7e0e1c2db457b23082d2ce30f4977fbf3b7bccfef95a",

@@ -1,5 +1,5 @@
 On the latent-noise proof of the Unique Games Conjecture
-Stuart Hadfield, 15 December 2026, version 1.1.
+Stuart Hadfield, 17 December 2026, version 1.1.
 
 The Unique Games theorem and the latent construction are credited to
 OpenAI. This exposition builds on Elboim's direct covering and Fourier
@@ -14,6 +14,14 @@ for the cited theorem or global novelty for the refinements.
 The OpenAI repository is distributed under the Apache License, Version 2.0.
 A copy of its license is retained in THIRD_PARTY_LICENSE_OpenAI.txt.
 The source attribution notice and that license are also embedded in the PDF.
-No additional license is granted for original material added to this note.
-See LICENSE.md for details. Upstream terms are unchanged. The original
-source papers are not redistributed in this package.
+
+Stuart Hadfield's original contributions to On the latent-noise proof of the
+Unique Games Conjecture (version 1.1), including the exposition
+and manuscript source, are licensed under Creative Commons Attribution
+4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+This grant excludes OpenAI material, which remains under Apache 2.0,
+other third-party material, and separately hosted scripts. The original
+OpenAI papers are not included in this package.
+

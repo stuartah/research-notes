@@ -33,30 +33,20 @@
 \title{\vspace{-16pt}On the latent-noise proof of the\\Unique Games Conjecture}
 \author{Stuart Hadfield\thanks{This note was generated with OpenAI ChatGPT through highly interactive, author-directed review of the cited proofs. AI-assisted checks are not independent peer review or formal verification.}\\[2pt]\small USRA Research Institute for Advanced Computer Science\\[2pt]
 \small\href{mailto:shadfield@usra.edu}{\texttt{shadfield@usra.edu}}}
-\date{15 December 2026\quad\textnormal{(living draft, version 1.1)}}
+\date{\normalsize 17 December 2026}
 \hypersetup{pdftitle={On the latent-noise proof of the Unique Games Conjecture},
  pdfauthor={Stuart Hadfield},
  pdfsubject={Detection thresholds and local decoding}}
 \begin{document}
 \embedfile[filespec=OpenAI-Apache-2.0.txt,mimetype=text/plain]{source/THIRD_PARTY_LICENSE_OpenAI.txt}
 \embedfile[filespec=Research-Note-NOTICE.txt,mimetype=text/plain]{source/NOTICE.txt}
-\embedfile[filespec=source-manifest.json,mimetype=application/json]{source/source_manifest.json}
-\IfFileExists{UGC-v1.1-Source.zip}{%
-\embedfile[filespec=UGC-v1.1-Source.zip,mimetype=application/zip]{UGC-v1.1-Source.zip}}{}
+\nocite{openai,r17}
 \maketitle
 \begin{abstract}
-This note explains OpenAI's latent-noise proof of the Unique Games
-Conjecture~\cite{openai} and simplifies the argument that recovers
-consistent answers from a successful strategy. We make explicit
-what each decoder can infer from its own message. Building on
-R17's bound for constant detection probability~\cite{r17}, we
-give a sufficient rank for linear observations to detect noise
-with a prescribed miss probability. This lets us prove the desired
-soundness directly and avoid repeating the final game. For completeness
-$1-\varepsilon$ and soundness $\delta$, the resulting simple unweighted
-games use $O(\varepsilon^{-6}\log^2(1/\delta))$ bits per label.
+This note explains and simplifies OpenAI's latent-noise proof of the Unique Games Conjecture. The conjecture asserts that it is NP-hard to distinguish instances where almost all constraints can be satisfied from those where even the best labeling satisfies only a small fraction. The proof uses specially constructed noise that rarely changes the intended label but can be detected by sufficiently many independent parity checks. We simplify the decoding argument by making explicit what each decoder can infer from its own message. Building on a subsequent analysis of the noise construction (remark R17), we strengthen the detection guarantee from a constant probability to one arbitrarily close to unity. Together, these steps let us avoid repeating the final game. For completeness $1-\varepsilon$ and soundness $\delta$, the resulting simple unweighted bipartite games use $O(\varepsilon^{-6}\log^2(1/\delta))$ bits per label. The proof is self-contained apart from explicitly stated results from the literature.
 \end{abstract}
 
+\begingroup\small
 \section*{Overview}
 The Unique Games Conjecture connects hardness of approximation across
 many optimization problems~\cite{khotsurvey,raghavendra}.
@@ -82,16 +72,17 @@ recovers consistent answers to an earlier problem about parity
 equations. The key question is how reliable the checks must be
 for this recovery to work.
 
-\paragraph{Status (15 December 2026).}
+\paragraph{Status (17 December 2026).}
 This is an unrefereed exposition with proof variants. OpenAI describes
 its released manuscripts as ``raw research data''~\cite{openai-release}.
 The community record~\cite{community-ugc} reports that Comparator
 accepted the Lean proof of the Unique Games gap reduction on
-26 October 2026. This check concerns the formal statement. The record dated 14 December lists no comparison of that statement with the paper.
+26 October 2026. The record updated on 16 December reports that the correspondence between the formal statement and the paper remains unaudited.
 The formal proof does not cover
 this note's variants, including its use of Ellis--Kindler--Lifshitz in
 place of the source's Khot--Minzer--Safra input.
 
+\par\endgroup
 \section{Purpose and proof plan}\label{sec:introduction}
 This note follows the argument from OpenAI's noise test to the
 final Unique Games instance~\cite{openai}. We simplify the decoding
@@ -111,20 +102,18 @@ at most $\delta$, for every fixed positive pair of errors, with an alphabet
 chosen afterward \cite{khot}.
 
 We use OpenAI's original 58-page manuscript, pinned to its release commit
-in the bibliography. Its checksum is recorded in the source package.
+in the bibliography. The same entry gives its checksum.
 Numbered citations refer to that version.
 
 Moshkovitz's recent exposition~\cite{moshkovitz} explains the central
 construction as a rounded Hadamard code with a noise test.
-Her Lemma~7.2 gives a generic rank-loss probability of order at most
-$r/|F|^2$ for a field $F$. An earlier
+For a generic space of folded rank $r$, her Lemma~7.2(2) bounds the probability of losing one rank by $O(r/|F|^2)$ over a field $F$ and rules out larger losses. An earlier
 AI-generated account prepared for Lance Fortnow~\cite{fortnow-claude}
 also gives an overview and detailed gadget calculations.
 Elboim~\cite{elboim} gives a direct covering argument and a private
 Fourier decoder related to the transfer and decoding steps below.
-Elboim and the analysis
-in remark R17~\cite{r17} use a direct choice of the block output
-dimension to avoid an enlargement step. R17 gives a sufficient rank
+Elboim chooses the output dimension divisible by three to avoid
+enlargement. Remark R17~\cite{r17} handles the remaining dimensions by padding. R17 gives a sufficient rank
 $\lceil1.5p^{-3}\rceil+1$ at detection $1/8$ for sufficiently large
 output dimensions, and the necessary bound $1/(4p)$ for a guarantee
 uniform in the output dimension.
@@ -303,21 +292,26 @@ shorten labels by \eqref{full:eq-inverse-select}. Can we also reduce
 $\dim V$ while retaining the same noise guarantees?
 
 \paragraph{Verification scope.}
-The finite checks cover small field blocks, the scalar miss estimate,
-the two rank examples, decoding identities and graph constructions.
-They test individual steps and do not certify the reduction as a whole.
-The PDF includes the SHA-256 manifest\IfFileExists{UGC-v1.1-Source.zip}{ and a ZIP archive of the \href{https://github.com/stuartah/research-notes/tree/main/ugc}{accompanying source}, scripts and recorded results}{ for the \href{https://github.com/stuartah/research-notes/tree/main/ugc}{accompanying source} package}. Running \texttt{python3 source/verify.py} from the extracted source directory
-checks the files against the manifest and reruns the finite tests.
+The latest public version is on the
+\href{https://stuarthadfield.me/research-notes/}{author's website}.
+The \href{https://github.com/stuartah/research-notes/tree/main/ugc}{GitHub repository}
+includes the revision history and
+\href{https://github.com/stuartah/research-notes/tree/main/ugc/source/checks}{finite checks}
+of small field blocks, the scalar miss estimate, rank examples,
+decoding identities and graph constructions. These tests cover individual
+examples and do not certify the reduction or its published inputs.
+The first-page footnote describes the AI assistance used in preparing
+the note and checks. Corrections and further simplifications are welcome.
 
-\paragraph{Reuse.}
-This is a modified exposition of OpenAI's
-\emph{The Unique Games Theorem}~\cite{openai}, released in
-\texttt{openai/math} under the
+\paragraph{Attribution and licensing.}
+This note adapts OpenAI's \emph{The Unique Games Theorem}~\cite{openai}.
+Material adapted from that work remains subject to the
 \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License, Version 2.0}.
-Upstream material retains those terms. This note grants no additional
-license for the original material added here.
-The upstream license and attribution notice are embedded in this PDF
-and included in the source package.
+Original contributions to this note, including the exposition and
+corresponding \LaTeX{} source, are licensed under the
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International License}.
+Other third-party material retains its respective licensing terms.
+The Apache license and attribution notice accompany both the PDF and source distribution.
 
 \begingroup\footnotesize
 \bibliographystyle{unsrt}
@@ -329,6 +323,6 @@ and included in the source package.
 \input{source/components/rank_bounds}
 \input{source/components/implementation_appendix}
 \input{source/components/maxcut_appendix}
-\clearpage
+\small
 \input{source/components/comparison}
 \end{document}

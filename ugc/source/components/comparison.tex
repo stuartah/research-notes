@@ -26,9 +26,14 @@ The first two rows compare sufficient bounds at different detection
 levels. OpenAI's Lemma~3.1 gives the guarantee for sufficiently large
 output dimension. Version 1.0 uses an enlargement step. Following
 Elboim~\cite{elboim} and R17~\cite{r17}, we choose the block dimension
-directly. R17 already gives cubic dependence on $1/p$ at detection
-$1/8$. Theorem~\ref{thm:quantitative-latent} controls the miss probability
-as $\delta_0$ decreases.
+directly. R17 proves a cubic sufficient rank at detection $1/8$.
+Its discussion of the limits of the method also anticipates detection
+near $1-\exp(-Rp^3/2)$ for an idealized process starting at rank $R$
+and losing one rank with probability $3r\theta$ at rank $r$.
+For the actual construction, Appendix~\ref{app:rank} bounds the miss
+probability by $(1-p^3/2)^R+(R+2)2^{-3R}$, including the error from
+nongeneric spaces. This finite bound lets us choose $R$ for each
+target soundness before constructing the game.
 
 \paragraph{Decoding.}
 OpenAI derives Theorem~5.1 of~\cite{openai} from Grassmann expansion.

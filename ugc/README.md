@@ -2,7 +2,7 @@
 
 Stuart Hadfield
 
-Version 1.1 · 15 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
+Version 1.1 · 17 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
 
 **[Read the PDF](https://github.com/stuartah/research-notes/blob/main/ugc/UGC_Research_Note.pdf)** · [Download PDF](https://github.com/stuartah/research-notes/blob/main/ugc/UGC_Research_Note.pdf?raw=1) · [Download source](https://github.com/stuartah/research-notes/blob/main/ugc/UGC_Research_Note_Source.zip?raw=1)
 
@@ -16,7 +16,9 @@ How hard is it to distinguish a game in which almost all constraints can be sati
 - **Decoding and label length.** By tracking what each endpoint can recover on its own, the analysis bounds the number of bits per label directly from the soundness target. This avoids repeating the final game, though the underlying parity questions still use parallel repetition.
 - **From games to MaxCut.** The note constructs simple, unweighted bipartite games and derives the MaxCut hardness consequence. The [companion note](../direct-maxcut/) covers a separate proof that bypasses Unique Games.
 
-Appendix E compares the analysis with the original proof and version 1.0. This unrefereed, AI-assisted note builds on Elboim’s decoding argument and acprk’s threshold analysis. The formal verification of the original reduction does not cover these variants.
+Appendix E compares the analysis with the original proof and version 1.0. This unrefereed, AI-assisted note builds on Elboim’s decoding argument and the threshold analysis in remark R17. The formal verification of the original reduction does not cover these variants.
+
+Original exposition and manuscript source are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adapted OpenAI material remains under Apache 2.0. See the [licensing details](source/LICENSE.md).
 
 ## Original work
 
