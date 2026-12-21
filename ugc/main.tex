@@ -33,7 +33,7 @@
 \title{\vspace{-16pt}On the latent-noise proof of the\\Unique Games Conjecture}
 \author{Stuart Hadfield\thanks{This note was generated with OpenAI ChatGPT through highly interactive, author-directed review of the cited proofs. AI-assisted checks are not independent peer review or formal verification.}\\[2pt]\small USRA Research Institute for Advanced Computer Science\\[2pt]
 \small\href{mailto:shadfield@usra.edu}{\texttt{shadfield@usra.edu}}}
-\date{\normalsize Research note $\cdot$ Version 1.1 $\cdot$ 17 December 2026}
+\date{\normalsize Research note $\cdot$ Version 1.1 $\cdot$ 21 December 2026}
 \hypersetup{pdftitle={On the latent-noise proof of the Unique Games Conjecture},
  pdfauthor={Stuart Hadfield},
  pdfsubject={Detection thresholds and local decoding}}
@@ -43,41 +43,45 @@
 \nocite{openai,r17}
 \maketitle
 \begin{abstract}
-This note explains and simplifies OpenAI's latent-noise proof of the Unique Games Conjecture. The conjecture asserts that it is NP-hard to distinguish instances where almost all constraints can be satisfied from those where even the best labeling satisfies only a small fraction. The proof uses specially constructed noise that rarely changes the intended label but can be detected by sufficiently many independent parity checks. We simplify the decoding argument by making explicit what each decoder can infer from its own message. Building on a subsequent analysis of the noise construction (remark R17), we strengthen the detection guarantee from a constant probability to one arbitrarily close to unity. Together, these steps let us avoid repeating the final game. For completeness $1-\varepsilon$ and soundness $\delta$, the resulting simple unweighted bipartite games use $O(\varepsilon^{-6}\log^2(1/\delta))$ bits per label. The proof is self-contained apart from explicitly stated results from the literature.
+This note explains and simplifies OpenAI's latent-noise proof of the Unique Games Conjecture. The conjecture asserts that it is NP-hard to distinguish instances where almost all constraints can be satisfied from those where even the best labeling satisfies only a small fraction. The proof uses specially constructed noise that rarely changes the intended label but can be detected by sufficiently many parity checks that are independent on the label space. We simplify the decoding argument by making explicit what each decoder can infer from its own message. Building on a subsequent analysis of the detection threshold in an independent note (Remark R17), we strengthen the detection guarantee from a constant probability to one arbitrarily close to unity. Together, these steps let us avoid repeating the final game. For completeness $1-\varepsilon$ and soundness $\delta$, the resulting simple unweighted bipartite games use $O(\varepsilon^{-6}\log^2(1/\delta))$ bits per label. The proof is self-contained apart from explicitly stated results from the literature.
 \end{abstract}
 
 \section*{Overview}
 The Unique Games Conjecture connects hardness of approximation across
 many optimization problems~\cite{khotsurvey,raghavendra}.
-For Max-Cut, it yields the sharp
-approximation barrier discussed below~\cite{kkmo}.
+\nocite{kkmo,openai-release,community-ugc,khot,moshkovitz,fortnow-claude,elboim,dkkms,ks,kmsadvice,bks,hastad,ekl,kms,ds,bgs,moo,gw}
+For MaxCut, it yields a sharp approximation barrier.
+The Goemans--Williamson algorithm~\cite{gw} achieves an expected approximation
+ratio $\alpha_{\mathrm{GW}}\simeq 0.878567$ in polynomial time. The conjecture implies that
+improving on this ratio by any fixed positive amount is NP-hard~\cite{kkmo}.
+More generally, Raghavendra~\cite{raghavendra} showed that under the conjecture,
+semidefinite programming determines the approximation
+threshold for every finite-domain constraint satisfaction problem.
 
 
-Unique Games assigns a label to each vertex. Each edge specifies a
-one-to-one correspondence between its endpoints' labels. The theorem
-explained here~\cite{openai} says that it is NP-hard to distinguish
-instances where almost every edge can be satisfied from instances where
-even the best labeling satisfies only a tiny fraction. The input is
-promised to lie in one of these two cases. A suitable label set is fixed
-after the desired error levels are chosen and stays fixed as the number
-of vertices grows.
+At the heart of these results is a simple labeling problem. In Unique Games,
+each vertex of a graph receives a label, and each edge specifies a one-to-one
+correspondence between its endpoints' labels. The theorem explained here~\cite{openai}
+establishes that it is NP-hard to distinguish instances where almost all
+constraints can be satisfied from those where even the best labeling satisfies
+only a tiny fraction. The label set depends on the desired error levels but
+remains fixed as the graph grows.
 
-The proof uses specially constructed noise. It rarely changes the
-intended nonlinear label, yet a sufficiently rich family of linear parity
-checks still detects it. A parity check reports whether a chosen set of
-bits has an even or odd number of ones. It detects noise when this
-answer changes. If a strategy passes the test often enough, the proof
-recovers consistent answers to an earlier problem about parity
-equations. The key question is how reliable the checks must be
-for this recovery to work.
+The proof relies on specially constructed noise that rarely changes the
+intended nonlinear label, yet can be detected by a sufficiently rich family
+of linear parity checks. Each check reports whether a chosen set of bits
+contains an even or odd number of ones and detects noise when this answer
+changes. If a strategy passes the test often enough, one can recover consistent
+answers to an underlying system of parity equations. The key question is how
+reliable the checks must be for this recovery~to~succeed.
 
 \newpage
-\paragraph{Status (17 December 2026).}
+\paragraph{Status (21 December 2026).}
 This is an unrefereed exposition with proof variants. OpenAI describes
 its released manuscripts as ``raw research data''~\cite{openai-release}.
 The community record~\cite{community-ugc} reports that Comparator
 accepted the Lean proof of the Unique Games gap reduction on
-26 October 2026. The record updated on 16 December reports that the correspondence between the formal statement and the paper remains unaudited.
+26 October 2026. The record updated on 21 December reports that the correspondence between the formal statement and the paper remains unaudited.
 The formal proof does not cover
 this note's variants, including its use of Ellis--Kindler--Lifshitz in
 place of the source's Khot--Minzer--Safra input.
@@ -85,15 +89,6 @@ place of the source's Khot--Minzer--Safra input.
 
 
 \section{Purpose and proof plan}\label{sec:introduction}
-This note follows the argument from OpenAI's noise test to the
-final Unique Games instance~\cite{openai}. We simplify the decoding
-step by spelling out what each endpoint can recover on its own.
-For a given soundness target, we bound the probability of missing
-the noise and translate that bound into a label length. This lets
-us avoid repeating the final game. We still use parallel repetition
-for the underlying parity questions. Appendix~\ref{app:comparison}
-compares our analysis with the original proof and version 1.0 of this note.
-
 A Unique Games constraint specifies a bijection between the labels at its
 two endpoints. A labeling satisfies it when the endpoint labels agree under
 that bijection. The value of an unweighted instance is the maximum fraction
@@ -101,23 +96,6 @@ of constraints satisfied. The Unique Games Conjecture asks for
 NP-hardness of distinguishing value at least $1-\varepsilon$ from value
 at most $\delta$, for every fixed positive pair of errors, with an alphabet
 chosen afterward \cite{khot}.
-
-We use OpenAI's original 58-page manuscript, pinned to its release commit
-in the bibliography. The same entry gives its checksum.
-Numbered citations refer to that version.
-
-Moshkovitz's recent exposition~\cite{moshkovitz} explains the central
-construction as a rounded Hadamard code with a noise test.
-For a generic space of folded rank $r$, her Lemma~7.2(2) bounds the probability of losing one rank by $O(r/|F|^2)$ over a field $F$ and rules out larger losses. An earlier
-AI-generated account prepared for Lance Fortnow~\cite{fortnow-claude}
-also gives an overview and detailed gadget calculations.
-Elboim~\cite{elboim} gives a direct covering argument and a private
-Fourier decoder related to the transfer and decoding steps below.
-Elboim chooses the output dimension divisible by three to avoid
-enlargement. Remark R17~\cite{r17} handles the remaining dimensions by padding. R17 gives a sufficient rank
-$\lceil1.5p^{-3}\rceil+1$ at detection $1/8$ for sufficiently large
-output dimensions, and the necessary bound $1/(4p)$ for a guarantee
-uniform in the output dimension.
 
 \begin{samepage}
 \begin{theorem}[Unique Games theorem of OpenAI, with a label length bound]
@@ -145,43 +123,29 @@ $\ell=O(\varepsilon^{-6}\log^2(1/\delta))$.
 Here $\ell$ counts bits per label, so the alphabet has $2^\ell$
 elements. The estimate is specific to this construction. The proof
 uses three results stated in Section~\ref{sec:standard-inputs},
-none of which assumes Unique Games hardness.
+none of which assumes Unique Games hardness. Corollary~\ref{mc:optimal} gives the classical MaxCut consequence.
 
-\subsection*{Two questions about the proof}
+\paragraph{What this note adds.}
+We follow the argument from OpenAI's noise test to the
+final Unique Games instance~\cite{openai}. Building on Remark R17~\cite{r17}, we strengthen the detection guarantee
+from a constant probability to one arbitrarily close to unity.
+We simplify the decoding argument by making explicit what each endpoint
+can recover from its own message. Together, these refinements let us
+derive an explicit label length bound from the desired soundness without
+repeating the final game. We still use parallel repetition
+for the underlying parity questions. Appendix~\ref{app:comparison}
+compares our analysis with the original proof and version 1.0 of this note.
 
-\paragraph{How much noise can linear observations miss?}
-To prove soundness $\delta_0$ we ask for a miss probability at most
-$\delta_0/4$. We track how the rank of a family of observations
-can decrease on the random path to a noisy leaf. A one-step
-estimate gives a sufficient rank of order $p^{-3}\log(1/\delta_0)$
-when $p$ bounds the nonlinear error. The same estimate works with a
-single fixed orientation per field line (Appendix~\ref{app:rank}).
-
-\paragraph{What information do the decoders need?}
-Let $\delta_0$ be the target soundness. When high-rank observations
-miss the noise with probability at most $\delta_0/4$, acceptance
-of at least $\delta_0/2$ forces Fourier mass on low ranks. We apply
-the Ellis--Kindler--Lifshitz fourth-moment bound directly to the
-classes left uncovered by Elboim's argument~\cite{elboim}. With probability at least $\delta_0/8$, a sampled table lies in a useful row fiber
-(Lemma~\ref{snd:cover}). We bound the total number of row and column conditions together. Each decoder uses only its own message. The projection of the
-chosen column constraints enters the agreement proof but need never be
-supplied to the other decoder (Lemmas~\ref{snd:transfer}
-and~\ref{snd:fourier-decode}).
-
-The covering and advice arguments build on
-Dinur--Khot--Kindler--Minzer--Safra \cite{dkkms}, Khot--Safra \cite{ks},
-and Khot--Minzer--Safra \cite{kmsadvice}. Constant-output extraction is
-already present in Barak--Kothari--Steurer \cite{bks}.
-Corollary~\ref{mc:optimal} gives the classical Max-Cut consequence.
-
-\subsection*{Proof overview}
-
-For a binary matrix $M$ with $\ell$ rows, the ordinary rank-one test
-compares $M$ with $M+al^\top$ for
-independent uniform $a,l$. An evaluation $M\mapsto Mz$, $z\ne0$, is unchanged
-with probability $(1+2^{-\ell})/2$, so its completeness is close to one
-half. The latent gadget instead supplies a nonlinear evaluation that rarely
-changes under additive noise. Linear measurements that distinguish
+\paragraph{The central difficulty.}
+The noise must satisfy two competing requirements.
+It must rarely change the intended label, yet be reliably detected by sufficiently
+many linear observations that are independent on the label space.
+To see the difficulty, consider the ordinary rank-one test. For a binary matrix
+$M$ with $\ell$ rows, this test compares $M$ with $M+al^\top$ for independent
+uniform $a,l$. An evaluation $M\mapsto Mz$, $z\ne0$, is unchanged with
+probability $(1+2^{-\ell})/2$, giving completeness close to one half.
+OpenAI's latent gadget instead supplies a nonlinear evaluation that rarely
+changes under additive noise, while linear measurements that distinguish
 enough output directions detect the same noise with probability close to one.
 The exact restriction-rank condition is stated in
 Theorem~\ref{thm:quantitative-latent}.
@@ -189,27 +153,64 @@ Theorem~\ref{thm:quantitative-latent}.
 The verifier tests affine tables on tuples of parity equations. Tables
 with the same canonical key share a vertex label. Adding back a removed
 translation turns equality of table responses into a Unique Games constraint.
-Acceptance above the desired soundness forces low-rank mass. The fourth-moment
-inequality gives slices on which one output occurs frequently.
-Covering turns these slices into useful advice. One side
-uses its own message to choose an answer list. The other independently
-samples a Fourier frequency from its own table, giving a fixed positive
-probability of agreement.
 
+\paragraph{Detection and decoding.}
+Let $p$ bound the probability that noise changes the intended nonlinear label.
+For a desired soundness $\delta$, choose a rational target $0<\delta_0\le\delta$.
+We reserve half of this target for the intermediate game and the other half
+for removing weights. Two questions drive the soundness analysis.
+
+\paragraph{How much noise can linear observations miss?}
+We require a miss probability of at most $\delta_0/4$. A one-step bound on rank loss along a random path to a noisy leaf gives a sufficient rank of order $p^{-3}\log(1/\delta_0)$. The estimate also holds for one fixed orientation per field line (Appendix~\ref{app:rank}).
+
+Moshkovitz~\cite{moshkovitz} describes the construction as a rounded Hadamard code with a noise test.
+For a generic space of folded rank $r$, her Lemma~7.2(2) bounds the probability of losing one rank by $O(r/|F|^2)$ over a field $F$ and rules out larger losses.\nocite{fortnow-claude}
+Elboim~\cite{elboim} chooses the output dimension divisible by three to avoid
+enlargement. Remark R17~\cite{r17} handles the remaining dimensions by padding. R17 gives a sufficient rank
+$\lceil1.5p^{-3}\rceil+1$ at detection $1/8$ for sufficiently large
+output dimensions, and the necessary bound $1/(4p)$ for a guarantee
+uniform in the output dimension.
+
+\paragraph{What information do the decoders need?}
+With miss probability at most $\delta_0/4$, acceptance of at least $\delta_0/2$ forces Fourier mass
+on low ranks. Elboim~\cite{elboim} gives a direct covering argument and a private
+Fourier decoder related to our transfer and decoding steps.
+We apply the Ellis--Kindler--Lifshitz fourth-moment bound directly to the
+classes left uncovered by Elboim's argument. This gives slices on which one
+output occurs frequently. Covering turns these slices into useful advice. With probability at least $\delta_0/8$, a sampled table lies in a useful row fiber
+(Lemma~\ref{snd:cover}). We bound the total number of row and column conditions together. Each decoder uses only its own message. One chooses an answer list.
+The other independently samples a Fourier frequency from its own table,
+giving a fixed positive probability of agreement. The projected column constraints enter the agreement proof without being sent to the other decoder (Lemmas~\ref{snd:transfer}
+and~\ref{snd:fourier-decode}).
+
+The covering and advice arguments build on
+Dinur--Khot--Kindler--Minzer--Safra \cite{dkkms}, Khot--Safra \cite{ks},
+and Khot--Minzer--Safra \cite{kmsadvice}. Constant-output extraction is
+already present in Barak--Kothari--Steurer \cite{bks}.
+
+\paragraph{Completing the reduction.}
 Projection replaces a small fraction of equations by variable questions.
 Among them, a growing number have zero advice slope. On these \emph{clean}
 coordinates, each side can reconstruct its message from its own questions,
 and the question pairs have the ordinary equation--variable product law.
 Parallel repetition makes agreement tend to zero, contradicting the
-decoding lower bound. Conditional on the perturbation and a coset,
+decoding lower bound. It remains to convert the resulting weighted game into a simple unweighted bipartite game. Conditional on the perturbation and a coset,
 the two tested tables are independent and identically distributed.
 This gives a bipartite game of the same value. Disjoint graphs between
 copies of its vertices remove weights and parallel constraints.
 
-The main text states the established inputs and the latent interface, then
-defines the verifier and proves soundness and the unweighted reduction.
-Appendices contain the complete latent construction and rank analysis,
-the implementation details, and the Max-Cut composition.
+\paragraph{Guide to the proof.}
+Sections~2--3 introduce notation and inputs. Sections~4--5 describe the latent gadget and verifier.
+Sections~6--7 prove soundness via local decoding and clean coordinates.
+Section~8 completes the unweighted reduction and Section~9 derives the MaxCut consequence.
+Section~10 discusses open questions and finite checks.
+Appendices~A--B give the latent construction and rank analysis.
+Appendix~C details parameters and encoding, Appendix~D proves the MaxCut composition,
+and Appendix~E compares our analysis with OpenAI's and version~1.0.
+
+Numbering in citations to OpenAI follows the original 58-page manuscript~\cite{openai}
+(release commit and checksum in the bibliography). An earlier AI-generated account
+for Lance Fortnow~\cite{fortnow-claude} gives an overview and detailed gadget calculations.
 
 \section{Conventions and elementary identities}\label{sec:preliminaries}
 
@@ -236,7 +237,7 @@ $r_s,\ell$ & Low-rank cutoff $\rho-1$ and bits per label.\\
 $\alpha,\gamma$ & Slice density threshold and decoded agreement bound.\\
 $k,\beta,\xi$ & Tuple length, projection probability and parity gap error.\\
 $R,s$ & Rank tracked in Appendix~\ref{app:rank} and tree height.\\
-$\rho_{\rm cut},\gamma_{\rm cut}$ & Noise correlation and game value bound for Max-Cut.\\
+$\rho_{\rm cut},\gamma_{\rm cut}$ & Noise correlation and game value bound for MaxCut.\\
 \hline
 \end{tabular}
 \end{center}

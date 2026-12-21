@@ -1,4 +1,4 @@
-\section{Max-Cut composition and graph normalization}\label{app:maxcut}
+\section{MaxCut composition and graph normalization}\label{app:maxcut}
 
 This consequence uses the established Khot--Kindler--Mossel--O'Donnell
 reduction \cite{kkmo}, whose analytic input is the Majority Is Stablest
@@ -97,7 +97,7 @@ one to a simple unweighted graph $J$ and an integer $Q>0$ satisfying
 \end{lemma}
 \begin{proof}
 Choose rational $0<\tau'<\min\{\tau,1\}$. Delete all loops without
-renormalizing. An edge of Max-Cut is a permutation constraint on
+renormalizing. An edge of MaxCut is a permutation constraint on
 two labels requiring one to be the complement of the other.
 Apply the construction in Appendix~\ref{app:rounding} with
 error $\tau'$ and a null outcome for the missing mass. The clouds
@@ -137,10 +137,11 @@ composition has polynomial running time.
 Goemans and Williamson's semidefinite-programming algorithm achieves
 the matching approximation threshold, up to arbitrarily small numerical
 error \cite{gw}.
-The UGC-to-Max-Cut implication and the threshold are due to KKMO.
+The UGC-to-MaxCut implication and the threshold are due to KKMO.
 Theorem~\ref{full:main} supplies their Unique Games premise.
 OpenAI also gives a separate direct proof \cite{openai-maxcut}, beginning
 from affine 2-to-1 games. Its hidden zero-coordinate decoder shares the
-locality principle used here, but its Max-Cut theorem is not an input to
-the Unique Games proof. We assert no converse implication from optimal
-Max-Cut hardness to Unique Games hardness.
+locality principle used here, but its MaxCut theorem is not an input to
+the Unique Games proof. See also~\cite[\S8.3]{hadfield-maxcut} for a related local decoding argument in the direct proof.
+We assert no converse implication from optimal
+MaxCut hardness to Unique Games hardness.

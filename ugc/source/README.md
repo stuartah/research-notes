@@ -2,9 +2,9 @@
 
 Stuart Hadfield · USRA Research Institute for Advanced Computer Science
 
-Version 1.1 · 17 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
+Version 1.1 · 21 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
 
-This unrefereed, AI-assisted note explains OpenAI’s latent-noise proof. It gives explicit sufficient parameters for detection, derives the label length from direct soundness, and describes how to obtain simple unweighted games and the Max-Cut consequence. See Section 1 for sources and scope.
+This unrefereed, AI-assisted note explains OpenAI’s latent-noise proof. It gives explicit sufficient parameters for detection, derives the label length from direct soundness, and describes how to obtain simple unweighted games and the MaxCut consequence. See Section 1 for sources and scope.
 
 ## Build
 

@@ -97,7 +97,8 @@ of the targets gives
  r_s=O\big(\varepsilon^{-3}\log(1/\delta)\big),\qquad
  \ell=O\big(\varepsilon^{-6}\log^2(1/\delta)\big).
 \]
-Indeed Theorem~\ref{thm:quantitative-latent} bounds the search in
-\eqref{full:eq-repeat-select}, and $\ell=O(r_s^2)$.
+Indeed $p=\Theta(\varepsilon)$, so Theorem~\ref{thm:quantitative-latent} gives the first bound.
+Since $2^{-r_s}<\delta_0/2$, the logarithmic term in
+\eqref{full:eq-inverse-select} is $O(r_s)$, leaving $\ell=O(r_s^2)$.
 This bounds the number of bits in a label. The degree of the
 polynomial-time reduction may still be very large.
