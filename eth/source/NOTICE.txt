@@ -1,5 +1,5 @@
 On the spectral refutation of the Exponential Time Hypothesis
-Stuart Hadfield, 17 December 2026, version 1.1.
+Stuart Hadfield, 21 December 2026, version 1.1.
 
 This exposition reconstructs and modifies the spectral argument in
 OpenAI, The Exponential Time Hypothesis is False (October 17, revised

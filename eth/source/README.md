@@ -2,7 +2,7 @@
 
 Stuart Hadfield · USRA Research Institute for Advanced Computer Science
 
-Version 1.1 · 17 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
+Version 1.1 · 21 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
 
 Section 2 defines the shared-query model. Section 3 recovers both Boolean and integer coordinates. Section 5 compares the rates. Appendix A supplies the original spectral framework and Appendix B optimizes its range estimate. Appendices C and D analyze the rank and placement estimates. Appendix E inventories the checks.
 

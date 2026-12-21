@@ -1,5 +1,11 @@
 # Revision history
 
+## 1.1 — 21 December 2026
+
+- Revised the Overview and Section 1 to distinguish the decision theorem from the refinements to sparse counting.
+- Clarified the restricted interpolation lower bound and the comparison with tensor contraction.
+- Clarified the verification statement, interval parameters and diagonal cancellation.
+
 ## 1.1 — 17 December 2026
 
 - Set the Overview and Appendix E in normal body type and improved spacing between groups of checks.

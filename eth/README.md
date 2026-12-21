@@ -2,7 +2,7 @@
 
 Stuart Hadfield
 
-Version 1.1 · 17 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
+Version 1.1 · 21 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
 
 **[Read the PDF](https://github.com/stuartah/research-notes/blob/main/eth/ETH_Research_Note.pdf)** · [Download PDF](https://github.com/stuartah/research-notes/blob/main/eth/ETH_Research_Note.pdf?raw=1) · [Download source](https://github.com/stuartah/research-notes/blob/main/eth/ETH_Research_Note_Source.zip?raw=1)
 
@@ -16,7 +16,7 @@ The spectral approach to counting satisfying assignments splits variables into g
 - **Local information.** Counting only what a target group lacks gives simultaneous factor-two bounds on full-array ranks in the swap-orbit model.
 - **Clause placement.** A spanning forest guides the placement of variables and clauses. Handling high-degree and overflow bits separately gives deterministic bounds on group sizes and array loads.
 
-Section 5 and Appendices C and D give the interval construction and a matching worst-case bound for the full-array estimate, even when placement depends on the formula. This bound applies to the cost model studied here. Other counting algorithms may avoid those costs, and the case of arbitrary polynomial rows remains open.
+For the padded intervals and cuts in Section 5 and Appendices C and D, the note gives a matching lower bound on interpolation cost in a restricted model of shared linear queries over the rationals. The structure of SAT clause products may permit faster recovery.
 
 OpenAI’s Appendix D gives a stronger asymptotic result at fixed density. Section 1 discusses Kominers’s two-group splitting, Subbarao’s one-subset identity and grouped implementation, and Ding’s reconstruction and iterator bounds.
 
