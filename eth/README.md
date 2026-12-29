@@ -4,7 +4,7 @@ Stuart Hadfield
 
 Version 1.1 · 21 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
 
-**[Read the PDF](https://github.com/stuartah/research-notes/blob/main/eth/ETH_Research_Note.pdf)** · [Download PDF](https://github.com/stuartah/research-notes/blob/main/eth/ETH_Research_Note.pdf?raw=1) · [Download source](https://github.com/stuartah/research-notes/blob/main/eth/ETH_Research_Note_Source.zip?raw=1)
+**[Read the PDF](https://github.com/stuartah/research-notes/blob/main/eth/ETH_Research_Note.pdf)** · [Download PDF](https://github.com/stuartah/research-notes/blob/main/eth/ETH_Research_Note.pdf?raw=1) · [Download source](https://github.com/stuartah/research-notes/blob/main/eth/ETH_Research_Note_Source.zip?raw=1) · [Hexagon 2612.06182v1](https://hexagonmath.org/2612.06182v1)
 
 ## Overview
 
