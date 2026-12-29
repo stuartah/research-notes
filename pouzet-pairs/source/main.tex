@@ -9,8 +9,8 @@
 \newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
 \setlength{\emergencystretch}{1em}
 \raggedbottom
-\setlength{\textwidth}{376pt}
-\setlength{\textheight}{624pt}
+\setlength{\textwidth}{392pt}
+\setlength{\textheight}{636pt}
 \calclayout
 \addtolength{\footskip}{8pt}
 
@@ -34,11 +34,11 @@ We answer Cameron's 2008 question about Pouzet's bounds for pairs. Let $P,Q$ be 
 \enlargethispage{6pt}
 
 \section{How many points suffice?}\label{sec:problem}
-Think of the points of a set $V$ as vertices. Let $P,Q$ be nonzero functions on unordered pairs of distinct points, with values in a field $K$. Draw an edge if either value is nonzero. Suppose that for every four-point set $S\subseteq V$,
+Think of the points of a set $V$ as vertices. Let $P,Q$ be nonzero functions on unordered pairs of distinct points, with values in a field $K$. Draw an edge if either value is nonzero. This gives the \emph{support graph}. Suppose that for every four-point~set~$S\subseteq V$,
 \begin{equation}\label{conv}
              (PQ)(S)=\sum_{\substack{T\subset S\\ |T|=2}}P(T)\,Q(S\setminus T)=0.
 \end{equation}
-In a star every term vanishes, since all edges meet the center. One vertex covers even an infinite star. How many suffice when nonzero terms can cancel? A \emph{transversal} (vertex cover) meets every edge. Let $\tau_K(2,2)$ be the least uniform bound on the minimum cover size, or $\infty$ if none exists.
+In a star every term vanishes, since all edges meet the center. One vertex covers even an infinite star. How many suffice when nonzero terms can cancel? A \emph{transversal} (vertex cover) is a set of vertices meeting every edge. Let $\tau_K(2,2)$ be the least uniform bound on the minimum cover size, or $\infty$ if none exists.
 
 In characteristic zero Pouzet \cite[Section~1.3.1]{p} left a gap between seven and a $5^{30}$-color Ramsey bound. Cameron \cite[``Ramsey numbers,'' PDF p.~63]{cam} asked whether it could be narrowed. The answer is seven over $\mathbb R$ and eight over $\mathbb C$.
 
@@ -59,12 +59,12 @@ In the finite cases, eight vertices are needed exactly for two disjoint five-cli
 
 In an orbit algebra the functions are invariant under a permutation group. For instance, if $P,Q$ on pairs of integers are invariant under translations, any edge can be translated off any finite set. In characteristic zero any finite bound therefore rules out \eqref{conv} for such functions. Pouzet used this principle to prove Cameron's orbit algebra conjecture \cite[Sections~1.1--1.3]{p}.
 
-For functions on $p$-sets and $q$-sets, sum over the $p$-subsets of each $(p+q)$-set in \eqref{conv}. Let $\tau(p,q)$ be the least uniform bound in characteristic zero on the number of points needed to meet every set in either support. Pouzet \cite[Theorems~1.3, 3.4 and Lemma~4.1]{p} proved finiteness and the lower bound $(p+1)(q+1)-2$ for $p,q\ge1$, sharp for $p=1$. For pairs this gives seven, but Theorem~\ref{main} gives $\tau(2,2)=8$. Khrulev \cite[p.~49]{kh} proves finiteness for each instance without a uniform bound.
+An $r$-set is a set of $r$ elements. For nonzero functions $P,Q$ on $p$-sets and $q$-sets, respectively, generalize \eqref{conv} by summing over the $p$-subsets of each $(p+q)$-set. The \emph{support} of a function consists of the sets on which it is nonzero. Let $\tau(p,q)$ be the least uniform bound, over all fields of characteristic zero, on the number of points needed to meet every set in either support. Pouzet \cite[Theorems~1.3, 3.4 and Lemma~4.1]{p} proved finiteness and the lower bound $(p+1)(q+1)-2$ for $p,q\ge1$, sharp for $p=1$. For pairs this gives seven, but Theorem~\ref{main} gives $\tau(2,2)=8$. Khrulev \cite[p.~49]{kh} proves finiteness for each instance without a uniform bound.
 
 In characteristics two and three take both functions identically one. Then \eqref{conv} holds since $6=0$ in $K$, and the complete graph can have any size. Henceforth assume $\ch K\notin\{2,3\}$.
 
 \para{Seven cover vertices.}
-In Pouzet's example \cite[Example~4.4]{p}, scale the first function by $-2$. On each of two disjoint four-sets give the three perfect matchings weights $1,1,-2$ for $P$. Set $Q=1$ across the two sets. All other values are zero. Only a four-set split three to one can contribute to \eqref{conv}, and the three edge weights on any internal triangle sum to zero. The graph is $K_8$, where $K_r$ is the complete graph on $r$ vertices. A minimum cover omits one vertex.
+In Pouzet's example \cite[Example~4.4]{p}, scale the first function by $-2$. On each of two disjoint four-sets give the three perfect matchings (partitions into two pairs) weights $1,1,-2$ for $P$. Set $Q=1$ across the two sets. All other values are zero. Only a four-set split three to one can contribute to \eqref{conv}, and the three edge weights on any internal triangle sum to zero. The graph is $K_8$, where $K_r$ is the complete graph on $r$ vertices. A minimum cover omits one vertex.
 
 \para{Eight cover vertices.}
 With commuting variables satisfying $x_i^2=0$, write $P=\sum_{\{i,j\}\subseteq V}P_{ij}x_ix_j$, where $P_{ij}=P(\{i,j\})$, and similarly for $Q$. Intersecting pairs give zero, so each coefficient of $PQ$ is the finite sum in \eqref{conv}, even for infinite $V$. For a primitive cube root $\omega\in K$ ($\omega^3=1$, $\omega\ne1$), let
@@ -74,12 +74,13 @@ With commuting variables satisfying $x_i^2=0$, write $P=\sum_{\{i,j\}\subseteq V
      &+(x_1x_2+x_3x_4)+\omega(x_1x_3+x_2x_4)+\omega^2(x_1x_4+x_2x_3).
  \end{aligned}
 \end{equation}
-The second line assigns $1,\omega,\omega^2$ to the three perfect matchings on $\{1,2,3,4\}$. In $D^2$ the coefficients involving $x_0$ are $2(1+\omega+\omega^2)$ and the remaining coefficient is $2(1+\omega^2+\omega^4)$. Thus $D^2=0$. For a disjoint copy $E$, take
+The second line assigns $1,\omega,\omega^2$ to the three perfect matchings on $\{1,2,3,4\}$. In $D^2$ the coefficients involving $x_0$ are $2(1+\omega+\omega^2)$ and the remaining coefficient is $2(1+\omega^2+\omega^4)$. Thus $D^2=0$. We call a quadratic $F$ \emph{square-zero} if $F^2=0$. For a disjoint copy $E$, take
 \[
                    P=D+E,\qquad Q=D-E .
 \]
 Then $PQ=D^2-E^2=0$, and each clique needs four cover vertices. We call \eqref{five} and its images under relabeling, nonzero variable scalings and nonzero scalar multiplication \emph{five-point blocks}.
 
+\enlargethispage{13pt}
 \para{Proof idea.}
 Suppose every cover needs at least eight vertices. Discard isolates and label each pair by $a_{ij}=(P_{ij},Q_{ij})$. The \emph{row} at $v$ consists of the $a_{vi}$ for $i\ne v$. Its rank is the dimension of their span.
 
@@ -100,7 +101,7 @@ where $D$ is a five-point block and $E^2=0$. Either $E$ is another five-point bl
 
 Conversely, all these graphs have $\nu^*>4$. Give weight $1/2$ to each edge of a five-cycle in $D$. On the remaining vertices use two disjoint edges of weight one, or another half-weighted five-cycle.
 
-On four vertices, $E^2=0$ says that the three products of weights on opposite edges sum to zero. Since $E$ contains disjoint edges, one product is nonzero and hence so is another. This gives a four-cycle, $K_4$ minus an edge or $K_4$. All occur. For the first two take products $1,-1,0$ and give either both or just one of the edges in the last matching weight zero. For $K_4$ take products $1,1,-2$, for example by assigning $-2$ to just one edge and $1$ to the rest.
+On four vertices, two edges are \emph{opposite} if they are disjoint. The identity $E^2=0$ says that the three products of weights on opposite edges sum to zero. Since $E$ contains disjoint edges, one product is nonzero and hence so is another. This gives a four-cycle, $K_4$ minus an edge or $K_4$. All occur. For the first two take products $1,-1,0$ and give either both or just one of the edges in the last matching weight zero. For $K_4$ take products $1,1,-2$, for example by assigning $-2$ to just one edge and $1$ to the rest.
 
 Together with the two arrangements of five-cliques this gives exactly five graphs up to isolates when $\omega$ exists. Only the disjoint five-cliques need eight vertices. Hence Theorem~\ref{structure} proves Theorem~\ref{main} and gives the sharp bound on $\nu^*$, five when $\omega$ exists and four otherwise. In the latter case a perfect matching in the $K_8$ example gives four.
 
@@ -108,7 +109,7 @@ Together with the two arrangements of five-cliques this gives exactly five graph
 Section~\ref{sec:linear} describes the possible square-zero quadratics. On a first reading, one can defer the proofs in Section~\ref{sec:clique}. All we need from that section is the pairing $h$ defined at the outset and the fact that there is no nine-clique (Lemma~\ref{nine}). In Section~\ref{sec:structure} we use this fact to force a rank-one row (Lemma~\ref{rank}) and then recover the decomposition in Theorem~\ref{structure}.
 
 \section{Linear annihilators and square-zero quadratics}\label{sec:linear}
-We first bound the cover size of the graph of a single quadratic $F$. Its edges are the pairs with nonzero coefficient. The restriction $F|_X$ sets all variables outside $X$ to zero. A \emph{linear annihilator} of $F$ is a linear form $\ell$ with $\ell F=0$. The variables with nonzero coefficient in $\ell$ are its \emph{active} variables. They form its support $\supp\ell$.
+We first bound the cover size of the graph of a single quadratic $F$. Its edges are the pairs with nonzero coefficient. The restriction $F|_X$ sets all variables outside $X$ to zero. We say that $F$ \emph{survives} on $X$ if $F|_X\ne0$. A \emph{linear annihilator} of $F$ is a linear form $\ell$ with $\ell F=0$. The variables with nonzero coefficient in $\ell$ are its \emph{active} variables. They form its support $\supp\ell$.
 
 The injectivity in Lemma~\ref{lin} follows after scaling and restriction from Wilson's diagonal form for inclusion matrices \cite[Theorem~2]{wil}. For the first power in characteristic zero, see also Pouzet \cite[Theorem~3.3]{p}. We give a short proof.
 
@@ -116,13 +117,14 @@ The injectivity in Lemma~\ref{lin} follows after scaling and restriction from Wi
 For $d=1,2$ and $0\le k\le2$, multiplication by the $d$th power of a linear form is injective in degree $k$ if the form has at least $2k+d$ active variables.
 If a nonzero quadratic has a nonzero linear annihilator, its graph has $\tau\le3$ and $\nu^*\le2$.
 \end{lemma}
+\newpage
 \begin{proof}
 For injectivity suppose $\ell^d F=0$ with $F$ homogeneous of degree $k$. We may restrict to a finite set containing enough active variables and the indices of any putative nonzero coefficient of $F$. Scale the active variables to make the linear form $\ell$ their sum and compare coefficients in the other variables. This reduces the degree to at most $k$, so it suffices to treat only active variables. Now $\ell^d F=0$ says the coefficients of $F$ sum to zero on every $(k+d)$-set, since $d!$ is invertible. For $k>0$ subtract two equations differing in one vertex. On the remaining variables the differences of coefficients sum to zero on each $(k-1+d)$-set. Induction from $k=0$ shows that single replacements preserve the coefficients. They all vanish since $\binom{k+d}k$ is invertible.
 
 If $\ell F=0$ with $\ell,F\ne0$ and $F$ quadratic, injectivity gives $|\supp\ell|\le4$. An edge outside $\supp\ell$ would give a nonzero term upon multiplication by any active variable, with no other term to cancel it. If $|\supp\ell|\le2$, this gives a cover of size at most two. Otherwise the coefficient of each outside variable gives a linear form killed by $\ell$, hence zero. All edges then lie on at most four vertices. All but one of these vertices cover the edges, and the total fractional matching weight is at most $4/2$. The weighted $K_4$ in Pouzet's example attains both bounds, with the sum of its variables as annihilator.
 \end{proof}
 
-In particular, if just one of $P,Q$ survives on a set, the induced graph has $\tau\le3$ and $\nu^*\le2$. Indeed, expand the vanishing form in the outside variables. A nonzero coefficient of least outside degree annihilates the surviving restriction by \eqref{conv}. It must be linear since it cannot be a nonzero scalar.
+In particular, if just one of $P,Q$ survives on a set $X$, the induced graph has $\tau\le3$ and $\nu^*\le2$. Indeed, expand the form that vanishes on $X$ in the variables outside $X$. Among monomials in these variables with nonzero coefficient, choose one of least degree. Its coefficient annihilates the surviving restriction by \eqref{conv}. It must be linear since it cannot be a nonzero scalar.
 
 \begin{lemma}\label{sq}
 A nonzero quadratic $F$ with $F^2=0$ is a five-point block or satisfies $\tau\le3$ and $\nu^*\le2$. In the latter case, if it contains two disjoint edges then all edges lie on their four endpoints. A five-point block has no nonzero linear annihilator.
@@ -160,9 +162,9 @@ On the remaining seven positions write $u_i=(U_1)_i$. For positions $i,j$ in dif
 \]
 Call such a pair \emph{unequal}. To eliminate $m$ from the second identity, choose three disjoint unequal pairs. Replace $x_i,x_j$ by $m_j y/d_{ij},-m_i y/d_{ij}$ using a different square-zero variable $y$ for each pair. Set the unused variable to zero. This substitution defines a ring homomorphism since each image has square zero. It kills $m$ and sends $\ell_0$ to the sum of the three new variables. Comparing the coefficient of their product in $\ell_0^2U_1$ gives twice the sum of the three $b_{ij}$, so that sum is zero.
 
-The seven positions have at least three direction classes and at most two classes of size three. Take a triple meeting every class of size three. The other four positions have at most two per class. Group equal directions consecutively and pair opposite positions. Fix these two unequal pairs and vary the third within the triple. By the zero-sum identity all unequal pairs in the triple have the same $b_{ij}$.
+The seven positions have at least three direction classes and at most two classes of size three. Take a triple meeting every class of size three. The other four positions have at most two per class. Space them evenly around a circle with equal directions consecutive and pair diametrically opposite positions. Fix these two unequal pairs and vary the third within the triple. By the zero-sum identity all unequal pairs in the triple have the same $b_{ij}$.
 
-Take representatives $i,j$ of the two largest classes. Every triple containing both qualifies. Fix $k$ in a third class. Then $b_{ij}=b_{ik}=b_{jk}$. Changing $i$ leaves $b_{jk}$ fixed, and changing $j$ leaves $b_{ik}$ fixed. Thus all representative pairs have a common value. Allowing any third position extends this value to all unequal pairs touching either class.
+Take representatives $i,j$ of the two largest classes. Every triple containing both qualifies. Fix $k$ in a third class. Then $b_{ij}=b_{ik}=b_{jk}$. Changing $i$ leaves $b_{jk}$ fixed, and changing $j$ leaves $b_{ik}$ fixed. Thus all representative pairs have a common value. Allowing any third position extends this value to all unequal pairs touching either~class.
 
 \newpage
 If an unequal pair lies outside both largest classes, at most one class has size three. Adjoin a representative of the largest class to get a qualifying triple and the same value again. Dropping any position leaves six, which can be paired by taking opposite positions as above. Three times the common value is zero, so it vanishes.
@@ -177,15 +179,15 @@ The graph contains no nine-clique.
 Restrict to a putative nine-clique. Both forms survive by Section~\ref{sec:linear} since the clique needs eight vertices in a cover. Fix a center as above.
 
 \para{Five or more in a direction.}
-Scale five corresponding variables so their vectors equal a common vector $a$. On these five vertices the edge pairings with $a$ sum to zero on each triangle. Lemma~\ref{lin} makes all these pairings zero. If $h(a,a)=2a_1a_2=0$, then $a^\perp=Ka$ is a coordinate axis. Only one form survives on a six-clique, impossible by Section~\ref{sec:linear}.
+Scale five corresponding variables so their vectors equal a common vector $a$. On these five vertices the edge pairings with $a$ sum to zero on each triangle. Lemma~\ref{lin} makes all these pairings zero. If $h(a,a)=2a_1a_2=0$, then $a^\perp=Ka=\operatorname{span}_K\{a\}$ is a coordinate axis. Only one form survives on a six-clique, impossible by Section~\ref{sec:linear}.
 
-Otherwise the internal edge vectors are $d_{ij}b$, where $b$ spans $a^\perp$ and $h(b,b)\ne0$. Thus \eqref{conv} on these five vertices gives $D^2=0$ for the quadratic $D$ with coefficients $d_{ij}$. Every $d_{ij}$ is nonzero, so the graph of $D$ is $K_5$ and requires four cover vertices. Lemma~\ref{sq} therefore makes $D$ a five-point block. For a vertex $z$ outside the six, the equations on $z$ and three of the five give
+Otherwise the internal edge vectors are $c_{ij}b$, where $b$ spans $a^\perp$ and $h(b,b)\ne0$. Thus \eqref{conv} on these five vertices gives $D^2=0$ for the quadratic $D$ with coefficients $c_{ij}$. Every $c_{ij}$ is nonzero, so the graph of $D$ is $K_5$ and requires four cover vertices. Lemma~\ref{sq} therefore makes $D$ a five-point block. For a vertex $z$ outside the six, the equations on $z$ and three of the five give
 \[
                     D\sum_i h(b,a_{zi})x_i=0 .
 \]
 A five-point block has no nonzero linear annihilator. Hence $a_{zi}=u_i a$ with every $u_i\ne0$. Let $t$ be the pairing of the center--$z$ edge with $b$. On the center, $z$, $i$ and $j$, equation~\eqref{conv} reads
 \[
-            t d_{ij}+h(a,a)(u_i+u_j)=0.
+            t c_{ij}+h(a,a)(u_i+u_j)=0.
 \]
 If $t=0$ then the five nonzero $u_i$ sum to zero in pairs, an impossibility. Thus $D$ is proportional to $(\sum x_i)(\sum u_i x_i)$. Its square can vanish only if the pair products $u_i u_j$ sum to zero on every four-set. Summing gives zero total pair sum, since each pair occurs three times. Subtracting the equation omitting $i$ yields $u_i\sum_{j\ne i}u_j=0$. All five $u_i$ must be equal, contradicting $4u_i\ne0$.
 
@@ -209,7 +211,7 @@ We use the following observation twice. On four variables with sum $s$, a linear
 \para{At most one class of size four.}
 List the position with label $a$ first. Every remaining class has size at most three, so Lemma~\ref{pencil} applies. If $W=0$, two zero coefficients of $H$ would leave a missing edge. Thus $H$ has at least seven active variables, and Lemma~\ref{lin} lets us cancel $H^2$ in \eqref{eq:gram}, giving $Bm^2+2C\ell m+A\ell^2=0$. The incident vectors are pairwise orthogonal. Two span $K^2$, leaving no nonzero vector orthogonal to both.
 
-If $W\ne0$, the first direction occurs four times. Scale these four positions so $\ell=s+\ell_{\rm out}$, with $s$ their sum, and split $H=L+M$ into the same two groups. Put $T=A\ell_{\rm out}+Cm$, nonzero since the four outside directions do not all coincide. Terms of degrees four and three in the first group in \eqref{eq:gram} give
+If $W\ne0$, the first direction occurs four times. Scale these four variables so that $\ell=s+\ell_{\rm out}$, where $s$ is their sum and $\ell_{\rm out}$ uses the other four variables. Write $H=L+M$ with $L$ on the first group and $M$ on the second. Put $T=A\ell_{\rm out}+Cm$, nonzero since the four outside directions do not all coincide. Terms of degrees four and three in the first group in \eqref{eq:gram} give
 \[
         A s^2L^2=0,\qquad A s^2LM+sL^2T=0.
 \]
@@ -266,11 +268,12 @@ Under these assumptions the rows cannot all have rank two.
 \begin{proof}
 Suppose all rows have rank two. By \eqref{conv} the label between two nonneighbors of $v$ is orthogonal to the entire row at $v$, hence zero. Thus nonadjacency, including equality, is an equivalence relation. The graph is complete multipartite, with these classes as parts. Lemma~\ref{nine} permits at most eight parts, so some part contains two vertices.
 
-Fix any part $X$ with $|X|\ge2$ and put $Y=V\setminus X$. Since $Y$ covers, $|Y|\ge5$. Write $a_i,b_i$ for the labels to $i\in Y$ from two distinct vertices of $X$. All are nonzero, and \eqref{conv} on these two vertices and $i,j$ gives
+\newpage
+Fix any part $X$ with $|X|\ge2$ and put $Y=V\setminus X$. Since $Y$ covers, $|Y|\ge5$. Write $\mathbf a=(a_i)_{i\in Y}$ and $\mathbf b=(b_i)_{i\in Y}$ for the rows of two distinct vertices of $X$ restricted to $Y$. All entries are nonzero, and \eqref{conv} on these two vertices and $i,j$ gives
 \begin{equation}\label{row}
                  h(a_i,b_j)+h(a_j,b_i)=0\qquad (i\ne j).
 \end{equation}
-To compare the two rows, we separate the case where all the diagonal pairings $h(a_i,b_i)$ vanish. We claim that either all but at most two entries of $a$ have the same direction or
+To compare the two rows, we separate the case where all the diagonal pairings $h(a_i,b_i)$ vanish. We claim that either all but at most two entries of $\mathbf a$ have the same direction or
 \[
                 b_i=c\,S a_i \quad(i\in Y),\qquad S(u,v)=(u,-v)
 \]
@@ -278,7 +281,7 @@ for a single $c\ne0$. Indeed, let $\sum_i u_i a_i=\sum_i w_i a_i=0$ be two finit
 \[
               0=2\sum_i u_iw_i h(a_i,b_i).
 \]
-If $h(a_i,b_i)\ne0$, the remaining entries of $a$ cannot contain two disjoint independent pairs. Otherwise express $a_i$ using each pair, giving two dependencies whose supports meet only at $i$. Among at least four entries without two such pairs, all but at most one lie on a line. To see this, two copies of any repeated direction could be paired with two outsiders, and if no direction repeats any four entries work. This proves the first alternative. If all diagonal pairings vanish, then $b_i=c_i S a_i$ since $S a_i$ spans $a_i^\perp$. Equation~\eqref{row} gives $c_i=c_j$ for different directions. Since the row has rank two, we can compare two entries in the same direction with a third in another direction.
+If $h(a_i,b_i)\ne0$, the remaining entries of $\mathbf a$ cannot contain two disjoint pairs of linearly independent vectors. Otherwise express $a_i$ using each pair, giving two dependencies whose supports meet only at $i$. Among at least four entries without two such pairs, all but at most one lie on a line. To see this, two copies of any repeated direction could be paired with two outsiders, and if no direction repeats any four entries work. This proves the first alternative. If all diagonal pairings vanish, then $b_i=c_i S a_i$ since $S a_i$ spans $a_i^\perp$. Equation~\eqref{row} gives $c_i=c_j$ for different directions. Since the row has rank two, we can compare two entries in the same direction with a third in another direction.
 
 \para{No part has three vertices.}
 Suppose there are three rows in $X$. If the first row has a common direction at three positions, normalize its entries there to a vector $a$. Equation~\eqref{row} forces the other rows there into $a^\perp$, since their pairings with $a$ sum to zero in pairs. Comparing those two rows forces $a^\perp=Ka$. Indeed, otherwise the ratios of their coefficients on that line would sum to zero in pairs, impossible for three nonzero scalars.
@@ -323,7 +326,7 @@ For $d\le2$ only $G$ survives on $Y$ and its restriction has square zero. Lemma~
 \]
 for a linear form $k$ on all of $Y$. Indeed $\ell H_0=0$ gives $\ell_1 H_{2j}+\ell_2 H_{1j}=0$ for every $j\in Y$. Comparing coefficients of $x_1x_2$ in $G^2=H^2$ gives $\alpha D=-\ell_1\ell_2 k^2$. If $\alpha\ne0$, all five coefficients of $k$ on $B$ are nonzero since $D$ contains every pair in $B$. Squaring the identity gives $k^4=0$ since $D^2=0$. Yet on any four of these variables the coefficient in $k^4$ is $4!$ times the product of their four nonzero coefficients in $k$, and $4!\ne0$. Thus $\alpha=0$, so $G=D$ and $H^2=G^2=0$.
 
-To recover the graph, observe that the two square-zero forms have the same union graph as $P,Q$. If $\tau\ge8$, Lemma~\ref{sq} requires two five-point blocks, necessarily disjoint since their covers could otherwise share a vertex. If a fractional matching has weight greater than four, assign each positive edge to a supporting form. One form receives weight greater than two and is a five-point block. The other receives weight greater than $4-5/2=3/2$, so contains two disjoint edges, since a pairwise intersecting graph is a star or a triangle. Lemma~\ref{sq} gives the claimed alternatives, as at least nine vertices are needed. Interchanging $H,G$ merely changes the sign of $\lambda$.
+To recover the graph, observe that the two square-zero forms have the same union graph as $P,Q$. If $\tau\ge8$, Lemma~\ref{sq} requires two five-point blocks, necessarily disjoint since their covers could otherwise share a vertex. If a fractional matching has weight greater than four, assign each edge of positive fractional matching weight to one of the forms containing it. One form receives weight greater than two and is a five-point block. The other receives weight greater than $4-5/2=3/2$, so contains two disjoint edges, since a pairwise intersecting graph is a star or a triangle. Lemma~\ref{sq} gives the claimed alternatives, as at least nine vertices are needed. Interchanging $H,G$ merely changes the sign of $\lambda$.
 \end{proof}
 
 \par\medskip\noindent\textbf{Pairs and triples.}\enspace
