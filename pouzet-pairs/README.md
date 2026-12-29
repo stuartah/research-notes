@@ -12,7 +12,7 @@ We answer Cameron’s 2008 question about how many points suffice to meet every 
 
 The note determines the bound over every field. In characteristic zero, the only graph requiring eight vertices is a pair of disjoint five-cliques, up to isolated vertices. The final example shows that pairs and triples can require eleven points.
 
-[Pouzet’s paper](https://www.numdam.org/item/10.1051/ita:2007054.pdf) · [Cameron’s 2008 question](https://webspace.maths.qmul.ac.uk/p.j.cameron/slides/beamer/ineqt.pdf#page=63)
+[Pouzet’s paper](https://www.numdam.org/item/10.1051/ita:2007054.pdf) · [Cameron’s 2008 question](https://webspace.maths.qmul.ac.uk/p.j.cameron/slides/beamer/ineqt.pdf#page=63) · [Archived slides, p. 63](https://web.archive.org/web/20230530021631if_/https://webspace.maths.qmul.ac.uk/p.j.cameron/slides/beamer/ineqt.pdf#page=63)
 
 ## Build and checks
 
