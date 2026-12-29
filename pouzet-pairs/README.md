@@ -29,6 +29,6 @@ The [check instructions](source/source/README.md) describe three optional Python
 
 ## Provenance
 
-This note was generated with OpenAI ChatGPT through highly interactive, author-directed development and review of the proofs. AI-assisted checks are not independent peer review or formal verification.
+This note was generated with OpenAI ChatGPT through highly interactive, author-directed development and review. AI-assisted checks are not independent peer review or formal verification.
 
 [Version history](CHANGELOG.md) · [All research notes](../) · [Contact](mailto:shadfield@usra.edu)
