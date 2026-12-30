@@ -1,0 +1,53 @@
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[x=8.25mm,y=6mm,font=\small,line join=round,line cap=round,
+ run/.style={draw=MidnightBlue,line width=1.2pt},
+ pair/.style={draw=BurntOrange!76!black,line width=1.2pt},
+ dot/.style={circle,fill=black,inner sep=1.15pt},
+ edge/.style={draw=black!45,dashed}]
+ \begin{scope}[xshift=-7.2cm,x=5.45mm]
+ \node at (4.5,2.73) {Exposing the pins};
+ \foreach \i in {0,...,4}{
+    \pgfmathtruncatemacro{\leftno}{4-\i}
+    \pgfmathtruncatemacro{\low}{9-\i}
+    \pgfmathsetmacro{\h}{2.03-.33*\i}
+    \draw[run,rounded corners=1.6mm] (\i,-1.96)--(\i,\h)--(9-\i,\h)--(9-\i,-.04);
+    \draw[pair] (5+\i,-1.49)--(5+\i,-1.96);
+    \node[dot] at (\i,-1.96){};
+    \node[dot] at (5+\i,-1.96){};
+    \node at (\i,-2.55){\leftno};
+    \node at (5+\i,-2.55){\low};
+    \node[font=\footnotesize,anchor=north,inner sep=1.7pt] at (5+\i,-.04){\i};
+ }
+ \draw[black!60,rounded corners=.4mm] (4.5,-.04) rectangle (9.5,-1.49);
+ \node at (7,-1.14){switch};
+ \end{scope}
+
+ \begin{scope}[xshift=2mm,x=7mm]
+ \node at (2.5,2.73) {The join \(J\)};
+ \draw[edge] (-.42,-1.96) rectangle (5.42,1.96);
+ \draw[pair,rounded corners=2mm] (0,1.96)--(0,1.12)--(1,1.12)--(1,1.96)
+ (4,1.96)--(4,1.12)--(5,1.12)--(5,1.96)
+ (0,-1.96)--(0,-.38)--(3,-.38)--(3,-1.96)
+ (1,-1.96)--(1,-1.14)--(2,-1.14)--(2,-1.96);
+ \draw[run,rounded corners=2mm] (2,1.96)--(2,.43)--(4,.43)--(4,-1.96)
+ (3,1.96)--(3,.92)--(5,.92)--(5,-1.96);
+ \foreach \x in {0,...,5}{\node[dot] at (\x,1.96) {};
+   \node[dot] at (\x,-1.96) {};\node at (\x,-2.55) {\x};}
+ \end{scope}
+ \begin{scope}[xshift=5.18cm,x=7mm]
+ \node at (2.5,2.73) {Joining two ends};
+ \draw[edge] (-.42,-1.96) rectangle (5.42,1.3);
+ \draw[run,rounded corners=1.9mm] (0,2)--(0,-.12)--(3,-.12)--(3,1.96)--(2,1.96)--(2,.56)--(1,.56)--(1,2);
+ \draw[pair,rounded corners=1.9mm] (0,-1.96)--(0,-1.2)--(1,-1.2)--(1,-1.96)
+ (4,-1.96)--(4,-1.2)--(5,-1.2)--(5,-1.96)
+ (2,-1.96)--(2,-.34)--(4,-.34)--(4,1.96)--(5,1.96)--(5,-.72)--(3,-.72)--(3,-1.96);
+ \foreach \x in {0,...,5}{\node[dot] at (\x,1.3) {};
+   \node[dot] at (\x,-1.96) {};\node at (\x,-2.55) {\x};}
+ \end{scope}
+\end{tikzpicture}
+\end{document}

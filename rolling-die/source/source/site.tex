@@ -1,0 +1,50 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[x=4.75mm,y=4.75mm,font=\small,line cap=round,line join=round,
+  arc/.style={draw=MidnightBlue,line width=.92pt},
+  cut/.style={draw=BurntOrange!87!black,line width=1.48pt},
+  terminal/.style={circle,fill=black,inner sep=1.13pt}]
+\draw[black!42] (0,0) rectangle (7.6,7.6);
+\draw[draw=MidnightBlue!62,fill=MidnightBlue!5] (1.6,1.6) rectangle (6,6);
+\node[font=\footnotesize] at (3.72,3.80) {Switch};
+\draw[arc] (.95,7.6)--(2.32,6) (2.85,7.6)--(3.86,6)
+(4.75,7.6) .. controls (4.75,6.20) and (6.65,6.20) .. (6.65,7.6);
+\foreach \x/\p in {2.32/4,3.86/5}{
+ \node[terminal] at (\x,6){};
+ \node[below,inner sep=2.7pt] at (\x,6){\p};}
+\foreach \i in {0,...,3}{
+ \pgfmathsetmacro{\a}{.95+1.9*\i}
+ \pgfmathsetmacro{\b}{2.17+.94*\i}
+ \pgfmathtruncatemacro{\s}{3-\i}
+ \pgfmathtruncatemacro{\e}{6+\i}
+ \ifnum\i=0 \draw[cut] (\a,0)--(\b,1.6);
+ \else \draw[arc] (\a,0)--(\b,1.6);\fi
+ \draw[arc] (7.6,7.6-\a)--(6,7.6-\b);
+ \node[above,inner sep=2.7pt] at (\b,1.6){\s};
+ \node[left,inner sep=2.7pt] at (6,7.6-\b){\e};
+ \node[terminal] at (\b,1.6){};
+ \node[terminal] at (6,7.6-\b){};
+ \node[terminal] at (\a,7.6){};
+ \node[terminal] at (\a,0){};
+ \node[terminal] at (7.6,7.6-\a){};
+ \node[above,inner sep=2.3pt] at (\a,7.6){\(n_{\i}\)};
+ \node[below,inner sep=2.3pt] at (\a,0){\(d_{\i}\)};
+ \node[right,inner sep=2.2pt] at (7.6,7.6-\a){\(e_{\i}\)};
+}
+\begin{scope}[shift={(10.4,1.75)}]
+ \fill[MidnightBlue!6,rounded corners=1mm] (11.58,-1.15) rectangle (21.4,.23);
+ \draw[black!32] (-.23,0)--(21.23,0);
+ \foreach \i/\j/\h in {0/21/6,1/20/5.42,2/3/.65,4/19/4.84,5/18/4.26,6/17/3.68,7/16/3.1,8/15/2.52,9/14/1.94,10/13/1.36}
+   {\draw[arc,rounded corners=1.95mm] (\i,0)--(\i,\h)--(\j,\h)--(\j,0);}
+ \draw[cut,rounded corners=1.8mm] (11,0)--(11,.78)--(12,.78)--(12,0);
+ \foreach \label [count=\i from 0] in {n_0,n_1,n_2,n_3,e_0,e_1,e_2,e_3,d_3,d_2,d_1,d_0,3,2,1,0,9,8,7,6,5,4}{
+    \node[terminal] at (\i,0){}; \node at (\i,-.58){\(\label\)};}
+ \node[font=\small] at (5.5,-1.86){Site boundary};
+ \node[font=\small] at (16.5,-1.86){Switch pins};
+\end{scope}
+\end{tikzpicture}
+\end{document}

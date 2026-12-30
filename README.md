@@ -10,6 +10,7 @@ My original research papers and preprints are listed under [Publications](https:
 
 | Note | Read | Version |
 | --- | --- | --- |
+| [A second route for a rolling die](rolling-die/) | [PDF](rolling-die/Rolling_Die_Research_Note.pdf) · [Source ZIP](rolling-die/Rolling_Die_Research_Note_Source.zip) | 1.0 |
 | [Pouzet’s transversal problem for pairs](pouzet-pairs/) | [PDF](pouzet-pairs/Pouzet_Pairs_Research_Note.pdf) · [Source ZIP](pouzet-pairs/Pouzet_Pairs_Research_Note_Source.zip) · [Hexagon 2612.10967v1](https://hexagonmath.org/2612.10967v1) | 1.0 |
 
 ## Exposition and proof variants

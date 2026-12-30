@@ -1,0 +1,27 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[x=4.5mm,y=-4.5mm,line cap=round,line join=round,
+    run/.style={line width=1.16pt,draw=MidnightBlue},
+    alt/.style={line width=1.16pt,draw=BurntOrange!85!black}]
+\foreach \t in {0,1}{
+ \begin{scope}[xshift=\t*23mm]
+  \draw[black!38,line width=.57pt] (0,0)--(3,0)--(3,3)--(0,3)--cycle (0,1)--(3,1) (1,0)--(1,1) (2,0)--(2,1);
+  \draw[run] (3,1)--(3,3)--(0,3)--(0,1) (2,0)--(1,0) (1,1)--(2,1);
+  \ifnum\t=0
+    \draw[alt] (3,0)--(3,1) (0,1)--(1,1) (2,1)--(2,0) (1,0)--(0,0);
+  \else
+    \draw[alt] (3,0)--(2,0) (1,0)--(1,1) (2,1)--(3,1) (0,1)--(0,0);
+  \fi
+  \foreach \j in {0,...,3}{\foreach \i in {0,3}{\fill (\i,\j) circle[radius=1.3pt];}}
+  \foreach \j in {0,1}{\foreach \i in {1,2}{\fill (\i,\j) circle[radius=1.3pt];}}
+  \foreach \i in {0,3}{\draw[fill=white,line width=.82pt] (\i,0) circle[radius=2.45pt];}
+  \foreach \j in {0,3}{\fill[MidnightBlue] (1.25,\j)--(1.67,\j-.17)--(1.67,\j+.17)--cycle;}
+  \fill[MidnightBlue] (1.75,1)--(1.33,.83)--(1.33,1.17)--cycle;
+ \end{scope}
+}
+\end{tikzpicture}
+\end{document}

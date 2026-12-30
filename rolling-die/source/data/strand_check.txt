@@ -1,0 +1,14 @@
+Four-core matchings, 40 changed edges, fixed diagrams and the six-lane compiler passed.
+Hamiltonian settings 132
+compiled settings 624
+no switch 44
+preprocessed switches 76
+source settings 948
+split instances 288
+switch instances 168
+Synthetic connected planar examples with self-loops and parallel edges
+diagrams 50
+max sequential operations 17089
+max width 72
+settings 620
+Two-solution cube subdivision tested at all 20 cuts {'split instances': 20, 'switch instances': 20, 'preprocessed switches': 0, 'no switch': 0, 'compiled settings': 320, 'source settings': 320, 'Hamiltonian settings': 40}

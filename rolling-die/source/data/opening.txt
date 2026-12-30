@@ -1,0 +1,3 @@
+end pose (6, 3, 2) turns 17 rows [1, 4, 4, 2, 2, 4] columns [2, 2, 1, 4, 4, 4]
+end pose (6, 4, 5) turns 17 rows [1, 4, 4, 2, 2, 4] columns [2, 2, 1, 4, 4, 4]
+Only the final poses differ. Symmetric difference 6

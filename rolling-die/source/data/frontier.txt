@@ -1,0 +1,6 @@
+J guards 0 0 counts by number of interior cycles [(0, 1), (1, 1)]
+J guards 0 1 counts by number of interior cycles [(0, 1), (1, 1)]
+J guards 1 0 counts by number of interior cycles [(0, 1), (1, 1)]
+J guards 1 1 counts by number of interior cycles [(0, 1), (1, 1)]
+F guards 0 2 counts by number of interior cycles [(0, 1), (1, 2), (2, 1)]
+C guards 0 0 counts by number of interior cycles [(0, 1)]

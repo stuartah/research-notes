@@ -1,0 +1,6 @@
+Boundary and pins: n0 n1 n2 n3 e0 e1 e2 e3 d3 d2 d1 d0 3 2 1 0 9 8 7 6 5 4
+Adjacent removals: (d0,3) (n2,n3) (d1,2) (d2,1) (d3,0) (e3,9) (e2,8) (e1,7) (e0,6) (n1,5) (n0,4)
+Reserved suffix: d0 d1 d2 d3   Peak active ends: 28
+Left d3-n1 d2-d1 d0-n0 e0-e1 e2-e3 n2-n3
+Right n0-e3 d3-d2 d1-d0 n1-e0 e1-e2 n2-n3
+Three blocks: 6 by 16, 64 vertices, 76 arcs, eight distinct tours displayed by the choices.

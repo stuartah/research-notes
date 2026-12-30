@@ -1,0 +1,18 @@
+Three- and four-cup slides in both directions, two-strand join verified
+Final pairs checked at every multiple of eight from 16 through 256
+J 1 05 14 23 67 89
+x 3 03 12 49 58 67
+L 2 09 16 23 45 78
+y 0 01 23 45 69 78
+z 2 01 23 45 67 89
+J 1 05 14 23 67 89
+x 3 03 12 49 58 67
+R 2 01 27 34 56 89
+y 0 01 27 36 45 89
+z 2 01 23 45 67 89
+Both five-operation words restore the consecutive pairs
+EESSWWNE board 156415645 ordinary 156415645
+EESWWSEE board 156454651 ordinary 156453156
+Uljaj rigid patch SSSSSSWNNNNNWSSSSSSSENESSWWSSENESS ordinary with port pose False
+Uljaj rigid patch SSWNWSSSENESSSWNWSSSENESSWWSSENESS ordinary with port pose True
+Uljaj rigid patch SSWNWSSSSSSSENNNNNESSSSSSWWSSENESS ordinary with port pose False

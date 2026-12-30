@@ -1,0 +1,43 @@
+\documentclass[11pt,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\newcommand{\matchLeft}{M_{\mathrm L}}
+\newcommand{\matchRight}{M_{\mathrm R}}
+\begin{document}
+\begin{tikzpicture}[x=7.2mm,y=-2.65mm,font=\small,
+ wire/.style={draw=MidnightBlue,line width=1.1pt,line cap=round},
+ contact/.style={draw=BurntOrange!70!black,dashed,line width=.65pt},
+ every node/.style={inner sep=1pt}]
+\foreach \side/\offset/\pairing in {0/0/\matchLeft,1/9.2/\matchRight}{
+ \begin{scope}[shift={(\offset,0)}]
+ \node at (-1.23,5) {\large$\pairing$};
+ \foreach \j in {0,...,4}{
+  \pgfmathtruncatemacro{\bnum}{9-\j}
+  \node at (\j,-1.15) {\j};
+  \node at (\j,11.15) {\bnum};
+  \foreach \r in {1,4,7}{\draw[wire] (\j,\r)--++(0,2);}
+ }
+ \foreach \k in {0,1,2,3}{
+  \pgfmathtruncatemacro{\r}{3*\k}
+  \pgfmathtruncatemacro{\hand}{mod(\k+\side,2)}
+  \pgfmathtruncatemacro{\a}{1-\hand}
+  \draw[wire] (4*\hand,\r)--++(0,1);
+  \foreach \h in {0,1}{
+   \draw[wire] (\a,\r+\h)--++(1,0) (\a+2,\r+\h)--++(1,0);
+   \foreach \j in {0,...,4}{\fill[MidnightBlue] (\j,\r+\h) circle[radius=1.28pt];}
+  }
+ }
+ \foreach \a/\b in {0/1,2/2}{
+  \draw[contact] (\a,-2.05)--++(0,-.5)--++(1,0)--++(0,.5);
+  \node at (\a+.5,-3.6) {$\mathrm{L}_{\b}$};
+  \draw[contact] (\a,12.05)--++(0,.5)--++(1,0)--++(0,-.5);
+  \node at (\a+.5,13.6) {$\mathrm{R}_{\b}$};
+ }
+ \draw[contact] (4.36,-1.15)--(4.78,-1.15)--(4.78,11.15)--(4.36,11.15);
+ \node[anchor=west] at (4.9,5) {root};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{document}

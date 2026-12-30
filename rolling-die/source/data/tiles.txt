@@ -1,0 +1,5 @@
+3 by 3 visit orders verified. The second path works with a half-turn at visit 5 and fails without resets in either direction.
+3 by 13 join. All three paths account for 35 cells. The two fixed pairs account for the rest.
+A SSWNWSSSENESSSWNWSSSENESSWWSSENESS ordinary at port pose True
+B SSSSSSWNNNNNWSSSSSSSENESSWWSSENESS ordinary at port pose False
+C SSWNWSSSSSSSENNNNNESSSSSSWWSSENESS ordinary at port pose False

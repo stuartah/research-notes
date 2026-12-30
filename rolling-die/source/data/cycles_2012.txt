@@ -1,0 +1,9 @@
+De Biasi, upper | all 270 labels match, full pose restored
+  Horizontal runs by row: 1 6 6 6 7 6 6 4 6 | total 48
+  Right: 50 | left: 46 | turns: 96
+De Biasi, lower | all 270 labels match, full pose restored
+  Horizontal runs by row: 2 6 6 6 7 6 6 4 5 | total 48
+  Right: 50 | left: 46 | turns: 96
+  Symmetric difference: 18 edges
+Pálvölgyi | 234 cells, full pose restored, two distinct cycles
+  Row 16, column 3 from the upper left: both give 5, printed 4.

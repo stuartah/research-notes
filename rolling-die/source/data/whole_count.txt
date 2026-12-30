@@ -1,0 +1,8 @@
+400 x 400 cycle
+Factors before connectivity checks [(2, 618), (3, 320)]
+Remaining factors [(3, 320)]
+Connected covers under unrestricted rotations 1208925819614629174706176
+400 x 400 path
+Factors before connectivity checks [(2, 620), (3, 320)]
+Remaining factors [(3, 320)]
+Connected covers under unrestricted rotations 1208925819614629174706176

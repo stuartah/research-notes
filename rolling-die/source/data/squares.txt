@@ -1,0 +1,4 @@
+All 16 reflected and translated six-lane templates verified.
+All 81 combinations of rung choices checked in each of four phases.
+400 by 400 cycle 80 switches, three settings, all poses, shapes and distances checked.
+400 by 400 path 80 switches, three settings, all poses, shapes and distances checked.

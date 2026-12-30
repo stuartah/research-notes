@@ -1,0 +1,4 @@
+1 blocks 20 vertices 24 arcs 203880 side 10193 total bands
+2 blocks 42 vertices 50 arcs 337000 side 16849 total bands
+4 blocks 86 vertices 102 arcs 341480 side 17073 total bands
+8 blocks 174 vertices 206 arcs 480040 side 24001 total bands
