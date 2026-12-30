@@ -2,7 +2,7 @@
 
 Stuart Hadfield
 
-Version 1.0 · 28 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
+Version 1.0 · 28 December 2026 · Revised 30 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
 
 **[Read the PDF](Pouzet_Pairs_Research_Note.pdf)** · [Download PDF](https://github.com/stuartah/research-notes/blob/main/pouzet-pairs/Pouzet_Pairs_Research_Note.pdf?raw=1) · [Download source](https://github.com/stuartah/research-notes/blob/main/pouzet-pairs/Pouzet_Pairs_Research_Note_Source.zip?raw=1) · [Browse source](source/) · [Hexagon 2612.10967v1](https://hexagonmath.org/2612.10967v1) · [Website](https://stuarthadfield.me/research-notes/#pouzet-pairs)
 
@@ -12,7 +12,7 @@ We answer Cameron’s 2008 question about how many points suffice to meet every 
 
 The note determines the bound over every field. In characteristic zero, the only graph requiring eight vertices is a pair of disjoint five-cliques, up to isolated vertices. The final example shows that pairs and triples can require eleven points.
 
-[Pouzet’s paper](https://www.numdam.org/item/10.1051/ita:2007054.pdf) · [Cameron’s 2008 question](https://webspace.maths.qmul.ac.uk/p.j.cameron/slides/beamer/ineqt.pdf#page=63) · [Archived slides, p. 63](https://web.archive.org/web/20230530021631if_/https://webspace.maths.qmul.ac.uk/p.j.cameron/slides/beamer/ineqt.pdf#page=63)
+[Pouzet’s paper](https://www.numdam.org/item/10.1051/ita:2007054.pdf) · [Cameron’s 2008 question](https://webspace.maths.qmul.ac.uk/p.j.cameron/slides/beamer/ineqt.pdf#page=63) · [Archived slides, p. 63](https://web.archive.org/web/20230530021631if_/https://webspace.maths.qmul.ac.uk/p.j.cameron/slides/beamer/ineqt.pdf#page=63) · [Cai’s concurrent preprint](https://hexagonmath.org/2612.10949v1)
 
 ## Build and checks
 

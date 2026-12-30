@@ -1,10 +1,10 @@
 # Pouzet’s transversal problem for pairs
 
-Stuart Hadfield · 28 December 2026
+Stuart Hadfield · 28 December 2026, revised 30 December 2026
 
 ## Build
 
-From the extracted root run `pdflatex main.tex`, `bibtex main`, then `pdflatex main.tex` twice. Use pdfLaTeX with a standard TeX Live installation. No shell escape is needed. The paper has no figures, so fig/ is empty.
+From the extracted root run `pdflatex main.tex`, `bibtex main`, then `pdflatex main.tex` twice. Use pdfLaTeX with a standard TeX Live installation. The reference to the companion is to a manuscript. No companion files are needed to build this note. No shell escape is needed. The paper has no figures, so fig/ is empty.
 
 ## Optional check of the linear equation on eight variables
 

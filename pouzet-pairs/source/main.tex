@@ -20,14 +20,14 @@
 % Quantum Artificial Intelligence Laboratory, NASA Ames Research Center, Moffett Field, California 94035, USA
 \dedicatory{\normalfont\small USRA Research Institute for Advanced Computer Science\\[1pt]
 \footnotesize\href{mailto:shadfield@usra.edu}{\texttt{shadfield@usra.edu}}}
-\date{28 December 2026}
+\date{28 December 2026. Revised 30 December 2026}
 \thanks{\raggedright \textsuperscript{*}This note was generated with OpenAI ChatGPT through highly interactive, author-directed development and review. AI-assisted checks are not independent peer~review~or~formal~verification.}
 
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\ch}{\operatorname{char}}
 \begin{document}
 \begin{abstract}
-We answer Cameron's 2008 question about Pouzet's bounds for pairs. Let $P,Q$ be nonzero field-valued functions on unordered pairs of distinct points. On any four points, let $A$ run over the six pairs and let $B$ be the remaining pair. Suppose the six products $P(A)Q(B)$ sum to zero. Draw an edge wherever either function is nonzero. How many vertices suffice to meet every edge? The sharp uniform bound in characteristic zero is eight, one more than Pouzet's general lower bound. Seven suffice over $\mathbb R$, but eight are needed over $\mathbb C$. Outside characteristics two and three, the only graph requiring eight is a pair of disjoint five-cliques, up to isolated vertices. It occurs exactly when the field contains a primitive cube root of unity. We also classify the graphs with fractional matching number above four.
+We answer Cameron's 2008 question about Pouzet's bounds for pairs. Let $P,Q$ be nonzero field-valued functions on unordered pairs of distinct points. On any four points, let $A$ run over the six pairs and let $B$ be the remaining pair. Suppose the six products $P(A)Q(B)$ sum to zero. Draw an edge wherever either function is nonzero. How many vertices suffice to meet every edge? The sharp uniform bound in characteristic zero is eight, one more than Pouzet's general lower bound. Seven suffice over $\mathbb R$, but eight are needed over $\mathbb C$. Outside characteristics two and three, the only graph requiring eight is a pair of disjoint five-cliques, up to isolated vertices. It occurs exactly when the field contains a primitive cube root of unity. In this range of characteristics we also classify the graphs with fractional matching number above four.
 \end{abstract}
 \maketitle
 \vspace{-11pt}
@@ -40,7 +40,7 @@ Think of the points of a set $V$ as vertices. Let $P,Q$ be nonzero functions on 
 \end{equation}
 In a star every term vanishes, since all edges meet the center. One vertex covers even an infinite star. How many suffice when nonzero terms can cancel? A \emph{transversal} (vertex cover) is a set of vertices meeting every edge. Let $\tau_K(2,2)$ be the least uniform bound on the minimum cover size, or $\infty$ if none exists.
 
-In characteristic zero, Pouzet \cite[Section~1.3.1]{p} gave a lower bound of seven and a $5^{30}$-color Ramsey upper bound. Cameron \cite[``Ramsey numbers,'' PDF p.~63]{cam} asked, ``This is rather a large gap -- can it be reduced?'' The answer is seven over $\mathbb R$ and eight over $\mathbb C$.
+In characteristic zero Pouzet \cite[Section~1.3.1]{p} left a gap between seven and a $5^{30}$-color Ramsey bound. Cameron \cite[``Ramsey numbers,'' PDF p.~63]{cam} asked, ``This is rather a large gap -- can it be reduced?'' The answer is seven over $\mathbb R$ and eight over $\mathbb C$.
 
 \begin{theorem}\label{main}
 For every field $K$,
@@ -59,7 +59,7 @@ In the finite cases, eight vertices are needed exactly for two disjoint five-cli
 
 In an orbit algebra the functions are invariant under a permutation group. For instance, if $P,Q$ on pairs of integers are invariant under translations, any edge can be translated off any finite set. In characteristic zero any finite bound therefore rules out \eqref{conv} for such functions. Pouzet used this principle to prove Cameron's orbit algebra conjecture \cite[Sections~1.1--1.3]{p}.
 
-An $r$-set is a set of $r$ elements. For nonzero functions $P,Q$ on $p$-sets and $q$-sets, respectively, generalize \eqref{conv} by summing over the $p$-subsets of each $(p+q)$-set. The \emph{support} of a function consists of the sets on which it is nonzero. Let $\tau(p,q)$ be the least uniform bound, over all fields of characteristic zero, on the number of points needed to meet every set in either support. Pouzet \cite[Theorems~1.3, 3.4 and Lemma~4.1]{p} proved finiteness and the lower bound $(p+1)(q+1)-2$ for $p,q\ge1$, sharp for $p=1$. For pairs this gives seven, but Theorem~\ref{main} gives $\tau(2,2)=8$. Khrulev \cite[p.~49]{kh} proves finiteness for each instance without a uniform bound.
+An $r$-set is a set of $r$ elements. For nonzero functions $P,Q$ on $p$-sets and $q$-sets, respectively, generalize \eqref{conv} by summing over the $p$-subsets of each $(p+q)$-set. The \emph{support} of a function consists of the sets on which it is nonzero. Let $\tau(p,q)$ be the least uniform bound, over all fields of characteristic zero, on the number of points needed to meet every set in either support when $PQ=0$. Pouzet \cite[Theorems~1.3, 3.4 and Lemma~4.1]{p} proved finiteness and the lower bound $(p+1)(q+1)-2$ for $p,q\ge1$, sharp for $p=1$. For pairs this gives seven, but Theorem~\ref{main} gives $\tau(2,2)=8$. Khrulev \cite[p.~49]{kh} proves finiteness for each instance but gives no uniform estimate.
 
 In characteristics two and three take both functions identically one. Then \eqref{conv} holds since $6=0$ in $K$, and the complete graph can have any size. Henceforth assume $\ch K\notin\{2,3\}$.
 
@@ -318,8 +318,7 @@ Multiplying by $G_X$ gives $G_X^2=0$ since $G_{yz}\ne0$. Since $H$ is supported 
 
 For $d\le2$ only $G$ survives on $Y$ and its restriction has square zero. Lemma~\ref{sq} gives $\tau\le d+4\le6$, so $\nu^*>4$. In a fractional matching of weight greater than four the weight in $Y$ exceeds $4-d$. It is at most $5/2$, so $d=2$. It therefore exceeds two, making $D=G|_Y$ a five-point block. Write $B\subseteq Y$ for its five vertices. Other vertices of $Y$ may still have neighbors in $I$. Since $H^2$ has no terms with three variables in $Y$, every row of $G$ into $Y$ from $I$ annihilates $D$ and vanishes.
 
-\newpage
-\noindent Write $I=\{1,2\}$. Then
+Write $I=\{1,2\}$. Then
 \[
     G=D+\alpha x_1x_2,\qquad
     H=x_v\ell+\beta x_1x_2+(\ell_1x_1-\ell_2x_2)k
@@ -330,7 +329,10 @@ To recover the graph, observe that the two square-zero forms have the same union
 \end{proof}
 
 \par\medskip\noindent\textbf{Pairs and triples.}\enspace
-Combining the examples in Section~\ref{sec:problem} gives $\tau(2,3)\ge11$. Over $\mathbb C$ take disjoint five-point blocks $D,E$. On four new vertices let $R$ have opposite-edge weights $1,1,-2$ and let $s$ be the sum of their variables. As in Pouzet's example, $Rs=0$. The nonzero quadratic $D+E+R$ and cubic $(D-E)s$ therefore have zero product. The quadratic alone requires $4+4+3=11$ cover vertices. These vertices also meet every triple of the cubic, since each triple contains an edge of $D$ or $E$. Adding the four-vertex block raises the minimum cover size from eight to eleven, while Pouzet's general lower bound rises from seven to ten.
+Combining the examples in Section~\ref{sec:problem} gives $\tau(2,3)\ge11$. Over $\mathbb C$ take disjoint five-point blocks $D,E$. On four new vertices let $R$ have opposite-edge weights $1,1,-2$ and let $s$ be the sum of their variables. As in Pouzet's example, $Rs=0$. The nonzero quadratic $D+E+R$ and cubic $(D-E)s$ therefore have zero product. The quadratic alone requires $4+4+3=11$ cover vertices. These vertices also meet every triple of the cubic, since each triple contains an edge of $D$ or $E$. Adding the four-vertex block raises the minimum cover size from eight to eleven, while Pouzet's general lower bound rises from seven to ten. In the companion paper \cite{follow} we show that eleven suffice and that the sharp bound for pairs and four-sets is sixteen.
+
+\para{Concurrent work.}
+Cai's preprint \cite{cai} appeared concurrently with the first version of this note. In characteristic zero they prove $\tau(2,q)\le6q+1$ and the sharp bound $4r$ on the cover number of a quadratic whose $(r+1)$st power vanishes. Their construction uses the same five-point block \cite[Eq.~(5)]{cai}. Its coefficient matrix also appears in Di\c{t}\u{a} \cite[Eq.~(18), $b=1$]{dita}.
 
 \par\medskip\noindent
 The accompanying source archive contains exact checks of the examples and finite-field rank tests for the first equation in \eqref{eq:gram}. See \texttt{source/README.md} for the scripts and expected outputs. The proofs require no computation.
