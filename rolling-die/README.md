@@ -2,7 +2,7 @@
 
 Stuart Hadfield
 
-Version 1.5 · 30 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
+Version 1.6 · 30 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
 
 **[Read the PDF](Rolling_Die_Research_Note.pdf)** · [Download PDF](https://github.com/stuartah/research-notes/blob/main/rolling-die/Rolling_Die_Research_Note.pdf?raw=1) · [Download source](https://github.com/stuartah/research-notes/blob/main/rolling-die/Rolling_Die_Research_Note_Source.zip?raw=1) · [Browse source](source/) · [Website](https://stuarthadfield.me/research-notes/#rolling-die)
 
@@ -18,7 +18,7 @@ For both paths and cycles, finding another route given one is ASP-complete. Deci
 
 Figure 2 gives a 12 × 12 board with exactly two cycles by ordinary rolls, returning the die to its starting orientation. They agree on the orientation at every cell. The square is as small as possible, and changing six edges for six others is the smallest possible change even on a rectangle. With unrestricted spins the board has 317 cycles.
 
-On a 10 × 10 square all 39,351,741,716 grid cycles that restore the die’s orientation yield different labelings when started at the upper left in the same pose and followed east. Appendix B gives the exhaustive check.
+On a 10 × 10 square all 39,351,741,716 grid cycles that restore the die’s orientation yield different labelings when started at the upper left in the same pose and followed east. Appendix B gives the exhaustive check. Can a rectangle with fewer than 144 cells admit two such cycles?
 
 [TOPP 68](https://topp.openproblem.net/p68) · [Uljaj’s path result](https://github.com/luljaj/rolling-die-np/blob/main/paper/paper.pdf) · [Louisville Problem 15](https://dwest.web.illinois.edu/regs/UL2010.pdf#page=20)
 

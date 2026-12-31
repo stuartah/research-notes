@@ -1,5 +1,9 @@
 # Version history
 
+## 1.6 · 30 December 2026
+
+Added a permanent citation for the verification code, clarified which historical board needs a correction and made the common-edge condition explicit in Proposition 10. The introduction asks whether a rectangle with fewer than 144 cells can admit two cycles. The results, programs and data are unchanged.
+
 ## 1.5 · 30 December 2026
 
 Proposition 10 proves that two ordinary cycles of a fixed die on a common fully labeled rectangle differ on at least twelve edges. The pair in Figure 2 realizes the minimum on the smallest possible square. The 23-page revision includes the short proof and its five diagrams, clarifies the route and reset conventions, gives more precise reproduction instructions for Theorem 12, and strengthens the checks.

@@ -106,7 +106,7 @@ Figure~\ref{fig:twelve} attains two minima. No smaller square admits two cycles 
 
 Buchin et al.~\cite[Observation~3, p.~18]{cube} report uniqueness on squares through side eight. Odd sides fail by parity. This leaves side ten. Of the \(467\,260\,456\,608\) grid cycles~\cite{oeis}, exactly \(39\,351\,741\,716\) restore the orientation. Can two give the same labels? Cutting the square in half reduces the search to \(1\,330\,775\) direct comparisons (Appendix~\ref{sec:ten}). No pair agrees.
 
-For rectangles, P\'alv\"olgyi~\cite{pal} gave two cycles on an \(18\times13\) board in 2012. As \texttt{gavenren}~\cite{fix} notes, both require 5 in place of 4 in row 16, column 3, counting from one at the upper left. De~Biasi's \(30\times9\) board~\cite[Figure~4]{biasi} is the example cited by TOPP~\cite{topp}. After the correction each rectangle admits exactly two ordinary cycles with the mirror die \((1,2,4)\) and none with ours \((1,2,3)\), listing the top, east and south faces. Figure~\ref{fig:twelve} reverses these counts. Swap 3 and 4 to switch dice.
+Can a rectangle with fewer than 144 cells admit two such cycles? Both 2012 examples are larger. TOPP~\cite{topp} cites De~Biasi's \(30\times9\) board~\cite[Figure~4]{biasi}. As \texttt{gavenren}~\cite{fix} notes, both cycles on P\'alv\"olgyi's \(18\times13\) board~\cite{pal} require 5 in place of 4 in row 16, column 3, counting from one at the upper left. De~Biasi's board and the corrected P\'alv\"olgyi board each admit exactly two ordinary cycles with the mirror die \((1,2,4)\) and none with ours \((1,2,3)\), listing the top, east and south faces. Figure~\ref{fig:twelve} reverses these counts. Swap 3 and 4 to switch dice.
 
 De~Biasi's two cycles show why it matters \emph{where} the turns occur. Each has 48 maximal horizontal runs with a turn at each end, hence 96 turns. Yet the first row has two turns in one cycle and four in the other. Row and column turn counts serve as an answer key in route puzzles~\cite[p.~6]{hiking}. We call them \emph{line counts}.
 
@@ -559,25 +559,25 @@ The \(2\times2\) square and \(1\times4\) strip both restore the pose. Neither ca
 
 \emph{The square.} Put \(A\) at its upper left. Rolling to the center through its north, east, south or west neighbor would give, respectively, \((4,1,5)\), \((5,3,6)\), \((4,6,2)\) or \((5,4,1)\). These poses are all different. Yet a Hamiltonian cycle must use two edges at the center.
 
-\emph{The strip.} Any interior chord would cut off a shorter strip. Both ends of the chord have common poses, so this shorter boundary would also restore the pose, contrary to the short-cycle restriction. There is no interior vertex. The common edges therefore pair the boundary vertices by disjoint exterior paths. Adding the point at infinity makes the exterior a disk. These paths give a noncrossing matching. A pair with the fewest intervening vertices is consecutive, since any intervening vertices must match among themselves. The path for a consecutive pair and the boundary edge between its ends form a cycle missing the other boundary vertices. One of \(C,C'\) would contain this proper cycle, a contradiction.
+\emph{The strip.} Any common edge that is an interior chord would cut off a shorter strip. Its endpoints have common poses, so the shorter boundary would restore the pose, contrary to the short-cycle restriction. There is no interior vertex. The common edges therefore pair the boundary vertices by disjoint exterior paths. Adding the point at infinity makes the exterior a disk. These paths give a noncrossing matching. A pair with the fewest intervening vertices is consecutive, since any intervening vertices must match among themselves. The path for a consecutive pair and the boundary edge between its ends form a cycle missing the other boundary vertices. One of \(C,C'\) would contain this proper cycle, a contradiction.
 \end{proof}
 
 \newpage
 \section*{Sources and verification}\label{sec:checks}
-The accompanying v1.5 source includes editable figures, a board builder and 22 Python checks. From the unpacked root, with Python 3.10 or later and assertions enabled, run
+The source includes editable figures, a board builder and 22 Python checks. From the unpacked root, with Python 3.10 or later and assertions enabled, run
 \[
 \begin{array}{ll}
  \text{Full source}&\texttt{python3 source/check\_all.py}\\
- \text{Compact source}&\texttt{python3 anc/check\_all.py}
+ \text{Hexagon source}&\texttt{python3 anc/check\_all.py}
 \end{array}
 \]
-Use \texttt{anc/} for \texttt{source/} in the compact archive. The grid counts use C++17.
+The C++17 programs are available in the \href{https://github.com/stuartah/research-notes/tree/2443fb47bf066368028dbc50449a624dca1f5998/rolling-die}{\textcolor{MidnightBlue}{v1.5 code archive}}~\cite{code}.
 
 \lead{Small boards.}
 \texttt{examples.py} checks sides 6 through 8 and Figure~\ref{fig:twelve}. The \(6\times6\) cycle gives 40 paths, including its 36 cuts. \codefile{cycles_2012} replays the historical examples. \codefile{cycle_counts} tests both dice, finds no cycle on the uncorrected array and counts 317 cycles with free spins in Figure~\ref{fig:twelve} by the sweep of Section~\ref{sec:strip}, allowing closure only at the last cell.
 
 \lead{The smallest square.}
-The program \texttt{returns.cpp} counts cycles that restore the die's orientation. It discards the interior labels. The two searches in \texttt{ten.cpp} and \texttt{audit.cpp} also test whether two cycles give the same labels. Appendix~\ref{sec:ten} gives the algorithm and counts. The complexity results do not depend on these computations.
+The program \href{https://github.com/stuartah/research-notes/blob/2443fb47bf066368028dbc50449a624dca1f5998/rolling-die/source/source/returns.cpp}{\textcolor{MidnightBlue}{\texttt{returns.cpp}}} counts cycles that restore the die's orientation. It discards the interior labels. The two searches in \href{https://github.com/stuartah/research-notes/blob/2443fb47bf066368028dbc50449a624dca1f5998/rolling-die/source/source/ten.cpp}{\textcolor{MidnightBlue}{\texttt{ten.cpp}}} and \href{https://github.com/stuartah/research-notes/blob/2443fb47bf066368028dbc50449a624dca1f5998/rolling-die/source/source/audit.cpp}{\textcolor{MidnightBlue}{\texttt{audit.cpp}}} also test whether two cycles give the same labels. Appendix~\ref{sec:ten} gives the algorithm and counts. The complexity results do not depend on these computations.
 
 \smallskip
 \noindent
@@ -651,6 +651,10 @@ MIT Hardness Group, J.~Brunner, L.~Chung, E.~D. Demaine, J.~Diomidova, D.~Hendri
 T.~Yato and T.~Seta. \href{https://globals.ieice.org/en_transactions/fundamentals/10.1587/e86-a_5_1052/_p}{Complexity and completeness of finding another solution and its application to puzzles}. IEICE Transactions on Fundamentals of Electronics, Communications and Computer Sciences E86-A (2003), 1052--1060.
 \bibitem{oeis}
 OEIS Foundation Inc. \href{https://oeis.org/A003763}{A003763}, undirected Hamiltonian cycles on the \(2n\times2n\) grid. \emph{The On-Line Encyclopedia of Integer Sequences}.
+\bibitem{code}
+S.~Hadfield. \href{https://github.com/stuartah/research-notes/tree/2443fb47bf066368028dbc50449a624dca1f5998/rolling-die/source}{\emph{Finding and counting routes for a rolling die}}. Programs and verification data, v1.5, 30 December 2026. See \texttt{rolling-die/source/source/}.\\
+\url{https://github.com/stuartah/research-notes}\\
+\texttt{2443fb47bf066368028dbc50449a624dca1f5998}.
 \end{thebibliography}
 
 \newpage
@@ -786,7 +790,7 @@ For example, at the top left we have four east ends. Insert four nested cups to 
 \[
   7(0+1+2+3)+7(9+8+6+4)+4=235 .
 \]
-The lower right entry omits the last death. The two sites run together, so the top row takes \(114+\max\{235,214\}=349\) bands and the bottom row takes \(354+74=428\). With the closure we get \(349+428+8=785\) bands. The height is \(16+20\cdot785=15716\). Four padding rows give side \(15720\). See \texttt{layout\_check.py} for all four costs. Run \texttt{python3 source/build\_board.py} for the dimensions or append \texttt{-{}-row 12} for the first operation row.
+The lower right entry omits the last death. The two sites run together, so the top row takes \(114+\max\{235,214\}=349\) bands and the bottom row takes \(354+74=428\). With the closure we get \(349+428+8=785\) bands. The height is \(16+20\cdot785=15716\). Four padding rows give side \(15720\). See \texttt{layout\_check.py} for all four costs. Run \texttt{build\_board.py} in \texttt{source/} (\texttt{anc/} on Hexagon) for the dimensions. Add \texttt{-{}-row 12} for the first operation row.
 
 \lead{A check directly from the successors.}
 In the original graph let \(z\) count vertices with no chosen predecessor and \(a\) count directed cycles of chosen successors avoiding the cut vertex. Following successors in the split graph leads to \(t\) or to one of these \(a\) cycles. Both ends of any chosen arc have the same destination, so this gives exactly \(1+a\) components. In \(K\) a copy with a chosen predecessor lies in the same component as its original. The remaining \(z\) copies are isolated. Thus Section~\ref{sec:choice} gives exactly \(1+2(a+z)\) boundary circles. The program \texttt{boundary\_check.py} compares this count with the actual joins for all 16 settings in four layouts of the one-block graph below, including its return path.
@@ -884,11 +888,11 @@ For each of the \(1\,603\,663\) surviving pairs, match the completions by their 
 \end{proof}
 
 \lead{Reproduction and cross-check.}
-Run \texttt{ten.cpp} with the side as argument. Argument 0 uses just the halves of the two cycles in Figure~\ref{fig:twelve}, first as drawn and then after a quarter turn. Both tests recover the pair. The port sets differ only in the second test.
+Run \href{https://github.com/stuartah/research-notes/blob/2443fb47bf066368028dbc50449a624dca1f5998/rolling-die/source/source/ten.cpp}{\textcolor{MidnightBlue}{\texttt{ten.cpp}}} with the side as argument. Argument 0 uses just the halves of the two cycles in Figure~\ref{fig:twelve}, first as drawn and then after a quarter turn. Both tests recover the pair. The port sets differ only in the second test.
 
-A second implementation, \texttt{audit.cpp}, enumerates whole rows, represents faces by signed axes and turns the lower half by \(180^\circ\). It uses different weights and omits the square and shared-port tests. Within each group of upper records with matching sum bits, it tests every pair differing in a horizontal edge before the last upper row. Some rotation of any coincidence has such an edge since \(d\ge2\). For each of the \(23\,891\,632\) pairs on side ten it compares the two sets of weighted sums over all lower completions, keeping the upper left normalization. Every intersection is empty. Neither calculation assumes that unequal arrays give different sums.
+A second implementation, \href{https://github.com/stuartah/research-notes/blob/2443fb47bf066368028dbc50449a624dca1f5998/rolling-die/source/source/audit.cpp}{\textcolor{MidnightBlue}{\texttt{audit.cpp}}}, enumerates whole rows, represents faces by signed axes and turns the lower half by \(180^\circ\). It uses different weights and omits the square and shared-port tests. Within each group of upper records with matching sum bits, it tests every pair differing in a horizontal edge before the last upper row. Some rotation of any coincidence has such an edge since \(d\ge2\). For each of the \(23\,891\,632\) pairs on side ten it compares the two sets of weighted sums over all lower completions, keeping the upper left normalization. Every intersection is empty. Neither calculation assumes that unequal arrays give different sums.
 
-On seven threads the searches took about 85 and 115 seconds, respectively, each using less than \(4.5\)~GiB. To run the first in \texttt{source/} or \texttt{anc/}, use
+On seven threads the searches took about 85 and 115 seconds, respectively, each using less than \(4.5\)~GiB. To run the first from the \href{https://github.com/stuartah/research-notes/tree/2443fb47bf066368028dbc50449a624dca1f5998/rolling-die/source/source/}{\textcolor{MidnightBlue}{C++ source directory}}, use
 \begin{center}\small
 \begin{tabular}{@{}l@{}}
 \texttt{g++ -O3 -march=native -std=c++17 -fopenmp ten.cpp -o ten}\\
