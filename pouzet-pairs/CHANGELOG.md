@@ -2,7 +2,7 @@
 
 ## 1.1 · Revised 30 December 2026
 
-The revised note clarifies the field assumptions, discusses concurrent work and cites the [follow-up paper](https://hexagonmath.org/2612.12887v1). The theorems and proofs are unchanged.
+[Hexagon 2612.10967v2](https://hexagonmath.org/2612.10967v2) corresponds to author’s version 1.1. The revised note clarifies the field assumptions, discusses concurrent work and cites the [follow-up paper](https://hexagonmath.org/2612.12887v1). The theorems and proofs are unchanged.
 
 ## 1.0 · 28 December 2026
 
