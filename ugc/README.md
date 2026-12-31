@@ -12,8 +12,8 @@ How hard is it to distinguish a game in which almost all constraints can be sati
 
 ## What this note adds
 
-- **Noise detection.** The note gives a sufficient rank for a prescribed probability of missing the noise. A counting argument over planes explains why a change propagating up the construction remains uniformly distributed over nonzero differences.
-- **Decoding and label length.** By tracking what each endpoint can recover on its own, the analysis bounds the number of bits per label directly from the soundness target. This avoids repeating the final game, though the underlying parity questions still use parallel repetition.
+- **Noise detection.** We show how many independent parity checks suffice to detect the noise with probability arbitrarily close to one. A counting argument over planes explains why a change propagating up the construction remains uniformly distributed over nonzero differences.
+- **Decoding and label length.** We simplify the decoding argument by tracking what each endpoint can infer from its own message. For completeness $1-\varepsilon$ and soundness $\delta$, the construction uses $O(\varepsilon^{-6}\log^2(1/\delta))$ bits per label. This avoids repeating the final game, though the underlying parity questions still use parallel repetition.
 - **From games to MaxCut.** The note constructs simple, unweighted bipartite games and derives the MaxCut hardness consequence. The [companion note](../direct-maxcut/) covers a separate proof that bypasses Unique Games.
 
 Appendix E compares the analysis with the original proof and version 1.0. This unrefereed, AI-assisted note builds on Elboim’s decoding argument and the threshold analysis in Remark R17. The formal verification of the original reduction does not cover these variants.
