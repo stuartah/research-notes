@@ -1,0 +1,14 @@
+12.4. Both costs checked for residual exponents 1 and 2.
+12.5. Remaining (s,u,v) [(3, 10, 2), (4, 10, 6), (4, 12, 4), (4, 14, 2)]
+12.5. At least four indices survive two basis removals.
+12.6. Group degrees before the U^3 contradiction {0: [(2, 2, 4), (2, 3, 3), (3, 2, 3)], 2: [(3, 3, 4)]}
+12.6. Weighted raising and lowering identity on 7060 middle monomials for n=0,...,14. [1, 1, 2, 3, 6, 10, 20, 35, 70, 126, 252, 462, 924, 1716, 3432]
+13. Checked the binomial multiplier for 121 pairs (h,s), including -24.
+Equation (9). For (degree,h,s) (2, 0, 0) at t = 0, 2, -3, support size and multiplier are (4, 1)
+Equation (9). For (degree,h,s) (2, 1, 1) at t = 0, 2, -3, support size and multiplier are (2, -2)
+Equation (9). For (degree,h,s) (3, 0, 2) at t = 0, 2, -3, support size and multiplier are (2, 2)
+Equation (9). For (degree,h,s) (4, 0, 3) at t = 0, 2, -3, support size and multiplier are (2, -6)
+Equation (9). For (degree,h,s) (5, 0, 4) at t = 0, 2, -3, support size and multiplier are (2, 24)
+Equation (9). For (degree,h,s) (4, 1, 3) at t = 0, 2, -3, support size and multiplier are (2, -24)
+Equation (9). For (degree,h,s) (3, 2, 2) at t = 0, 2, -3, support size and multiplier are (2, 12)
+Matching example normalization through q = 100 passed.

@@ -1,0 +1,7 @@
+Q(omega): 14 vertices, product zero, pair and joint costs 11.
+Q(omega): blocks sharing a vertex have cube zero and cost 7.
+Deletions after excluding separate five-cliques: {'one, two fours': 6, 'two adjacent, disjoint': 18, 'one, overlap': 8, 'two adjacent, shared': 12}
+Fixed exterior (3, 4) shared 0 ordered extensions 7
+Fixed exterior (3, 5) shared 1 ordered extensions 2
+Cycle example, cube polynomial z**3 + 3*z**2 + 6*z + 5 , square multiplication rank at least 7
+All selected checks passed.

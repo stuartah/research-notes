@@ -1,0 +1,3 @@
+Disjoint omission identity through layer size 14: 18736 coefficient tests.
+Stability recurrence through deficit 80: 941360 admissible tuples.
+Row kernel at order 9: at most 72 constraints on 84 coordinates.

@@ -1,0 +1,3 @@
+Row bound on all simple graphs on five labelled points, edge weights 1.
+65536 graph/degree/mark cases, 49006 nonempty bad column sets.
+Every bad column set has full rank mod 101, hence over Q.

@@ -1,0 +1,3 @@
+Full support and zero product over the integers, q = 1 to 9.
+Minimum joint cover by exhaustive enumeration, q = 1 to 4: 4, 7, 10, 13.
+Strict cut bound at q = 2, bidegree (1,1): 256 matched 6 by 6 examples of full column rank.

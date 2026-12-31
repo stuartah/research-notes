@@ -1,0 +1,14 @@
+q = 2    terms of Q = 20    joint cost = 8
+q = 3    terms of Q = 80    joint cost = 11
+q = 4    terms of Q = 400    joint cost = 16
+q = 5    terms of Q = 1600    joint cost = 19
+q = 6    terms of Q = 8000    joint cost = 24
+q = 3    maximum before small-degree refinements = 13
+q = 4    maximum before small-degree refinements = 18
+q = 5    maximum before small-degree refinements = 23
+q = 6    maximum before small-degree refinements = 27
+q = 7    maximum before small-degree refinements = 32
+q = 8    maximum before small-degree refinements = 37
+q = 9    maximum before small-degree refinements = 42
+q = 10    maximum before small-degree refinements = 47
+Endpoints and neighboring integers at the crossing through q = 150: 2249896

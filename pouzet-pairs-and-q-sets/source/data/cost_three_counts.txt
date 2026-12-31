@@ -1,0 +1,11 @@
+Ten vertices. Counts are labelled parameter choices.
+A lone 4 means cost at least four. For cost three the columns give
+last exponent, first minimizing degree, and graph cover number.
+cliques 3 5 2 7 = 100
+cuts 1 = 12
+cuts 2 = 12
+cuts 3 5 2 5 = 10
+cuts 3 5 3 6 = 4
+cuts 4 = 52
+Tested 190 choices. Verified a degree-six row witness in 114 cost-three cases.
+Twelve vertices. All eight disjoint controls have c=3, r=6, t=9 and w=6.

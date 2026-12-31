@@ -10,7 +10,7 @@ Version 1.0 · 28 December 2026 · Revised 30 December 2026 · [shadfield@usra.e
 
 We answer Cameron’s 2008 question about how many points suffice to meet every pair of nonzero weight in Pouzet’s problem. The sharp bound is seven for real weights and eight for complex weights.
 
-The note determines the bound over every field. In characteristic zero, the only graph requiring eight vertices is a pair of disjoint five-cliques, up to isolated vertices. The final example shows that pairs and triples can require eleven points.
+The note determines the bound over every field. In characteristic zero, the only graph requiring eight vertices is a pair of disjoint five-cliques, up to isolated vertices. The final example shows that pairs and triples can require eleven points. The [follow-up note](../pouzet-pairs-and-q-sets/) proves that eleven always suffice and treats pairs with larger sets.
 
 [Pouzet’s paper](https://www.numdam.org/item/10.1051/ita:2007054.pdf) · [Cameron’s 2008 question](https://webspace.maths.qmul.ac.uk/p.j.cameron/slides/beamer/ineqt.pdf#page=63) · [Archived slides, p. 63](https://web.archive.org/web/20230530021631if_/https://webspace.maths.qmul.ac.uk/p.j.cameron/slides/beamer/ineqt.pdf#page=63) · [Cai’s concurrent preprint](https://hexagonmath.org/2612.10949v1)
 

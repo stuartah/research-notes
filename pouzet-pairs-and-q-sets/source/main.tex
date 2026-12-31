@@ -1,0 +1,1445 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype,graphicx}
+\usepackage[hidelinks,pdfauthor={Stuart Hadfield},pdftitle={Pouzet's transversal problem for pairs and q-sets}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\setlength{\textwidth}{464pt}
+\setlength{\textheight}{702pt}
+\calclayout
+\addtolength{\footskip}{8pt}
+
+\title[Pouzet's transversal problem]{Pouzet's transversal problem for pairs and $q$-sets}
+\DeclareRobustCommand{\authorlink}[1]{\href{https://orcid.org/0000-0002-4607-3921}{#1}}
+\author[Stuart Hadfield]{\authorlink{Stuart Hadfield}\textsuperscript{*}}
+% Quantum Artificial Intelligence Laboratory, NASA Ames Research Center, Moffett Field, California 94035, USA
+\dedicatory{\normalfont\small USRA Research Institute for Advanced Computer Science\\[1pt]
+\footnotesize\href{mailto:shadfield@usra.edu}{\texttt{shadfield@usra.edu}}}
+\date{30 December 2026}
+\thanks{\raggedright \textsuperscript{*}This paper was generated with OpenAI ChatGPT through highly interactive, author-directed development and review. AI-assisted checks are not independent peer~review~or~formal~verification.}
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ch}{\operatorname{char}}
+\newcommand{\ann}{\operatorname{Ann}_1}
+\newcommand{\C}{\mathbb C}
+\newcommand{\odd}{\mathbf{1}_{q\ {\rm odd}}}
+\newtheorem{proposition}[theorem]{Proposition}
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\begin{document}
+\begin{abstract}
+On a set $V$, let $P$ assign weights to pairs and $Q$ to $q$-element subsets. Both functions are nonzero and take values in a field of characteristic zero. Suppose that for each set $S$ of $q+2$ points, the products $P(A)Q(S\setminus A)$ sum to zero over all pairs $A\subset S$. Pouzet's problem asks how many points suffice to meet every pair and every $q$-set of nonzero weight. We prove that eleven points suffice for triples and sixteen for four-sets. Both bounds are sharp over $\mathbb C$. For five-sets the sharp uniform bound lies between nineteen and twenty-one.
+
+For $q\ge3$ we improve Cai's recent upper bound from $6q+1$ to $\lfloor(24q-9)/5\rfloor$. For $q\ge2$ we construct examples over $\mathbb C$ that require $4q$ points if $q$ is even and $4q-1$ if it is odd. We prove the corresponding upper bounds when $P^{q+1}=0$ in the set algebra. We view the pairs $A$ with $P(A)\ne0$ as edges and cover the resulting graph one neighborhood at a time. If this graph has a matching as large as a minimum vertex cover, we prove the sharp joint bound $3q+1$ for all $q\ge1$ and classify equality. This includes all bipartite graphs.
+\end{abstract}
+\maketitle
+
+\section{How many points suffice?}\label{sec:problem}
+Give weights to the pairs and triples of a set $V$, with at least one nonzero weight of each kind. There are ten ways to split any five points into a pair and a triple. For each split, multiply the two weights. Suppose the ten products always sum to zero. If every set of nonzero weight contains the same point, each product vanishes separately. How many points of $V$ suffice to meet every pair and triple of nonzero weight when cancellation is allowed?
+
+In our earlier note \emph{Pouzet's transversal problem for pairs} \cite[p.~11]{vone} we gave an example over $\mathbb C$ on fourteen points in groups of five, five and four. The pairs of nonzero weight are exactly those within a group. We can omit at most one point per group, so the pairs alone require $4+4+3=11$ points. We prove that eleven always suffice. For pairs and four-sets the sharp bound is sixteen.
+
+Throughout, $V$ may be infinite and the weights lie in a field $K$ of characteristic zero. A \emph{form of degree $q$} assigns a weight in $K$ to each $q$-element subset of $V$, or \emph{$q$-set}. Its \emph{support} consists of the sets of nonzero weight, which we call its \emph{terms}. A form on pairs is a \emph{quadratic}. For a nonzero quadratic $P$ and a nonzero form $Q$ of degree $q\ge1$, the cancellation condition is
+\begin{equation}\label{conv}
+      (PQ)(S)=\sum_{\substack{T\subset S\\ |T|=2}}P(T)\,Q(S\setminus T)=0
+           \qquad (|S|=q+2).
+\end{equation}
+A \emph{transversal}, or \emph{joint cover}, meets every term of both $P$ and $Q$. Write $t(P,Q)$ for its minimum size. The \emph{support graph of $P$} has an edge $ij$ whenever $P_{ij}=P(\{i,j\})\ne0$. A \emph{vertex cover} meets every edge, and $t(P)$ is its minimum size. Vertices on edges are \emph{active}. The others are \emph{isolates}, which may still occur in $Q$.
+
+Write $\tau(2,q)$ for the least uniform bound on $t(P,Q)$ over all such $V,K,P,Q$. Pouzet \cite[Theorem~3.4]{p} proved that $\tau(2,1)=\tau(1,2)=4$, and we proved that $\tau(2,2)=8$ in \cite[Theorem~1]{vone}. For $q\ge3$ the bounds of Pouzet \cite[Lemma~4.1]{p} and Cai \cite[Corollary~1.3]{cai} give
+\[
+                      3q+1\le\tau(2,q)\le6q+1 .
+\]
+
+To state our results, write $Q=\sum_T Q(T)x^T$ with $x^T=\prod_{i\in T}x_i$. In the \emph{set algebra} the variables commute and $x_i^2=0$. Thus $x^A x^B$ is zero if $A$ and $B$ meet and equals $x^{A\cup B}$ otherwise. This multiplication gives exactly \eqref{conv}. Each coefficient is a finite sum even if $V$ is infinite. We say that one form \emph{annihilates}, or \emph{kills}, another if their product is zero.
+
+\begin{theorem}\label{general}
+In characteristic zero,
+\[
+  \tau(2,3)=11,\qquad \tau(2,4)=16,\qquad 19\le\tau(2,5)\le21 .
+\]
+For every $q\ge3$,
+\[
+  4q-\odd\ \le\ \tau(2,q)\ \le\ \left\lfloor\frac{24q-9}{5}\right\rfloor .
+\]
+If $P,Q$ are nonzero of degrees $2,q$ with $q\ge2$ and $PQ=0$, then
+\[
+                t(P,Q)\le 4q-\odd
+\]
+whenever $P^{q+1}=0$ or there are degree-$q$ forms $U,U'$ with $PU=PU'=0$ and $UU'\ne0$. The forms $U,U'$ may coincide. Under either hypothesis $t(P,Q)=4q$ holds precisely when $q$ is even and $P$ is a sum of $q$ disjoint five-point blocks, defined below, up to isolates. The bound $t(P,Q)\le4q$ also holds if every active component of $P$ has at most twenty-one vertices.
+\end{theorem}
+
+The general estimate gives $12,17,22$ for $q=3,4,5$. Section~\ref{triples} saves one point in each case.
+
+Every upper bound holds over every field of characteristic zero. The examples giving eleven and sixteen use a primitive cube root of unity. Write $\tau_K(2,q)$ for the bound with the field fixed. Over $K=\mathbb R$ or $\mathbb Q$ our results and Pouzet's construction give only
+\[
+            10\le\tau_K(2,3)\le11,\qquad 13\le\tau_K(2,4)\le16 .
+\]
+For pairs the field does affect the answer, with $\tau_{\mathbb R}(2,2)=7$ and $\tau_{\mathbb C}(2,2)=8$ \cite[Theorem~1]{vone}.
+
+How much can the terms of $Q$ add to the cover size? In our examples for Theorem~\ref{general} the pairs alone determine the joint cover size. In Pouzet's construction \cite[Lemma~4.1]{p} the graph is complete bipartite with $2q$ vertices on each side. A vertex cover must contain one entire side, and meeting the terms of $Q$ on the other side takes another $q+1$ points.
+
+A \emph{matching} is a collection of disjoint edges. A vertex cover needs a different point for each edge of a matching. We show that Pouzet's example is extremal among graphs with a matching as large as a minimum vertex cover. By K\H{o}nig's theorem this includes all bipartite graphs.
+
+\begin{theorem}\label{bip}
+Let $P,Q\ne0$ have degrees $2,q$ with $q\ge1$ and $PQ=0$. Suppose the graph of $P$ has a matching of size $t(P)$. Then
+\[
+                          t(P,Q)\le3q+1.
+\]
+Up to isolates and nonzero variable scalings, equality holds precisely in the following case. There are disjoint sets $A,B$ of size $2q$ such that
+\[
+   P=L_A L_B,\qquad Q=Q_A+Q_B,\qquad L_X=\sum_{i\in X}x_i .
+\]
+For $X=A,B$ the form $Q_X$ has every $q$-set of $X$ as a term, no other terms, and $L_XQ_X=0$.
+\end{theorem}
+
+\para{Previous work.}
+We cite Pouzet \cite{p} by the numbering in the published version. For degrees $p,q$ we sum over the $p$-sets of each $(p+q)$-set in \eqref{conv} and define $\tau(p,q)$ in the same way. Pouzet \cite[Theorems~1.3, 3.4 and Lemma~4.1]{p} proved that $\tau(p,q)$ is finite and at least $(p+1)(q+1)-2$ for $p,q\ge1$, with equality for $p=1$.
+
+Pouzet used finiteness to prove Cameron's orbit algebra conjecture \cite[Sections~1.1--1.3]{p}. For a simple illustration, consider two nonzero forms of positive degree on the integers whose weights are invariant under translations. We can translate any term off any finite set, so there is no finite transversal. The product must therefore be nonzero.
+
+Cai's preprint \cite{cai} and our earlier note \cite{vone} appeared on Hexagon on 29 December 2026. Cai proved $\tau(p,q)=\Theta_p(q)$ for every fixed $p\ge1$ \cite[Theorem~1.1]{cai}. For the graph alone, Cai obtained the sharp bound $t(P)\le4r$ when $P^{r+1}=0$ \cite[Theorem~1.2]{cai}. We classify equality in this bound and control the additional points needed to cover terms of $Q$.
+
+Cai reports that an unpublished companion, \emph{Transversals of zero products in the set algebra}, treats two quadratics and degree doubling and includes the five-point example below \cite[p.~2 and Ref.~1]{cai}. \href{https://github.com/caixianzhou/linear-transversals/blob/56b31c59059b4ef00e1a120fa3a3134805f678b6/README.md\#related-work-and-status}{Cai's repository} describes the result for two quadratics as exact. We have not seen the companion manuscript. We use the two-quadratic result and the five-point block as background for the higher-degree problem.
+
+Corollary~\ref{main} recovers the characteristic-zero result for two weightings of pairs. We include all the arguments needed here, with a different proof of the nine-vertex obstruction. The earlier note also treats positive characteristic and classifies the two weightings when the union of their supports has fractional matching number greater than four and the characteristic is neither two nor three \cite[Theorems~1 and~2]{vone}.
+
+\para{Why five points?}
+The examples for Theorem~\ref{general} start with a quadratic whose graph is complete on five vertices and whose square is zero. Over $\C$ let $\omega$ be a primitive cube root of unity and put
+\begin{equation}\label{five}
+ \begin{aligned}
+ D={}&x_0(x_1+x_2+x_3+x_4)\\
+     &+(x_1x_2+x_3x_4)+\omega(x_1x_3+x_2x_4)+\omega^2(x_1x_4+x_2x_3).
+ \end{aligned}
+\end{equation}
+There are three ways to split four vertices into pairs. These are the \emph{perfect matchings}, and the two edges in each are \emph{opposite}. On any four of the five vertices the three products of opposite weights are $1,\omega,\omega^2$ in some order. Each occurs twice in the corresponding coefficient of $D^2$, giving $2(1+\omega+\omega^2)=0$.
+
+This quadratic appears in our earlier example \cite[Eq.~(2)]{vone} and in Cai's sharpness example \cite[Eq.~(5)]{cai}. Its matrix occurs in Di\c{t}\u{a} \cite[Eq.~(18), $b=1$]{dita}. We call \eqref{five} and its images under relabeling, nonzero variable scalings and nonzero scalar multiplication \emph{five-point blocks}. Each block has a complete graph, or \emph{clique}, as its support and needs four points in a cover.
+
+For even $q\ge2$ take Cai's sum of $q$ disjoint blocks over $\C$ \cite[Section~5]{cai}. To obtain a partner of degree $q$, we pair the blocks and multiply their differences, extending the two-block construction of \cite[Section~1]{vone}.
+\[
+ P=\sum_{i=1}^q D_i,\qquad
+ Q=\prod_{i=1}^{q/2}(D_{2i-1}-D_{2i}).
+\]
+Each sum $D_{2i-1}+D_{2i}$ annihilates the corresponding difference, so $PQ=0$. Every product of $q+1$ blocks repeats a factor, so $P^{q+1}=0$. Also $Q^2=(-2)^{q/2}\prod_i D_i\ne0$. Every term of $Q$ contains an edge of $P$. Thus $t(P,Q)=t(P)=4q$.
+
+For odd $q\ge3$ start with $q-1$ blocks. Add to $P$ a disjoint four-clique $R$ with opposite-edge weights $1,\omega,\omega^2$ and multiply $Q$ by the sum $L$ of its four variables. Every triangle has weight sum zero, so $RL=0$. The weights $1,1,-2$ from the original example \cite[p.~11]{vone} have the same property. Our choice also gives $R^2=0$. Hence again $PQ=0$ and $P^{q+1}=0$. The four-clique adds three points to the cover, giving $4(q-1)+3=4q-1$.
+
+For triples, $P=D_1+D_2+R$ and $Q=(D_1-D_2)L$ give the three cliques in the opening example. For four-sets the four blocks require sixteen points, three more than Pouzet's lower bound.
+
+\para{Proof idea.}
+The equation $PQ=0$ allows cancellation between different edges. What if the edges through each vertex already cancel separately? Write $L_i=\sum_{j\ne i}P_{ij}x_j$ for the \emph{row} at $i$. A nonzero form $B$ with $x_iL_iB=0$ for every $i$ is a \emph{row witness}. On a finite set let $w(P)$ be its least possible degree. We prove
+\[
+                         t(P)\le 2w(P),
+\]
+with equality only for disjoint five-point blocks up to isolates.
+
+To see where the factor two comes from, pick a vertex $v$. If a witness survives deletion of $v$, each surviving term contains at least half the neighbors of $v$. Taking all the neighbors in the cover therefore costs at most twice the degree we can remove from the witness. We continue on the remaining graph. Theorem~\ref{stability} also describes near equality. For instance, if $t(P)=2w(P)-1$, deleting at most one vertex leaves blocks, isolates and a graph in which every three vertices span an edge.
+
+Now let $P^r$ be the last nonzero power of $P$. It is itself a row witness, so $t(P)\le4r$. The difficulty is that $r$ can exceed $q$. In that case every term of $P^r$ meets every term of $Q$. We choose two such terms with as few common points as possible. After a restriction, this choice forces a set of $k$ points into every surviving term of $P^r$. Taking these points in the cover costs $k$, but factoring them out of the witness saves $2k$ in the row bound. A second cover takes the same $k$ points and uses a vanishing power on the rest. Averaging the two estimates cancels $k$.
+
+For the sharp joint bound it would suffice to prove $w(P)\le2q$ whenever $PQ=0$ and $Q\ne0$ has degree $q\ge2$ (Theorem~\ref{witnessjoint}). We verify this in several cases. Section~\ref{rate} relates the question to an additive quantity $c(P)$.
+
+\para{Guide to the paper.}
+For the matching theorem, read the finite restriction argument and Lemma~\ref{lin} in Section~\ref{prelim}, then Section~\ref{matching}. For the general upper bound, Sections~\ref{powers}--\ref{bounds} give the row estimate, pass from graph covers to joint covers and prove a first bound. Corollary~\ref{gap} gives $4q$ whenever the graph cover number exceeds the fractional matching number by at most $(q+1)/2$.
+
+Section~\ref{components} introduces the cost $c$ of a quadratic. From there one can go directly to Proposition~\ref{longstring} and Theorem~\ref{rounding} for the improved general bound. Sections~\ref{stab} and~\ref{rate} treat stability and the limiting ratios.
+
+For the small degrees, start with the induction table in Section~\ref{small}. Section~\ref{triples} gives the proof for triples, four-sets and five-sets. Its first table lists the cases that can arise in each degree. Section~\ref{costfive} studies what a pair requiring twenty-one points would have to look like.
+
+The table collects the notation used across sections. Letters for individual terms in a decomposition are local to the argument.
+\[
+\begin{array}{@{}lll@{}}
+ \text{Quantity}&\text{Meaning}&\text{Section}\\ \hline
+ t(P),\ t(P,Q) &\text{Minimum graph and joint cover sizes}&\ref{sec:problem}\\
+ \tau(2,q)&\text{Sharp uniform joint bound in characteristic zero}&\ref{sec:problem}\\
+ F|_X,\ F_{-X}&\text{Restriction to }X\text{ and deletion of }X&\ref{prelim}\\
+ \ann F &\text{Space of linear forms killing }F &\ref{prelim}\\
+ r &\text{Largest exponent with }P^r\ne0 &\ref{prelim}\\
+ \rho(D,B;U)&\text{Least cover size including }U\text{ and a term of }B&\ref{powers}\\
+ w(P)&\text{Least degree of a row witness}&\ref{bounds}\\
+ c(P)&\text{Least }a+h\text{ with }P^{h+1}Z=0,\ Z\ne0,\ \deg Z=a&\ref{components}
+\end{array}
+\]
+
+\section{Restrictions and linear forms}\label{prelim}
+A restriction keeps just the terms inside a chosen set. More generally, we can prescribe exactly which points of a set occur in a term and collect the remaining factors.
+
+For $X\subseteq V$ write
+\[
+       F=\sum_{T\subseteq X} x^T F_T,\qquad
+       F_T=\sum_{U\subseteq V\setminus X}F(T\cup U)x^U ,
+\]
+where both sums run over finite subsets and $F$ is zero on sets of the wrong size. Here $F_T$ is a form in the variables off $X$. We call it the \emph{coefficient on $T$ in the $X$ variables}. The \emph{$X$-degree} of a term is the number of points it uses in $X$. The degrees on two disjoint parts give its \emph{bidegree}. The least $X$-degree is the least $|T|$ with $F_T\ne0$.
+
+Write $F|_X$ for restriction to $X$ and $F_{-X}=F|_{V\setminus X}$ for deletion of $X$, so $F_{-X}=F_\varnothing$ in this expansion. A form \emph{survives} if its restriction is nonzero. We use $\ann F$ for the space of linear annihilators of $F$. A linear form is \emph{full} on a set if all its coefficients there are nonzero. The support $\supp L$ of a linear form $L$ is the set of its active points.
+
+It suffices to prove a uniform upper bound on finite sets. If $b$ vertices do not suffice, choose an uncovered term, branch on the choice of one of its points and continue through depth $b$, including a final uncovered term at every leaf. The union of these terms, together with one term of each nonzero form, gives a finite restriction with the same failure. A prescribed nonzero power or product can likewise be retained. A row witness survives on retaining one of its terms, since its equations commute with restriction. For equality in a bound $b$, start with a finite restriction requiring $b$ points and enlarge it arbitrarily. If equality forces a graph with a fixed number of active vertices, no enlargement can add another active vertex.
+
+On a finite set a \emph{generic combination} of finitely many forms has support equal to the union of their supports. Indeed it suffices to avoid finitely many proper linear subspaces of the coefficient space, which is possible over an infinite field. The same argument applies to any family by choosing a basis of its span. We may embed the finitely generated coefficient field in $\C$. Matrix ranks are unchanged by this embedding. Whenever we take inner products, we work over $\C$ with a positive definite Hermitian inner product, linear in its first argument. The squarefree monomials are orthonormal unless another basis is specified. The block normalization works over the original field. Unless otherwise indicated the auxiliary arguments are on finite sets.
+
+After scaling, multiplication by $L^d$ on the active variables has matrix $d!$ times the inclusion matrix of $k$-sets in $(k+d)$-sets. Its full column rank in the range below is classical \cite[Corollary~1]{gottlieb}, \cite[p.~315]{kantor}. See also Wilson's diagonal form \cite[Theorem~2]{wil} and, for $d=1$, Pouzet \cite[Theorem~3.3]{p}. We include a short proof.
+
+\begin{lemma}\label{lin}
+Multiplication by $L^d$, with $L$ linear and $d\ge1$, is injective in degree $k\ge0$ if $|\supp L|\ge2k+d$. A nonzero quadratic with a nonzero linear annihilator has a cover of size at most two or is supported on at most four vertices. In particular three points suffice.
+\end{lemma}
+\begin{proof}
+Suppose $L^d F=0$. Scale the active variables so that $L$ is their sum and fix a monomial in the other variables. This only lowers the degree under consideration, so we can assume all variables active. To recover the coefficient $F_T$ of a given $k$-set $T$, restrict to $2k+d$ points containing $T$. For each $k$-set $B$ we have $\sum_{S\cap B=\varnothing}F_S=0$ by taking the coefficient on its complement and dividing by $d!$. For $C\subseteq T$ sum over $B\supseteq C$. Each $S$ disjoint from $C$ is counted $\binom{k+d-|C|}{k-|C|}$ times. The disjoint sum therefore vanishes for every $C\subseteq T$. Inclusion--exclusion gives $F_T=0$.
+
+If $LF=0$ for a nonzero quadratic $F$ and $L\ne0$, then $|\supp L|\le4$. Every edge meets $\supp L$ by comparison of coefficients. For $|\supp L|\ge3$ the row from each outside point is a linear form killed by $L$, hence zero. This proves the claim.
+\end{proof}
+
+We call the following consequence the \emph{half-support bound}. If $LB=0$ and $L$ has $s$ active points, every term of $B$ uses at least $s/2$ of them. Fix the monomial outside the support of $L$ and apply injectivity in degrees below $s/2$.
+
+If only one of two nonzero quadratics with zero product survives a restriction, its graph there needs at most three cover vertices. Indeed, expand the vanishing form in the variables outside the restriction. A nonzero coefficient of least degree in those variables kills the surviving restriction and must be linear, since a nonzero scalar cannot kill it.
+
+In a \emph{star} all the edges have a common endpoint. The next description comes from the pairs problem \cite[Lemma~4]{vone}. We give the details in the form needed here. A quadratic $F$ is \emph{square-zero} if $F^2=0$.
+\begin{lemma}\label{sq}
+A nonzero square-zero quadratic is a star, is supported on at most four vertices, or is a five-point block. A block has no nonzero linear annihilator.
+\end{lemma}
+\begin{proof}
+Take a vertex $v$ of maximum degree and write $F=x_v L+R$. The coefficient of $x_v$ in $F^2$ is $2LR$, so $LR=0$. At degree at least five, $R=0$ by Lemma~\ref{lin}. At degree at most two, two disjoint edges would require a second matching on their endpoints to cancel their product. This gives a four-cycle, and any further edge would give an uncancelled product. A graph with no disjoint edges is a star or a triangle.
+
+At degree three or four, $R$ is confined to the neighbors of $v$ by the proof of Lemma~\ref{lin}. With four neighbors and $R\ne0$, scale $L$ to the sum. The coefficients of $R$ sum to zero on each triangle. Adding two triangle equations and subtracting the other two shows that opposite edges have equal weights $a,b,c$. Thus $a+b+c=0$ and $R^2=0$ gives $a^2+b^2+c^2=0$. Hence $ab\ne0$ and $a/b$ is a primitive cube root of unity. Scaling and relabeling give \eqref{five}. A block needs four cover vertices, so Lemma~\ref{lin} excludes a linear annihilator.
+\end{proof}
+
+We will often extract a coefficient from a zero product. If $P^b Z=0$ with $b\ge1$, write $P=F+x_iL$ and $Z=G+x_iH$ with the coefficients independent of $x_i$. Then
+\begin{equation}\label{deletion}
+ F^bG=0,\qquad F^bH=-bF^{b-1}LG,\qquad F^{b+1}H=0.
+\end{equation}
+Multiply the second identity by $F$ to get the third. Starting from $PQ=0$, each extraction raises the exponent by one. Extracting all $q$ points of a term $T$ of $Q$ leaves the nonzero scalar $Q(T)$, so $(P_{-T})^{q+1}=0$. This is Khrulev's coefficient test \cite[Ch.~4, Lemma~2.1]{kh} in the form used by Cai \cite[Lemma~2.1]{cai}.
+
+We call the largest $r$ with $P^r\ne0$ the \emph{last exponent}, with $r=0$ for the zero quadratic. On restoring one vertex it goes up by at most one, since $P^j=F^j+jx_iLF^{j-1}$.
+
+\begin{lemma}\label{block}
+For a five-point block $U$ and linear $M$ on its vertices, $M^2U=0$ implies $M$ uses at most one vertex. A square-zero quadratic on four active vertices with a nonstar graph and a nonzero linear annihilator is a complete graph, with a one-dimensional annihilator spanned by a full linear form.
+\end{lemma}
+\begin{proof}
+If $M$ uses two or three points, take two active and two inactive points. The coefficient of $M^2U$ on these four points is twice the product of the two active coefficients and the edge weight on the inactive pair, so it is nonzero. For support size four, use injectivity of multiplication by $M^2$ on the row of the omitted vertex. At five, normalize $M$ to the sum. All four-set edge sums of $U$ vanish, hence so do all row sums by addition and subtraction. But the weighted adjacency matrix of $U$ is nonsingular. In the normalization \eqref{five} its three nonconstant sign vectors on the last four vertices have eigenvalues $2,2\omega,2\omega^2$, and the remaining two-dimensional matrix has determinant $-4$. Vertex scalings preserve nonsingularity.
+
+For the second assertion a one-point annihilator gives a star. Two active coefficients, normalized to one, give a form $(x_1-x_2)M+b x_1x_2$ whose square forces $M$ to use at most one point. An annihilator on three points would confine the quadratic to those three by the proof of Lemma~\ref{lin}. With four, normalize the annihilator to the sum. Triangle sums give opposite weights $a,b,c$ with $a+b+c=0$. The square gives $a^2+b^2+c^2=0$, so $abc\ne0$. The four equations for a linear annihilator come from triples. Their matrix has eigenvalues $0,2a,2b,2c$ when triangles are indexed by their missing vertex.
+\end{proof}
+
+A useful consequence on four points is that if $l,N$ are linear, $l$ is full and $lN^2=0$, then $N$ uses at most one point. With two or three take a triple using exactly two. With four, the sums of $l_i/N_i$ on all triples vanish, which is impossible.
+
+\section{When a matching certifies the cover size}\label{matching}
+
+To prove Theorem~\ref{bip} we fix a minimum vertex cover $X$ and ask whether any term of $Q$ misses $X$. We first show how to attain equality over every field of characteristic zero.
+
+Use Pouzet's two blocks \cite[Lemma~4.1]{p} with Cai's coefficients \cite[Section~4]{cai} divided by $q!$. On each side $X=A,B$ fix a $q$-set $J$ and give each $q$-set $T$ in $X$ the coefficient
+\[
+               (Q_X)_T=(-1)^j\binom qj^{-1},\qquad j=|T\cap J|.
+\]
+In a $(q+1)$-set meeting $J$ in $i$ points, deleting a point of $J$ gives $i$ summands of one sign. Deleting any other point gives $q+1-i$ summands of the opposite sign. Their sum vanishes since $i/\binom q{i-1}=(q+1-i)/\binom qi$. Hence $PQ=0$. Any cover of the complete bipartite graph contains an entire side, since two omitted vertices on opposite sides would leave their edge uncovered. On the other side it must meet all $q$-sets, costing another $q+1$ points. This proves sharpness. At $q=2$ the three matching weights on each side are $1,-1/2,-1/2$. Exchanging the factors and rescaling gives Pouzet's example \cite[Example~4.4]{p}, as in \cite[Section~1]{vone}.
+
+We now turn to the upper bound. For any graph cover $X$, let $\mu_X$ be the largest size of a matching across the cut, using only edges with exactly one endpoint in $X$. The next estimate allows edges inside $X$.
+
+\begin{lemma}\label{crossmatch}
+Let $P,Q$ satisfy \eqref{conv} on a finite set, with $P,Q\ne0$ and $q\ge1$. For a graph cover $X$, let $b$ be the smallest number of points of $X$ in a term of $Q$. Then
+\[
+                   \mu_X\le2q+2\min(b,q-b).
+\]
+The inequality is strict when $0<b<q$. In particular $\mu_X\le3q-1$.
+\end{lemma}
+\begin{proof}
+Let $C$ be the crossing part of $P$ and $R$ the part of $Q$ of degree $b$ in $X$. In degree $b+1$ in $X$, \eqref{conv} gives $CR=0$. Indeed, the complement of $X$ is independent, meaning it contains no edge, and an edge within $X$ would require a term of $Q$ with only $b-1$ points in $X$. Name the two sides $A,B$ so that the degree $a$ of $R$ in $A$ is $\min(b,q-b)$. Write
+\[
+             C=\sum_{i\in A}x_i L_i,\qquad R=\sum_{|T|=a}x^T R_T
+\]
+with coefficients on $B$. Fix $T$ with $R_T\ne0$. For any $(a+1)$-set $J\subseteq A\setminus T$ we have
+\begin{equation}\label{crossproduct}
+                         R_T\prod_{i\in J} L_i=0 .
+\end{equation}
+Indeed put $U=T\cup J$. We turn the equations with row coefficients into unweighted subset sums, without dividing by a row. For every $(a+1)$-set $S$ of $U$, multiply the coefficient equation on $S$ by $\prod_{i\in U\setminus S}L_i$. We obtain
+\[
+   \sum_{\substack{D\subset S\\|D|=a}} R_D\prod_{i\in U\setminus D}L_i=0 .
+\]
+These are the equations for multiplication by the sum of the variables of $U$ in degree $a$. Lemma~\ref{lin} on $2a+1$ points, applied coefficientwise on $B$, makes every summand zero.
+
+Now choose $J\subseteq A\setminus T$ maximal with $W=R_T\prod_{i\in J}L_i\ne0$. Then $j=|J|\le a$ and all remaining rows outside $T\cup J$ kill $W$. A generic combination has as its support the union of their neighborhoods. Its size is at most $2\deg W=2(q-a+j)$ by Lemma~\ref{lin}. Together with $T\cup J$ this covers $C$ at cost at most $a+j+2(q-a+j)\le2q+2a$. Each matching edge uses a different cover vertex, giving the asserted inequality.
+
+To prove strictness when $a>0$, suppose $\mu_X=2q+2a$. Then $j=a$ and the union $Y$ of the remaining neighborhoods has size $2q$. Fix a matching of size $\mu_X$. It saturates every vertex of $T\cup J\cup Y$ and meets this cover only once on each edge. In particular the rows outside $T\cup J$ match onto $Y$. Deleting any one of these rows leaves their support union equal to $Y$. Indeed, at least $2q-1$ points remain by the matching. If one point $y$ is lost, a generic combination of the other rows kills $W$ and has support $Y\setminus\{y\}$. Every term of $W$ then uses $q$ points there by Lemma~\ref{lin}. Thus $W$ uses no $y$. The coefficient of $y$ in its product with the deleted row is a nonzero multiple of $W$, a contradiction.
+
+Choose $i\in J$ and remove $L_i$ from the product defining $W$, leaving a nonzero form of degree $q-1$. Some row outside $T\cup J$ multiplies this form nontrivially, since a generic combination is injective in degree $q-1$. Exchange its index with $i$. The new product is still maximal by \eqref{crossproduct}. Deleting the row just used for the exchange left the union $Y$ unchanged. The remaining rows now also include $L_i$. But $i$ is matched outside $Y$, giving support union larger than $2q$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{bip}]
+First work on a finite set. Write $e_X=t(P)-\mu_X$ for any minimum cover $X$. We will prove
+\begin{equation}\label{defectmatch}
+             t(P,Q)\le 3q+e_X
+\end{equation}
+unless we have the displayed example in the theorem. Under its matching hypothesis every matching of size $t(P)$ crosses the cut on each edge, so $e_X=0$.
+
+If $X$ meets every term of $Q$, Lemma~\ref{crossmatch} suffices. Otherwise $Q_0=Q|_{V\setminus X}\ne0$. Every row from $X$ to its complement is nonzero by minimality and kills $Q_0$ by comparison of one $X$-variable. Their support union $Y$ has size at most $2q$, again by a generic combination. Hence $\mu_X\le 2q$. For any one such row of support size $u$, each term of $Q_0$ uses at least $u/2$ of those points by Lemma~\ref{lin}, fixing the monomial outside the support. Adding any $\lfloor u/2\rfloor+1$ of those points to $X$ suffices. This proves \eqref{defectmatch} unless $\mu_X=2q$ and every row is full on the same $2q$ points.
+
+In this last case $Q_0$ lives entirely on $Y$. If even one $q$-set of $Y$ is missing, take its complement in $Y$ to finish the cover. Otherwise the rows are proportional. Indeed a nonzero linear combination with support of size $u<2q$ would be contradicted by a term meeting it in just $\max(0,u-q)<u/2$ points. Scale variables so all the rows equal $L_Y$. For $i,j\in X$ we have
+\[
+                 P_{ij}Q_0+L_Y(Q_i+Q_j)=0,
+\]
+where $Q_i$ is the coefficient on $\{i\}$ in the $X$ variables. Multiplying by $L_Y$ and using injectivity of $L_Y^2$ in degree $q-1$ gives $Q_i+Q_j=0$. Substitution then gives $P_{ij}Q_0=0$, so $P_{ij}=0$. Thus $P=L_X L_Y$. Since $Y$ covers $P$, minimality gives $|X|=2q$.
+
+Multiplication by $L_XL_Y$ is injective on each bidegree with both degrees below $q$, by Lemma~\ref{lin} on the separate factors. Fixing also the isolate monomial gives $Q=Q_X+Q_Y$, supported separately on the two sides and killed there by their respective sums. Both must have full support for equality by the same complement argument.
+
+On an infinite set $t(P)$ is finite by Pouzet's theorem. Take a finite restriction retaining a maximum matching and a term of $Q$. The matching and the original cover certify the same minimum size on every enlargement. At equality, Section~\ref{prelim} fixes the active graph on a finite restriction. Any further term of $Q$ using an isolate would violate the finite classification on an enlargement containing it.
+\end{proof}
+
+Corollary~\ref{gap} gives a bound in terms of the gap between the graph cover number and the fractional matching number.
+
+\section{Covers from a vanishing power}\label{powers}
+What makes a power useful for covering a graph? If $D^r$ is the last nonzero power of a quadratic, then every coefficient of $D^{r+1}$ vanishes even when we restrict the sum to products using a specified vertex in the first factor. These separate equations let us cover all edges through a vertex by taking its neighbors and then work on the remaining graph.
+
+Cai's proof of the $4r$ bound combines several rows after a common deletion \cite[Lemma~2.2 and Section~5]{cai}. We give a proof that keeps track of prescribed vertices and of equality. Let $D$ be a quadratic and let $L_i=\sum_{j\ne i}D_{ij}x_j$ be its row at $i$. Call a nonzero homogeneous form $B$ of degree $m$ a \emph{row witness} if
+\begin{equation}\label{req}
+                   x_iL_iB=0\qquad(i\in V).
+\end{equation}
+If $D^r\ne0$ and $D^{r+1}=0$, then $D^r$ is a row witness. Indeed the part of $D^{r+1}$ containing $x_i$ equals $(r+1)x_iL_iD^r$.
+
+We need a refinement of the half-support bound at the middle degree. Suppose $LB=0$ and $L$ has $2b$ active points. Then the coefficients on complementary $b$-sets of active variables are proportional, with nonzero proportionality factor. To see this, scale $L$ to the sum and fix a $b$-set. Let $a_j$ be the sum of the coefficients on $b$-sets meeting it in $j$ points. Summing the equations on $(b+1)$-sets meeting it in $j$ points gives $(b-j+1)a_{j-1}+ja_j=0$ for $1\le j\le b$. Thus $a_b=(-1)^b a_0$, also for coefficients that are polynomials in exterior variables.
+
+\begin{lemma}\label{rows}
+Let $B$ be a row witness of degree $m$ for $D$. Let $U$ be the union of the supports of a family of linear annihilators of $B$. Call the points of $U$ \emph{marked}. Write $\rho(D,B;U)$ for the minimum size of a graph cover of $D$ containing all the marks and all points of at least one term of $B$. Then
+\[
+                      t(D)\le \rho(D,B;U)\le 2m .
+\]
+At equality on the right, $|U|$ is even, no edge crosses from $U$ to its complement, and every nonzero coefficient of degree $|U|/2$ in the marked variables gives unmarked equality on the exterior. At unmarked equality ($U=\varnothing$), $B$ has no nonzero linear annihilator, all active components are odd cliques and $t(D)=2m$.
+\end{lemma}
+\begin{proof}
+Induct on the number of vertices, counting isolates. On the current graph we first construct an unmarked cover, then treat prescribed marks, and finally analyze unmarked equality. In proving the marked assertion we will use unmarked equality only on smaller graphs. On an edgeless graph take a term of $B$, with equality only at $m=0$. Otherwise choose an active $v$. If $x_v$ divides $B$, delete $v$ and divide it out. The row equations persist and restoring $v$ costs one, giving strict inequality. In the other case set $x_v=0$. The surviving form is killed by $L_v$ by \eqref{req}.
+
+Now expand this restriction in the $s$ neighbor variables. Choose a nonzero coefficient $B_T$ of least degree $e=|T|$ in them. Thus $e\ge s/2$. On the exterior of the closed neighborhood, $B_T$ satisfies the row equations, since a contribution using a neighbor would require a smaller coefficient. Taking all $s$ neighbors and the inductive cover on the exterior costs at most $s+2(m-e)\le2m$ and retains a term. Moreover, for any neighbor $z$ omitted by $T$, the row from $z$ to the exterior kills $B_T$. Compare the equation at $z$ on $T\cup\{z\}$ in the neighbor variables.
+
+For nonempty $U$, apply the same least-degree step directly on $U$ without deleting a vertex. A generic linear combination of the prescribed annihilators has this support, since the field is infinite. If the minimum with these marks equals $2m$, we must have $e=|U|/2$ and equality on the exterior for every least coefficient $B_T$. Every marked point is omitted by some least index by complementarity. Its row to the exterior kills the corresponding coefficient and so vanishes by the unmarked equality assertion on the smaller graph. This proves the marked assertion.
+
+At unmarked equality a nonempty set of marks would give marked equality too. Choose a least index omitting one mark and retain a term of its exterior coefficient. We can leave that mark out of the cover since no edge crosses the cut and the other marks cover every edge within $U$. This contradicts equality. Finally, repeat the construction at any active $v$. Equality forces $2e=s$ and unmarked equality on the exterior. Complementarity lets us omit each neighbor in turn from a least index. Its row to the exterior must vanish. Thus the degree of $v$ is even and its closed neighborhood is a component. This holds at every active vertex, so any two vertices in the same component are adjacent. Every active component is therefore an odd clique.
+
+Write the clique orders as $2b_j+1$. Fix a term of $B$. On fixing its monomial outside any one clique, we get a row witness there, so the term uses at least $b_j$ points of that clique. Put $b=\sum_j b_j\le m$. A cover containing the term costs at most $2b+(m-b)$. Indeed, omit a vertex outside the term in each clique if possible. A whole clique in the term or an isolate in the term costs just one extra point and uses at least one of the $m-b$ excess degrees. Hence $b=m$ at equality.
+\end{proof}
+
+\begin{theorem}\label{rowrigid}
+If a nonzero quadratic $D$ has a row witness of degree $m$ and $t(D)=2m$, then $m$ is even and $D$ consists of $m/2$ disjoint five-point blocks up to isolates.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{rows} gives odd cliques. Fix a term of the witness. On each clique, fixing its monomial off the clique gives a nonzero row witness there. Its degree is at least half the cover number by Lemma~\ref{rows}. Since the degrees sum to at most $m$, they all attain equality.
+
+Consider one clique on $2b+1$ vertices with weights $a_{ij}$ and a degree-$b$ row witness $W$. Every $b$-set occurs in $W$. Indeed, a disjoint pair of $b$-sets omits a point $i$, and the restriction off $i$ is killed by the row at $i$. The middle-degree identity gives simultaneous nonvanishing on the pair. Two $b$-sets differing at one point have a common disjoint $b$-set, so this propagates to every set. A triangle is impossible since its three equations have determinant up to sign twice the product of the weights.
+
+To rule out $b\ge3$, consider the symmetric matrix $R$ with $R_{ii}=0$ and $R_{ij}=1/a_{ij}$ for $i\ne j$. Write
+\[
+       D_i=\sum_j R_{ij}\partial_j,
+\]
+where $\partial_j$ removes $x_j$ from monomials containing it and kills the others. These linear maps commute. Fix $i$ and set $y_j=a_{ij}x_j$ for $j\ne i$. Take the squarefree monomials in the $y_j$ to be orthonormal. Multiplication $M$ by $\sum_{j\ne i}y_j$ then has adjoint $M^*=D_i$, since deleting $y_j$ acts as $a_{ij}^{-1}\partial_j$. On each degree-$k$ monomial the mixed terms in $M^*M-MM^*$ cancel, leaving $(2b-2k)$ times that monomial. Thus $\|Mf\|=\|M^*f\|$ in degree $b$. Since $M$ kills the restriction of $W$ off $i$, so does $D_i$. Write $D_iW=x_i U_i$ with $U_i$ independent of $x_i$.
+
+Comparing $D_jD_iW$ and $D_iD_jW$ on sets avoiding both indices shows that $U_i,U_j$ agree there since $R_{ij}=R_{ji}\ne0$. They are restrictions of a common array $U$ on $(b-2)$-sets. Comparing on $\{i\}\cup T$, with $|T|=b-3$ and $T$ avoiding $i,j$, gives
+\[
+ \sum_{k\notin T\cup\{i,j\}}R_{jk}U_{T\cup\{k\}}=R_{ij}U_{T\cup\{i\}}.
+\]
+Fix $j,T$ and vary $i$. There are $(2b+1)-1-(b-3)=b+3$ possible indices. Adding the right-hand term to the left shows that twice each term equals their common total. Summing over $i$ gives zero total and hence zero for every term. Thus $D_iW=0$ for every $i$.
+
+Replace each monomial of $W$ by its complement on the clique. The resulting form has full support in degree $b+1$, and each row of $R$ now gives a linear annihilator. Since a principal three-by-three submatrix has determinant $2R_{12}R_{23}R_{31}\ne0$, some nonzero row combination vanishes on two coordinates. Its support has size $0<u\le2b-1$. Some term of the complementary form uses only $\max(0,u-b)<u/2$ of these points, contradicting the half-support bound.
+
+It remains to treat the five vertices at $b=2$. Add the row equations at $i,j$ on a four-set $\{i,j,k,l\}$ and subtract those at $k,l$. This gives $2(a_{ij}W_{kl}-a_{kl}W_{ij})=0$. Therefore $W_{ij}/a_{ij}$ is constant on disjoint pairs and hence on all pairs. Summing the row equations gives $DW=0$ on this clique, so its quadratic has square zero. Apply Lemma~\ref{sq}.
+\end{proof}
+
+\begin{theorem}\label{power}
+If $P^{h+1}=0$ for a quadratic $P$ and $h\ge1$, then $t(P)\le4h$. Equality holds exactly for a sum of $h$ disjoint five-point blocks up to isolates.
+\end{theorem}
+\begin{proof}
+If $P\ne0$, its last nonzero power $P^r$ is a row witness of degree $2r\le2h$. Apply Lemma~\ref{rows} and Theorem~\ref{rowrigid}. Conversely the indicated sum has last exponent $h$ by disjointness and needs four points per block.
+\end{proof}
+The power bound gives a short proof of the nine-vertex obstruction \cite[Lemma~6]{vone} in characteristic zero. It will let us omit two points from a cover in Section~\ref{joint}.
+
+\begin{lemma}\label{nine}
+If two nonzero quadratics $P,Q$ have zero product, the union of their graphs contains no nine-clique.
+\end{lemma}
+\begin{proof}
+Restrict to nine vertices forming a clique. Both forms survive by the observation after Lemma~\ref{lin}. Each vertex has degree at least four in each graph. Indeed, if $v$ has five nonneighbors in $Q$, its $P$-row there is full and kills $Q$ on those five points. By injectivity the restriction of $Q$ to those five points vanishes. Only $P$ survives on the six-clique including $v$, again impossible.
+
+If $P^3=Q^3=0$, a generic linear combination has cube zero and graph a nine-clique, contradicting Theorem~\ref{power} and its equality case. We may therefore assume $P^3\ne0$. But $P^4=0$. Otherwise every edge of $Q$ would lie in each term of $P^4$, since deleting its two endpoints kills $P^3$ by \eqref{deletion} and restoring one still leaves the fourth power zero. This would isolate the ninth point in $Q$.
+
+Choose a term $W$ of $P^3$. No edge of $Q$ misses $W$ by \eqref{deletion}. Pick $v$ outside $W$ and write
+\[
+ P=F+x_vL,\qquad Q=R+x_v H,\qquad
+ I=\supp H,\qquad Y=V\setminus(I\cup\{v\}).
+\]
+Put $k=|I|\ge4$. Then $I\subseteq W$ and $N=L|_Y$ is full. We have $F^2H=0$ by \eqref{deletion}, so every term of $F^3$ contains $I$ by applying \eqref{deletion} to each variable of $H$. Thus $F^3=x^I B\ne0$ and $NB=0$ by $P^4=0$. Lemma~\ref{lin} gives $8-k\le 2(6-k)$, hence $k=4$.
+
+Write $F=A+\sum_{i\in I}x_i h_i+D$, with $A,D$ on $I,Y$ respectively and $h_i$ on $Y$. The two points outside $W\cup\{v\}$ have no $Q$-edge, so they give an edge of $D$. Comparing degrees one and two in $I$ in $HF^2=0$ gives $D^2=0$ and $h_iD=0$, since multiplication by $H$ is injective on linear forms. Every point of $Y$ is active in $D$. Otherwise all $h_i$ miss that point, so $B$ misses it too, impossible since the coefficient of that point in $NB$ would be a nonzero multiple of $B$.
+
+Whenever the crossing part has square zero we have $F^3=3A^2D$, since $|I|=4$ and $h_iD=0$. Then $B$ is a nonzero multiple of $D$, so $ND=0$. This applies if all $h_i$ vanish. It excludes a star, since then all $h_i$ are supported on the center by injectivity on the three leaves, whereas $N$ is full. In the remaining case of a nonstar with some $h_i\ne0$, Lemma~\ref{block} gives $\sum x_i h_i=cM$ with $c$ linear on $I$ and $M$ full on $Y$ spanning $\ann D$. The part of $HF^2=0$ of degree three in $I$ now reads
+\[
+              2(HA)D+(Hc^2)M^2=0 .
+\]
+The forms $D,M^2$ are independent since $MD=0$ and $M^3\ne0$. Thus $Hc^2=0$, so $c$ uses at most one point by the observation after Lemma~\ref{block}. Again $F^3=3A^2D$, hence $ND=0$.
+
+Finally $FH+LR=0$ gives $N R|_Y=0$. Write $R_i$ for the row of $R$ from $i$ into $Y$. Writing $L_i$ for the coefficient of $x_i$ in $L$, comparison of a single $I$-variable gives $H_iD+L_i R|_Y+N R_i=0$. Multiplying by $N$ shows $N^2R_i=0$, so $R_i=0$ by Lemma~\ref{lin}. Each vertex of $Y$ now has no $Q$-neighbor in $I\cup\{v\}$, so its $Q$-degree is at most three, a contradiction.
+\end{proof}
+
+\section{From graph covers to joint covers}\label{joint}
+
+A vertex cover of $P$ can miss a term of $Q$ even if $PQ=0$. In this section we often construct a single cover that works for every possible partner. A \emph{common cover} of $P$ covers its graph and meets every term of every form killed by $P$, in every degree. A graph cover \emph{protects} an edge if it contains both endpoints and all their neighbors.
+
+Protecting just one edge makes a cover common. Indeed, if the cover misses a term $T$ of a form killed by $P$, adjoin the endpoints of the protected edge to $T$. No other edge lies in the resulting set, so its product coefficient has exactly one nonzero summand. We can also build common covers by deletion. Take the deleted points together with a common cover of the restriction. This works because restriction preserves zero products. Adding isolates does not affect a common cover, since each coefficient in the isolate variables is itself killed by $P$.
+
+We follow the distance layers from a vertex $v$ of a missed edge. Each layer uses at most two cover vertices per degree removed from the witness. A strict saving lets us pay for $v$ as well, thereby protecting an edge. The main issue is how to save one more point.
+
+\begin{lemma}\label{bfs}
+Suppose the active graph of $P$ is connected, $t(P)\ge5$, and some term of a row witness $B$ of degree $m\ge4$ misses an edge of $P$. Then either $t(P)=2m$ or $P$ has a common cover of size at most $2m-1$.
+\end{lemma}
+\begin{proof}
+If $\ann P=0$ and $P\ne0$, every term of any annihilator uses at least two active points of $P$. Fix the monomial on its isolates and compare coefficients to exclude a nonzero scalar or linear annihilator. In particular, all but one active point give a common cover when the graph needs at least four points, by Lemma~\ref{lin}.
+
+We also use the following consequence of Lemma~\ref{rows}. At equality in the unmarked bound, a nonempty graph has a common cover of minimum size. By Theorem~\ref{rowrigid} the active graph consists of disjoint five-point blocks. Restrict off minimum covers of all but one block. Four vertices in the last block suffice since it has no linear annihilator and the remaining exterior points are isolates.
+
+\para{Distance layers.}
+Choose a term of $B$ and an edge it misses so that one endpoint $v$ has the least degree possible over all such choices. Put $X_0=\{v\}$ and let $X_i$ consist of the points at distance $i$ from $v$. Keep isolates in the exterior throughout. See Figure~\ref{fig:layers}. After deleting $v$, the restriction $B_1$ of $B$ is nonzero and is killed by the row at $v$, of support $X_1$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.88\linewidth]{fig/layers.pdf}
+\caption{Distance layers in Lemma~\ref{bfs}. For $i\ge2$, taking $v$ and the shaded layers protects $vz$ because both endpoints have all their neighbors in $X_0\cup X_1\cup X_2$. Only the graph on $J$ remains to be covered. At $i=1$ we must also take the neighbors of $z$ in $X_2$.}
+\label{fig:layers}
+\end{figure}
+
+At step $i\ge1$ we have a row witness $B_i$ on the graph remaining after removal of $X_0,\ldots,X_{i-1}$. It is killed by a linear form with support $X_i$. For $s_i=|X_i|>0$, take a nonzero coefficient $B_{i+1}$ of least degree $e_i$ in $X_i$, indexed by $T\subseteq X_i$ with $|T|=e_i$. As in Lemma~\ref{rows}, $2e_i\ge s_i$, the coefficient is a row witness on the remaining vertices, which we call the exterior, and every $z\in X_i\setminus T$ has its row into the exterior killing $B_{i+1}$. Indeed, compare the equation at $z$ on $T\cup\{z\}$ in $X_i$.
+
+If $2e_i=s_i$, the complementary coefficient is a nonzero multiple of the same $B_{i+1}$. Hence \emph{all} rows from $X_i$ into the exterior kill it. Their supports have union $X_{i+1}$, so a generic combination gives a linear annihilator with precisely that support. This is the hypothesis needed for the next step.
+
+Suppose every step gives equality. Then the number of active points is $1+\sum_i s_i\le 2m+1$. If there are at most $2m$ active points, take all but one by the observation on linear annihilators. On $2m+1$ points a complete graph gives $t(P)=2m$. Otherwise there is a nonedge that is also absent from every quadratic annihilator on the active points. Indeed, if there are any nonzero such annihilators, take a generic combination realizing their union. Lemma~\ref{nine} gives a missing pair in the union, since there are at least nine active points. Taking all active points except the chosen pair works for every annihilator, by again fixing its monomial on the isolates.
+
+\para{The first strict step.}
+Let $i$ be first with $\delta=2e_i-s_i>0$. Put $L=X_1\cup\cdots\cup X_i$, let $J$ be the exterior of $L\cup\{v\}$, and put $k=\deg B_{i+1}$. Then
+\[
+                    |L|+2k=2m-\delta.
+\]
+Suppose no common cover of size at most $2m-1$ exists. For $i\ge2$, taking $v,L$ and a minimum cover on $J$ protects an edge from $v$ to $X_1$ since the neighbors of its endpoints are in the first three layers $X_0,X_1,X_2$. This costs at most $1+|L|+2k=2m+1-\delta$. Since $\delta\ge1$ and a common cover must cost at least $2m$, both inequalities are tight. Hence $\delta=1$ and $t(P|_J)=2k$. If $J$ contains an edge, take $L$ and the minimum common cover on $J$ given by equality. This works because $v$ becomes isolated. Hence $J$ is edgeless and $k=0$.
+
+For $i=1$, the chosen term survives deletion of $v$ and omits the other endpoint of the missed edge, so $e_1<s_1$. For any least coefficient and any $z\in X_1\setminus T$, let $U_z$ be the neighbors of $z$ in $J$ and put $W=J\setminus U_z$. Taking $v,L,U_z$ and a minimum cover on $W$ protects $vz$. Its size is $1+|L|+|U_z|+t(P|_W)$. The row of $z$ into $J$ kills $B_2$, so we can mark $U_z$ in Lemma~\ref{rows}. This bounds the last two costs together by $2k$. As before, equality is necessary, so $\delta=1$ and
+\[
+               2k\le |U_z|+t(P|_{W})\le \rho(P|_J,B_2;U_z)\le2k.
+\]
+There are no edges between $U_z$ and $W$, and $W$ attains the unmarked bound for a least coefficient in the marked variables. If either side contains an edge, drop $v$ from the cover. An internal edge of $U_z$ is protected, or we use the minimum common cover on $W$. Thus $J$ is edgeless and $|U_z|=2k$.
+
+Every $y\in U_z$ is omitted by some term of the corresponding $B_2$. Indeed the row of $z$ on $U_z$ kills $B_2$ of degree $k$, so every term lies in $U_z$. Dividing out a compulsory $y$ would contradict injectivity on $2k-1$ variables in degree $k-1$. Thus $yz$ is missed by a term of $B$. By the minimizing choice of $v$, the degree of $y$ is at least $s_1$. Since $J$ is independent, $y$ sees all of $X_1$. Consequently all the sets $U_z$ obtained above coincide, including for different least coefficients.
+
+\para{Saving the last point.}
+In either case $\delta=1$. Call a point of $X_i$ \emph{compulsory} if it belongs to every least index $T$. At most one point is compulsory. Otherwise divide the part of least $X_i$-degree by two compulsory variables. It would be killed by a full linear form on $s_i-2=2e_i-3$ points in degree $e_i-2$, contrary to injectivity. Delete this exceptional point if it exists, at cost $b\in\{0,1\}$. Each other point of $X_i$ is omitted by some least index, so its neighbors in $J$ lie in the common set of size $2k$ above for $i=1$, or form the empty set for $i\ge2$ since the scalar $B_{i+1}$ has zero linear annihilator. As $J$ is independent, at most $1+|L|-b+2k=2m-b$ active points remain. The remaining graph needs at least $5-b\ge4$ points in a cover. Taking all but one of its active points therefore gives total cost at most $2m-1$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Completing a cover]\label{complete}
+Suppose $P\ne0$ has last nonzero exponent $r$ and $PQ=0$, where $Q$ has degree $q$ or is zero. Then $t(P,Q)\le t(P)+q+1$. If $t(P)>r$, one may replace $q+1$ here by $r+1$. If $t(P)>2q$, at most $q$ extra points suffice.
+\end{lemma}
+\begin{proof}
+Take a minimum cover $X$ of $P$. If $B=Q_{-X}$ vanishes, $X$ suffices. Otherwise each row $L_i$ from $i\in X$ into $V\setminus X$ is nonzero by minimality and satisfies $L_i B=0$ by comparison of $x_i$ in the $X$ variables. Every term of $B$ uses at least $\lceil u/2\rceil$ of the $u$ points in $\supp L_i$. Thus $u\le2q$, and adding any $\lfloor u/2\rfloor+1\le q+1$ of these points suffices. This is Cai's completion step \cite[Lemmas~4.1 and 6.1]{cai}, going back to Pouzet \cite[Lemma~2.16]{p}.
+
+If $|X|>r$, choose $r+1$ rows. Their product vanishes, since the coefficient on these $r+1$ variables of $X$ in $P^{r+1}$ is $(r+1)!$ times the product. If every row used at least $2r+1$ points, successive applications of Lemma~\ref{lin} would give a nonzero product. Hence some $u\le2r$.
+
+Now suppose $t(P)>2q$. A generic row combination kills $B$, so the union $T$ of the row supports has size at most $2q$. If $|T|=2q$, we claim that $T$ covers $P$. Every term of $B$ lies in $T$ by the half-support bound. Scale the variables in $P,Q$ so the generic combination becomes $L=\sum_{j\in T}x_j$. Group points of $T$ whose coefficients agree in every row. Choose a row combination $M$ taking distinct values $M_A$ on the classes $A$. For generic $z$, apply the middle-degree argument of Theorem~\ref{rowrigid} to $(L+zM)B=0$ in the variables $(1+zM_A)x_j$ for $j\in A$. In the $x$ variables we obtain
+\[
+             \sum_A \frac{1}{1+zM_A}\sum_{j\in A}\partial_j B=0 .
+\]
+The functions $(1+zM_A)^{-1}$ are linearly independent, so each deletion sum kills $B$. With the squarefree $x$-monomials orthonormal, these are the adjoints of multiplication by the class sums. Every row is a linear combination of class sums, so $B$ is orthogonal to the image of multiplication by each row. Write $B_i$ for the coefficient of $x_i$ when expanding $Q$ in the $X$ variables. For distinct $i,j\in X$, comparing $x_ix_j$ in $PQ$ gives $P_{ij}B+L_iB_j+L_jB_i=0$. Taking the Hermitian inner product with $B$ gives $P_{ij}\|B\|^2=0$, so $P_{ij}=0$. Thus $T$ covers $P$, a contradiction. Hence $|T|\le2q-1$ and at most $q$ extra points suffice.
+\end{proof}
+
+Fractional matchings let us extend the argument beyond the hypothesis of Theorem~\ref{bip}. Write $\nu^*$ for the fractional matching number of the graph of $P$, the supremum of the total weight of a finitely supported nonnegative edge weighting with weight at most one at each vertex.
+
+\begin{corollary}\label{gap}
+Put $g=t(P)-\nu^*$. Under \eqref{conv}, for $P,Q\ne0$ and $q\ge1$,
+\[
+                t(P,Q)\le3q+\max\{1,2g-1\}.
+\]
+In particular $g\le(q+1)/2$ suffices for the bound $4q$.
+\end{corollary}
+\begin{proof}
+On a finite set fix a minimum cover $X$. We have $2\nu^*\le t(P)+\mu_X$. Indeed the load at a vertex is the sum of its incident weights. Summing loads on $X$ counts internal edges twice and crossing edges once, at total cost at most $|X|$. The total crossing weight is at most $\mu_X$ by K\H{o}nig's theorem on the crossing graph. Thus $e_X=t(P)-\mu_X\le2g$.
+
+If $t(P)\le2q$, Lemma~\ref{complete} suffices. Otherwise, if $X$ covers $Q$ as well, Lemma~\ref{crossmatch} gives $t(P)=\mu_X+e_X\le3q-1+e_X$. If $Q$ survives off $X$, the proof of Lemma~\ref{complete} gives $\mu_X\le2q-1$ and at most $q$ further points suffice. This gives the same estimate. On an infinite set retain finite obstructions certifying $t(P)$ and $t(P,Q)$, a term of each form and the endpoints of any chosen fractional matching. Then take the supremum in the matching weight.
+\end{proof}
+
+\begin{corollary}\label{purejoint}
+For $P,Q$ as in Lemma~\ref{complete} and $r\ge2$,
+\[
+ t(P,Q)\le\max(4r-1,r+q+1)
+\]
+unless $P$ consists of $r$ disjoint five-point blocks, in which case $t(P,Q)=4r$. For $r=1$ the bound is $\max(4,q+2)$.
+\end{corollary}
+\begin{proof}
+For $t(P)\le r$ use Lemma~\ref{complete}. For $r<t(P)\le2r$ it gives $3r+1$, at most $4r-1$ for $r\ge2$ and equal to four for $r=1$. Suppose $t(P)>2r$. Count only active components of $P$, keeping the isolates available to $Q$. The last exponents add over these components, since the highest surviving power is a nonzero multinomial coefficient times the product of the last powers. On each component $D$ with last exponent $h$, Theorem~\ref{power} gives $t(D)\le4h$. If any component attains equality it is a five-point block. Take minimum covers on the other components, then four vertices in that block. This works for every partner, since the block has no linear annihilator. It saves a point unless every component attains equality.
+
+Otherwise some component $D$ has $t(D)>2h$. For $h\ge2$ every term of $D^h$ misses an edge, so Lemma~\ref{bfs} gives a common cover of size at most $4h-1$. For $h=1$, $t(D)>2$ forces disjoint edges. Lemma~\ref{sq} confines $D$ to their four endpoints, so take them all. Again use minimum covers elsewhere. When $h=1$ and $r\ge2$ another component saves a point.
+\end{proof}
+
+\para{The parity condition.}
+If $P$ consists of $r$ disjoint five-point blocks, a nonzero annihilator has degree at least $r$, with equality possible only for even $r$. A \emph{homogeneous Jordan string} for multiplication by $D$ is a list of nonzero forms $Z,DZ,\ldots,D^hZ$ of definite degrees, ending just before the first zero. On a block $D$ we have $D^2=0$, so the strings have one or two vectors. Choose a basis made of such strings. This can be done by lifting a homogeneous basis of the image and extending that basis of the image to a basis of the kernel. No one-vector string starts below degree two since $D$ has no scalar or linear annihilator. On a tensor product of chosen strings, let $a$ be the sum of their starting degrees and $b$ the number of two-vector strings. Include a fixed monomial on the isolates in $a$. Multiplication by $P$ acts as multiplication by the sum of $b$ square-zero variables, with position $j$ corresponding to degree $a+2j$. A nonzero kernel in degree $q$ requires
+\[
+ q=a+2j\ge a+b\ge 2(r-b)+b\ge r
+\]
+by Lemma~\ref{lin}. Equality gives $b=r$, $a=0$, so $q=2j$. This proves the assertion of Theorem~\ref{general} when $P^{q+1}=0$.
+
+When the marked cover bound is off by at most one, a variant of the layer argument controls the number of vertices. Write $G_{-z}$ for deletion of a vertex $z$.
+
+\begin{lemma}\label{layers}
+Let $b\ge1$ and let the graph of a quadratic $G$ on $Y$ have minimum degree at least two, with $G^{b+1}=0$ and $(G_{-z})^b\ne0$ for every $z\in Y$. Suppose a row witness $B$ of degree $m$ has a nonempty set of marks $U$ as in Lemma~\ref{rows} and $\rho(G,B;U)\ge2m-1$. If $G$ is connected, then $|Y|\le2m$.
+\end{lemma}
+\begin{proof}
+Start with $X_1=U$ and proceed by distance as in Lemma~\ref{bfs}, this time without deleting a root. Each equality step allows the next, and taking all layers retains a term of $B$. If all steps are equalities, connectedness gives $|Y|\le2m$.
+
+At the first strict step let $L$ be the union of the layers so far and $J=Y\setminus L$. For any least coefficient of remaining degree $k$, we have $|L|+2k\le2m-1$. Since any cover on $J$ retaining a term of this coefficient lifts by adding $L$, the deficit is exactly one and every such coefficient attains unmarked equality. By Lemma~\ref{rows} and Theorem~\ref{rowrigid}, the exterior consists of five-point blocks and isolates. Each point of the last layer omitted by some least index has no neighbor in $J$, since the corresponding coefficient has no linear annihilator. At most one point $z$ is compulsory, by the two-variable division argument in Lemma~\ref{bfs}.
+
+An isolate in $J$ would have at most one neighbor in $G$, contrary to the minimum degree. A block on $J$ could attach only through $z$. But the row at $z$ kills $(G_{-z})^b$, which is a nonzero product with the block as a factor, up to a scalar. Comparing degrees on the block shows that the row misses it. This contradicts connectedness unless $J$ is empty, as required.
+\end{proof}
+
+\begin{proposition}\label{parity}
+If $G$ is connected on its active vertices, $G^{b+1}=0$ and $t(G)\ge4b-1$, $b\ge1$, it has at most $4b+1$ active vertices. At this order every degree is even. In particular, if $b\ge2$ and the graph is a clique on $4b$ vertices, $G^b$ has no nonzero linear annihilator.
+\end{proposition}
+\begin{proof}
+Omit isolates. For $b=1$ we have $G_{-z}\ne0$ since $t(G)\ge3$. For $b\ge2$, vanishing of $(G_{-z})^b$ would give $t(G)\le1+4(b-1)$ by Theorem~\ref{power}. If $i$ were a leaf with neighbor $j$, its row equation would give $x_ix_j G^b=0$. As $i$ is isolated off $j$, this would give $(G_{-j})^b=0$. Delete any root $v$ and apply the layer calculation to $(G_{-v})^b$ with all neighbors marked. A cover containing the marks covers $G$, so the available deficit is at most one. All components of $G_{-v}$ meet the marks. At a strict step the same proof as above works in $G$ itself, since no exterior point sees $v$. In particular any block attached only through $z$ is a component of $G_{-z}$ itself. Hence there are at most $4b$ vertices besides $v$, with equality only when the first layer, in particular, has even size.
+
+On a clique of order $4b$, a nonzero $M$ killing $G^b$ would give a connected quadratic $G+xM$ on one more vertex with the same vanishing power. Each old degree was odd, so the new vertex sees every old vertex, contrary to Theorem~\ref{power}.
+\end{proof}
+\section{Row witnesses and the first general bound}\label{bounds}
+
+On finite sets write $w(P)$ for the least degree of a row witness, with $w(0)=0$. For example, if $X$ is a vertex cover then $x^X$ is a row witness, since each edge meets $X$.
+
+\begin{theorem}\label{witnessjoint}
+Let $P,Q$ be nonzero of degrees $2,q$, where $q\ge2$ and $PQ=0$. If $P$ has a row witness of degree at most $2q$, then $t(P,Q)\le4q$. Equality holds exactly for $q$ disjoint five-point blocks, up to isolates, and requires even $q$.
+\end{theorem}
+\begin{proof}
+If $t(P)\le 2q$ use Lemma~\ref{complete}. Otherwise fix a term of a minimum-degree row witness. For each active component fix the monomial of that term outside the component. The resulting nonzero coefficient is a row witness on the component. Their degrees sum to at most $2q$, so some component needs more than the corresponding degree $m$ in a cover.
+
+This component has a common cover of size $2m$ or less. Indeed our term misses an edge there. We use just the construction in Lemma~\ref{bfs}, since $m$ here may be smaller than four. At the first strict step the cover protecting an edge costs at most $1+|L|+2k=2m+1-\delta\le2m$. For a strict first layer use the marked bound with $U_z$ to obtain the same estimate. If all steps are equalities there are at most $2m+1$ active points. We can omit one when there are exactly $2m+1$. For $m=1$ this case would require a triangle, already excluded. For $m\ge2$ a linear annihilator would force at most four active points or a cover of size at most two by Lemma~\ref{lin}. Use minimum covers elsewhere, then the common cover on this component, for a total cost at most $4q$.
+
+At equality all degrees in the component count must sum to $2q$. If the active graph is connected then $m=2q\ge4$ and $t(P)>m$. By Lemma~\ref{bfs}, $t(P)=2m$. Otherwise every component apart from the one chosen must attain its row bound, so at least one five-point block is a component by Theorem~\ref{rowrigid}. A minimum graph cover then suffices jointly, whence again $t(P)=4q$. In both cases Theorem~\ref{rowrigid} and the parity condition give $q$ disjoint blocks and even $q$.
+\end{proof}
+
+The same argument gives a useful bound for any row witness of degree $m$. If $t(P)>m$, the component construction gives a common cover of size at most $2m$. Otherwise use Lemma~\ref{complete}. In particular, even if $Q$ vanishes on the restriction under consideration,
+\begin{equation}\label{anyw}
+                     t(P,Q)\le\max(2m,m+q+1)\qquad(P\ne0).
+\end{equation}
+
+We have $w(P)\le2q$ if $P^{q+1}=0$. The same conclusion holds if some two degree-$q$ annihilators $U,U'$ have nonzero product. Indeed $E_i=x_i\partial_i$ keeps exactly the monomials containing $x_i$. It satisfies the product rule because a nonzero monomial product containing $x_i$ uses it in exactly one factor. For two monomials sharing a variable, all terms in the rule vanish. Applying the rule to $PU=0$ and multiplying by $U'$ gives $(x_iL_i)UU'=0$ for every $i$. Here $U,U'$ may coincide. In particular $Q^2\ne0$ suffices. Neither factor in this test needs to be the given $Q$.
+
+\begin{corollary}[The pairs case in characteristic zero {\cite[Theorems~1 and~2]{vone}}]\label{main}
+Two nonzero quadratics $P,Q$ with $PQ=0$ have $t(P,Q)\le8$. Equality holds exactly for two disjoint five-point blocks $D,E$ with $P=D+E$ and $Q=\lambda(D-E)$ for some $\lambda\ne0$, up to isolates. The sharp bound over a given field of characteristic zero is eight if it contains a primitive cube root of unity and seven otherwise.
+\end{corollary}
+\begin{proof}
+If $Q^2=0$, then $t(Q)\le4$ by Theorem~\ref{power}, giving $t(P,Q)\le7$ by Lemma~\ref{complete}. Otherwise $Q^2$ is a row witness for $P$. Theorem~\ref{witnessjoint} gives the bound and, at equality, $P=D+E$. Each term of $Q$ uses at least two active points of $P$, since $P$ has no linear annihilator. Comparing bidegree $(3,1)$ in $PQ$ shows that $Q$ has no crossing edge, by injectivity of multiplication by $D$ on linear forms. Bidegree $(2,2)$ then gives the claimed opposite multiples. On finite enlargements the ratio on any fixed edge of $D$ determines $\lambda$.
+
+Conversely, two such blocks give equality by Section~\ref{sec:problem}. They exist precisely when the field contains a primitive cube root of unity by Lemma~\ref{sq}. The example in Theorem~\ref{bip} with $q=2$ requires seven points over every field of characteristic zero.
+\end{proof}
+
+\para{Choosing the two terms.}
+We first prove $\tau(2,q)\le\lfloor24q/5\rfloor-1$ for $q\ge2$. Section~\ref{improved} will sharpen the rounding. The case still to consider has last nonzero power $P^r$ with $r=q+j$, $j>0$. By \eqref{deletion}, removing any term of $Q$ kills the $(q+1)$st power of $P$. Choose terms $W$ of $P^r$ and $T$ of $Q$ minimizing $d=|W\cap T|$. Restoring one point raises the last exponent by at most one, so $d\ge j$ upon restoring $W\cap T$. In particular $r\le2q$, and every term of $P^r$ meets every term of $Q$.
+
+We use the following notation throughout the rest of the proof. Remove $S=T\setminus W$ and write $s=|S|=q-d$. The restriction $F=P_{-S}$ still contains the term $W$ in its $r$th power. Let $H$ be the coefficient on $S$ in the $S$ variables of $Q$. It has degree $d$ and contains the term $T\cap W$. Partition the remaining vertices into the active set $I$ of $H$, of size $k$, and its complement $Y$. Put $D=P|_Y$. Then
+\begin{equation}\label{link}
+ F^r=x^I B\ne0,\qquad F^{s+1}H=0,\qquad D^{s+1}=0.
+\end{equation}
+To see the first identity, take any term $W'$ of $F^r$ and any term $T'$ of $H$. The set $S\cup T'$ is a term of $Q$ and $W'$ misses $S$. By minimality of $d$,
+\[
+             d\le |W'\cap(S\cup T')|=|W'\cap T'|\le |T'|=d .
+\]
+Thus $W'$ contains $T'$ and hence all of $I$ as $T'$ varies. The second identity follows by extracting $S$ using \eqref{deletion}. Comparing degree $d$ in $I$ gives $D^{s+1}H=0$, whence $D^{s+1}=0$ by disjointness. If $s=0$, $I$ covers both supports and $k\le2r\le4q$.
+
+To locate the points used by $F^sH$, we keep the last potentially nonzero term in the coefficient test. Let $L_a$ be the row from $a\in S$ into $V\setminus S$. If $P^{h+1}Z=0$ with $h\ge0$, write $Z_J$ for the coefficient on $J\subseteq S$ in the $S$ variables. Then
+\begin{equation}\label{extract}
+ F^{h+s} Z_S=(-1)^s\frac{(h+s)!}{h!}\,\biggl(\prod_{a\in S}L_a\biggr) F^h Z_\varnothing .
+\end{equation}
+To see this, write $P=F+M$ as in the coefficient test \cite[Ch.~4, Lemma~2.1]{kh}. Every term of $M$ meets $S$, so $M^{s+1}=0$. In a surviving term of the binomial expansion the exponents of $P$ and $M$ are at most $h$ and $s$, respectively. They sum to $h+s$, so both must attain their upper bounds.
+\[
+ F^{h+s}Z=(P-M)^{h+s}Z=(-1)^s\binom{h+s}{s} M^s P^h Z .
+\]
+Each factor in $M^s$ must use a different point of $S$, so $M^s=s!\,x^S\prod_{a\in S}L_a$. Only the part $F^hZ_\varnothing$ of $P^h Z$ off $S$ contributes. Comparing coefficients on $S$ proves \eqref{extract}. Here $Z=Q$, $h=0$ and $Z_S=H$. Proposition~\ref{c5} uses $h=1$.
+
+The first estimate below uses the last power on the whole graph. The other two treat $I$ differently. Factoring $x^I$ out of $F^r$ reduces the degree of the remaining witness by $k$. Alternatively, taking $I$ in the cover allows us to use the smaller exponent on $Y$. For $s>0$ we obtain
+\begin{align}
+ t(P,Q)&\le4r-1, \label{first}\\
+ t(P,Q)&\le s-1+4r-k, \label{budget}\\
+ t(P,Q)&\le s+k+\max(4s,s+q+1). \label{third}
+\end{align}
+The first follows from Corollary~\ref{purejoint}, since $r$ disjoint blocks admit no partner of degree $q<r$. For \eqref{budget}, $B$ is a row witness for $D$ of degree $2r-k$, by the row equations for $F^r$ after factoring out $x^I$. The rows from $S$ to $Y$ also kill $B$ by taking the coefficient on one point of $S$ in $P^{r+1}$. Apply Lemma~\ref{rows} with their supports prescribed. Add $I$ and all but one point of $S$, at total cost at most $2(2r-k)+k+s-1$. This covers the graph and contains a term of $P^r$, so meets every term of $Q$. For \eqref{third}, take $S\cup I$ and apply Corollary~\ref{purejoint} on $Y$. If $D=0$, $S\cup I$ already covers $P$ and Lemma~\ref{complete} adds at most $q+1$ points.
+
+Average \eqref{budget} and \eqref{third}. When $4s$ is the maximum, rounding down gives $2r+3s-1=5q+2j-3d-1\le5q-j-1$. Together with \eqref{first} this gives $\lfloor24q/5\rfloor-1$, since the two bounds cross at $j=q/5$. Otherwise the average is $2r+(3s+q)/2\le4q+j/2\le9q/2$, sufficient after rounding for $q\ge3$. Corollary~\ref{main} handles $q=2$.
+
+\par\smallskip The difference between this bound and the examples can grow linearly with $q$. We next isolate the contribution of each connected component.
+\section{An additive parameter for the quadratic}\label{components}
+
+Let $P,Q$ be nonzero of degrees $2,q$ with $PQ=0$. The last exponent adds over components, but it can be larger than $q$. We use a second additive quantity that is always at most $q$. It is the least middle degree of a Jordan string for multiplication by $P$.
+
+For a quadratic $G$ on a finite set let $c(G)$ be the least $a+h$ such that $G^{h+1}Z=0$ for a nonzero homogeneous $Z$ of degree $a$, with $h\ge0$. Call $c(G)$ the \emph{cost} of $G$ and such a $Z$ a \emph{minimizing witness} when $a+h=c(G)$. A five-point block has cost one, witnessed by $Z=1$ and $h=1$. Taking $Z=Q$ and $h=0$ shows that $c(P)\le q$. For quadratics on disjoint sets of variables,
+\[
+                       c(G_1+G_2)=c(G_1)+c(G_2).
+\]
+
+Multiplication by a homogeneous quadratic has a basis of homogeneous Jordan strings. For instance one can choose homogeneous representatives of a basis of $\ker T^j/(\ker T^{j-1}+T\ker T^{j+1})$ as the first vectors of the length-$j$ strings of the nilpotent multiplication map $T$. For a string $e_0,\ldots,e_h$ starting in degree $a$, the least value in the definition of $c$ on that string is $a+h$. Indeed the vector at position $j$ starts in degree $a+2j$ and needs $h-j+1$ applications to vanish. Its contribution is $a+2j+h-j=a+h+j$. The direct sum makes the minimum over strings valid for arbitrary witnesses.
+
+On a tensor product use the sum of the shifts $R$ and the sum of the lowering maps $L e_j=j(h-j+1)e_{j-1}$. Make the string basis orthogonal, with $\|e_0\|=1$. Choose squared norms recursively by $\|e_j\|^2=j(h-j+1)\|e_{j-1}\|^2$ and take the product inner product. Then $L=R^*$ and $[L,R]$ acts by $H-2j$ in total position $j$, with $H$ the sum of the individual final positions. For a vector $w$ at position $j$ killed by $L$,
+\[
+                LR^k w=k(H-2j-k+1)R^{k-1}w .
+\]
+Taking the inner product with $R^{k-1}w$ gives
+\[
+            \|R^k w\|^2=k(H-2j-k+1)\|R^{k-1}w\|^2.
+\]
+For $w\ne0$ the first vanishing power therefore has $k=H-2j+1$. The string runs from position $j$ to $H-j$. Its orthogonal complement is invariant under both maps, so iterating from the lowest remaining position decomposes the tensor product. Every resulting string has the same middle degree, the sum of the individual middle degrees. This proves additivity.
+
+
+\para{Two copies.}
+The cost also has an interpretation in terms of ordinary annihilators. For a disjoint copy $G'$ of $G$, the first degree of a nonzero annihilator of $G+G'$ is exactly $2c(G)$. Additivity gives the lower bound. For the upper bound let $Z,a,h$ attain the minimum and use the form
+\begin{equation}\label{double}
+                  \sum_{i=0}^h(-1)^i(G^i Z)((G')^{h-i}Z').
+\end{equation}
+The summands are nonzero by minimality and have different bidegrees. Multiplication by $G+G'$ gives zero by cancellation.
+
+We also need monotonicity under restriction. For a set of vertices $X$, let $b$ be the least number of its points used by a term of $Z$. A nonzero coefficient of this degree in $X$ is killed by $(G_{-X})^{h+1}$. Therefore
+\begin{equation}\label{costdelete}
+                   c(G_{-X})\le c(G)-b .
+\end{equation}
+In particular a graph cover on the restriction can be lifted at cost $|X|$. A row witness there can likewise be lifted by multiplying by $x^X$.
+\section{Stability of the row bound}\label{stab}
+
+Theorem~\ref{rowrigid} characterizes equality in $t(G)\le2w(G)$. What happens if the two sides differ by only a few points? A single new vertex can join arbitrarily many blocks or carry arbitrarily many leaves. Thus a statement about order should allow some vertex deletions and ignore the resulting isolates. The remaining vertices can still be numerous if they form a dense graph. The next theorem separates these two possibilities. All graphs in this section are finite.
+
+Recall that $w(G)$ is the least degree of a row witness for $G$, with $w(0)=0$. A monomial on a graph cover is a row witness. The row equations on disjoint components act on separate tensor factors, so their simultaneous kernel is the tensor product of the separate kernels. To see this, expand in a basis of all but one factor and impose its equations coefficientwise, then continue with the other factors. In particular $w$ adds over components, and
+\[
+                  t(G)/2\le w(G)\le\min\{t(G),2r\},
+\]
+where $r$ is the last nonzero exponent.
+
+\begin{theorem}\label{stability}
+Suppose $G$ has a row witness of degree $m$ and write $\delta=2m-t(G)$ for the deficit in the row bound. One can delete a set $Z$ of at most $\delta$ vertices so that, after discarding isolates, the remaining graph consists of $b$ five-point blocks and a graph $J$ with
+\begin{equation}\label{stabeq}
+        |Z|+4b+|V(J)|\le 2m+2\delta^2-\delta,\qquad \alpha(J)\le2\delta^2 .
+\end{equation}
+Here $\alpha$ denotes the maximum size of an independent set. In particular this holds with $\delta=4r-t(G)$ for the last power of a quadratic.
+\end{theorem}
+
+When $\delta=0$ we recover the equality classification. When $\delta=1$, deleting at most one point leaves blocks, isolates and a graph with no independent triple. More generally, if the maximum degree is at most $\Delta$, at most $2(\Delta+1)\delta^2$ active vertices outside the blocks remain, by greedy coloring. At the other extreme, if deleting at most $\delta$ vertices always leaves a connected graph on more than five vertices before discarding isolates, the original graph has at most $2m+2\delta^2-\delta$ vertices.
+
+How many components can a linear annihilator meet? If a linear form $M$ kills a row witness $W$ for $D$, then
+\begin{equation}\label{contact}
+ \#\{\text{isolates and five-point components met by }\supp M\}
+                    \le 2(\deg W-w(D)).
+\end{equation}
+Here and below a five-point component means a five-point block. Each isolate counts separately.
+
+Indeed, each component's space of row witnesses, with zero included and all degrees allowed, is a graded ideal. Multiplication by the part of $M$ on that component preserves the ideal. On a block the least degree is two, and multiplication by any nonzero linear form is injective in that degree on the ideal, by Lemma~\ref{rows} at equality. The corresponding assertion on an isolate holds in degree zero. On each component split this multiplication into homogeneous strings as in Section~\ref{components}. On a block or isolate met by $M$, a string starting in the least degree therefore has at least two vectors. Its middle degree is at least the least degree plus $1/2$, as is that of any string starting later. Tensoring the strings adds their middle degrees by the shift calculation in Section~\ref{components}, this time with step one. A kernel vector occurs only at a string end, proving \eqref{contact}.
+
+\begin{proof}[Proof of Theorem~\ref{stability}]
+It suffices to prove the first inequality of \eqref{stabeq}, since $t(G)\le |Z|+4b+|V(J)|-\alpha(J)$. We induct on the order. We may discard isolates and use minimum witness degrees on separate components, adding the bounds. Indeed the deficits add at minimum degree, and $2u^2-u$ is increasing and superadditive on nonnegative integers. Thus suppose $G$ is connected and nonempty. If $x_v$ divides the witness, delete $v$ and divide it out. The new witness has degree $m-1$, and the new deficit is at most $\delta-1$. Including $v$ in $Z$ proves the assertion by induction.
+
+Otherwise start at any vertex $v$ and follow the distance layers in Lemma~\ref{bfs}. If every step is an equality the order is at most $2m+1$, enough for $\delta\ge1$. For $\delta=0$ use Theorem~\ref{rowrigid}. At the first strict layer $X$, let $L$ be all the layers through $X$ except the root, $D$ the graph beyond them and $k$ the remaining witness degree. If the least degree on $X$ is $e$, write
+\[
+    d=2e-|X|>0,\qquad |L|+2k=2m-d,\qquad p=k-w(D).
+\]
+The layer argument gives $p\ge0$ and a cover using $L$ and a cover of $D$. Thus, with $\delta_D=2w(D)-t(D)$,
+\begin{equation}\label{defsplit}
+                       d+2p+\delta_D\le\delta .
+\end{equation}
+
+Apply induction to $D$ with minimum degree of a witness $w(D)$, obtaining a deletion set $Z'$ of size $z\le\delta_D$. The result on $D-Z'$ has a collection of blocks, isolates and a remaining graph. Some of the blocks and isolates may still have edges back to $X$. We show that deleting $d$ points in $X$ leaves at most $4p+4\delta_D$ such attachments, counting each block or isolate once.
+
+We can find two least indices whose omitted sets are disjoint. To see this, normalize the full linear form on $X$ to the sum. Index the coefficients of the part of degree $e$ by the omitted sets, writing $C_A$ for the coefficient at $X\setminus A$ and $u=|X|-e$. For $|R|=u-1$ the equations are $\sum_{A\supseteq R}C_A=0$. By summation the same holds for all $|R|<u$. Fix $A$ with $C_A\ne0$. Inclusion--exclusion now gives
+\[
+             \sum_{B\cap A=\varnothing} C_B=(-1)^u C_A .
+\]
+Choose a nonzero summand. The case $u=0$ simply uses the empty omitted set twice.
+
+For each of these two sets $A$, every row from $A$ into $D$ kills its coefficient $C_A$ of degree $k$. Take a generic combination and then a nonzero coefficient of least degree in $Z'$. This gives a row witness of degree at most $k$ on $D-Z'$ killed by the restricted combination. By \eqref{contact} the number of blocks and isolates touched is at most
+\[
+             2k-2w(D-Z')\le 2k-t(D)+z\le 2p+2\delta_D .
+\]
+The two omitted sets are disjoint, so their union has size $2u$. Delete the other $|X|-2u=d$ points of $X$. The two attachment counts together give the claimed bound. The total deletion size is at most $d+z\le\delta$.
+
+Count the root and all of $L$, including its deleted points. For the part beyond $L$ use the inductive count, adding one for each block or isolate still attached, since an attached block now costs five instead of four. Writing $f(u)=2u^2-u$, this costs at most
+\[
+ 1+|L|+2w(D)+f(\delta_D)+4p+4\delta_D
+ =2m+1-d+2p+f(\delta_D)+4\delta_D.
+\]
+By \eqref{defsplit} we have $\delta\ge\delta_D+1+2p$. The first increment of $f$ from $\delta_D$ adds $4\delta_D+1$, and each further increment adds at least one. This gives the required upper bound $2m+f(\delta)$. This proves \eqref{stabeq}.
+\end{proof}
+\section{The asymptotic constant and the row question}\label{rate}
+
+How large can the cover number of the quadratic itself be? Write $M(q)$ for the maximum of $t(P)$ over the nonzero pairs $P,Q$ of degrees $2,q$ with $PQ=0$ in characteristic zero. We keep $t(P,Q)$ for the joint problem. Define
+\[
+ C_2=\sup_G\frac{t(G)}{c(G)},\qquad
+ R_2=\sup_G\frac{w(G)}{c(G)},
+\]
+where $G$ runs over nonzero quadratics on finite sets with connected active graph. By additivity we may drop the connectivity requirement in either supremum.
+
+\begin{theorem}\label{asym}
+The limits for graph covers and row witnesses exist and satisfy
+\[
+ \lim_{q\to\infty}\frac{M(q)}q=C_2,\qquad
+ \lim_{q\to\infty}\frac{\max_{PQ=0}w(P)}q=R_2,
+\]
+\[
+ 4\le C_2\le\min\{24/5,2R_2\},\quad 2\le R_2\le3 .
+\]
+The second maximum is for nonzero forms of degrees $2,q$ on finite sets. For all $q\ge2$ we have
+\[
+                 M(q)\le\tau(2,q)\le \lfloor2R_2q\rfloor .
+\]
+\end{theorem}
+\begin{proof}
+Finite restrictions suffice for $M(q)$ by Section~\ref{prelim}. The upper estimates in the two limits follow from $c(P)\le q$. Conversely take $\lfloor q/(2c(G))\rfloor$ disjoint pairs of copies of $G$, sum their quadratics and multiply their annihilators \eqref{double}. For sufficiently large $q$ this uses at least one pair. Pad the product to degree $q$ by a monomial on fresh variables. These new isolates change neither $t$ nor $w$. The graph and witness costs both add, so taking the lower limit and then the supremum proves the two formulas.
+
+A five-point block gives both lower bounds. The upper estimate $C_2\le24/5$ follows from Section~\ref{bounds}, and $C_2\le2R_2$ from Lemma~\ref{rows}. For $R_2$ we keep track of the starting degree. Take a minimizing witness $Z$ of degree $a$, so $G^{h+1}Z=0$ with $a+h=c(G)$. Extracting the $a$ points of a term $T$ of $Z$ by \eqref{deletion} gives $(G_{-T})^{c(G)+1}=0$. Let $l$ be the last exponent of $G_{-T}$, possibly zero. Multiplying its last power by $x^T$ gives a row witness for $G$, since every edge meeting $T$ kills $x^T$. Thus
+\[
+                 w(G)\le a+2l\le 2c(G)+a\le3c(G),
+\]
+which gives $R_2\le3$.
+
+For the joint estimate first work on a finite set and put $m=w(P)$. When $m\le2q$ use Theorem~\ref{witnessjoint}. If $m>2q$, use \eqref{anyw} to get $t(P,Q)\le2m$. The finite-restriction argument gives the same uniform bound on arbitrary sets.
+\end{proof}
+
+\para{The row-witness conjecture.}
+We ask whether
+\begin{equation}\label{conjecture}
+                         w(G)\le 2c(G)
+\end{equation}
+for every quadratic on a finite set in characteristic zero. By \eqref{double} this is equivalent to asking for $w(P)\le2q$ for every pair of nonzero forms of degrees $2,q$ on a finite set with $PQ=0$ and $q\ge2$. A positive answer would give $R_2=2$, $C_2=4$ and the exact joint bound $4q-\odd$ in every degree $q\ge2$, by Theorem~\ref{witnessjoint} and the examples in Section~\ref{sec:problem}. The assertion $C_2=4$ by itself would give the sharp linear coefficient for the graph. It would still leave the cost of covering the second support.
+
+The following product test gives a row witness. Take $G^{h+1}Z=G^{h+1}Z'=0$ with $Z,Z'$ of degree $a$. Apply $E_i$ to the first equation and multiply by $Z^\prime$. The term containing $E_i Z$ vanishes by the second equation. The remaining term is $(h+1)x_iL_iG^h ZZ^\prime$, so
+\[
+                       G^h ZZ'\ne0\quad\Longrightarrow\quad w(G)\le2(a+h).
+\]
+In a counterexample to \eqref{conjecture} of least order, every minimizing $Z$ must satisfy
+\begin{equation}\label{spread}
+      2\min_{T\text{ a term of }Z}|T\cap X|<|X|
+                    \qquad(\varnothing\ne X\subseteq V).
+\end{equation}
+Otherwise \eqref{costdelete} and lifting give the conjectured estimate. Thus $Z$ has no linear annihilator by the half-support bound. Each deletion of one or two vertices preserves $c$, since a drop would also give \eqref{conjecture} by lifting. For a least-order counterexample to the one-sided inequality $t(G)\le4c(G)$ the same argument replaces two by four in \eqref{spread} and shows that deleting at most four points preserves the cost.
+
+\begin{proposition}\label{loww}
+The row-witness conjecture holds for $c(G)\le2$. More generally, a least-order counterexample has no minimizing witness that is a scalar, a linear form on at most six points or a square-zero quadratic. At cost three it cannot have any linear minimizing witness.
+\end{proposition}
+\begin{proof}
+Choose a counterexample of least order, restricting to cost at most two when proving the first assertion. This restriction is preserved by \eqref{costdelete}. A scalar gives the last power. For $Z$ linear put $k=|\supp Z|$. We have $k\ge3$ by \eqref{spread} and $G^h Z^2=0$ by the product test, so $h\ge1$. Every term of $G^h$ uses at least $\lfloor k/2\rfloor$ of the $k$ points by injectivity. Deleting $\lceil k/2\rceil+1$ of them kills $G^h$. For $k\le6$ we can therefore lift a witness at cost at most $4+2(h-1)=2c(G)$. When $h=1$ injectivity forces $k\le5$.
+
+For a square-zero quadratic $Z$ there are at most five active points by \eqref{spread} and Lemma~\ref{sq}. Let $D$ denote the exterior quadratic. Comparing the two lowest internal degrees in $G^{h+1}Z=0$ gives $D^{h+1}=0$ and $L_iD^h=0$ for each row into the exterior, since $Z$ has no linear annihilator. Thus retaining one internal point still kills the $(h+1)$st power. Lifting costs at most $4+2h=2c(G)$. This finishes $c(G)\le2$, since any minimizing quadratic at cost two has square zero by the product test.
+
+Finally suppose $Z$ is linear and $h=2$. If the last exponent is at most three we are done. Otherwise it is four by extraction, and every term of $G^4$ contains the support of $Z$. Thus $k=7,8$. Write $G=A+\sum_{i=1}^k x_i M_i+D$ with internal part $A$ and exterior part $D$. The minimum internal degree in $G^2$ is at least three. Hence
+\[
+         D^2=0,\qquad M_iD=0,\qquad M_i M_j=-A_{ij}D\quad(i\ne j).
+\]
+For $k=8$ the minimum degree is four, so $G^2=A^2$ and every row from outside kills $A$. A term of $A^4$ gives a matching of size four. Hence $t(A)\ge4$ and Lemma~\ref{lin} excludes any nonzero crossing row. Then $A_{ij}D=0$ for all $i,j$, so $D=0$. The dimension count at the end of this proof applies to the eight remaining vertices.
+
+Take $k=7$. If $D\ne0$, some $A_{ij}\ne0$ since otherwise $G^2=0$. If $M_i$ uses at least three points, choose another nonzero row $M_j$, which exists since some $A_{uv}D\ne0$. Multiplication by $M_i$ is injective on linear forms, so every other row is proportional to $M_j$. In fact $M_j$ uses at least three points. A singleton contradicts $M_i^2M_j=0$, and a two-point support contradicts $M_iM_j^2=0$. A third nonzero row would give $M_j^2$ proportional to $D$, whence $M_j^3=0$, impossible. Only $i,j$ can occur in $A$ and the crossing part. This contradicts $G^2\ne0$ and its minimum internal degree three.
+
+Now choose $i,j$ with $A_{ij}\ne0$. With all rows supported on at most two points, $M_i^2M_j=M_iM_j^2=0$ on the chosen pair forces its union of supports to have size two. Then $D$ is a single edge, and all rows use only its endpoints.
+
+If $D=0$, the $M_i$ have pairwise zero products. Either just one is nonzero or their union has size at most two, by the linear equations. In the first case delete its index at cost one, leaving at most six active points, of which five give a vertex cover. In all other cases the order is at most nine, ignoring isolates. For a witness of degree six the scalar equations are indexed by an eight-set and a vertex \emph{in} that set, since the product in \eqref{req} contains the factor $x_i$. On nine points this gives at most $8\binom98=72$ scalar conditions on $\binom96=84$ coefficients, so a nonzero solution exists. Likewise $8\binom n8<\binom n6$ for $6\le n<9$. On fewer than six vertices we can use a monomial on a cover.
+\end{proof}
+
+In particular the dimension count proves $w(G)\le6$ on at most nine active vertices, without a cost hypothesis. The first order at which this count leaves the cost-three question open is ten.
+
+The starting degree of a minimizing string bounds how far $t(G)$ can exceed $4c(G)$.
+\begin{proposition}\label{longstring}
+For $G$ of cost $c$ with a minimizing witness of degree $a$,
+\[
+          t(G)\le 4c+\max\{0,\lfloor4a/5\rfloor-1\}.
+\]
+In particular a sequence approaching ratio $24/5$ would require $a/c\to1$ for every choice of minimizing witnesses.
+\end{proposition}
+\begin{proof}
+Suppose $t(G)>4c$. The last exponent is $r=c+j$ with $j>0$. Repeat the minimum-intersection argument of Section~\ref{bounds} with $G^{h+1}Z=0$, $a+h=c$. Extracting a term of $Z$ raises the exponent to $c+1$, so $d\ge j$. With $u=a-d$ deleted points we get $F^r=x^I B\ne0$, $F^{c-d+1}H=0$ and $D^{c-d+1}=0$. Thus
+\[
+              t(G)\le u+\min\{k+4(c-d),4r-k\}.
+\]
+If $u=0$ averaging gives $4c$. Otherwise save one in the second bound by marking the deleted rows as in \eqref{budget}. Averaging now gives $t(G)\le4c+a+2j-3d-1\le4c+a-j-1$ after rounding. We also have $t(G)\le4r-1$, since equality in the power bound requires $r$ blocks of cost one each. Taking the smaller estimate proves the claim.
+\end{proof}
+\section{Component bounds and induction on \texorpdfstring{$q$}{q}}\label{small}
+We now relate the graph bounds at small cost to the joint bounds in Section~\ref{triples}. The graph and joint bounds depend on each other. The table gives the induction order. In each row prove the graph estimate first. Then apply the argument of Section~\ref{triples} \emph{only for the indicated degree} before passing to the next row.
+\[
+\begin{array}{c|l|l}
+ q & \text{Graph bounds needed before this step} & \text{Joint bound proved in Section~\ref{triples}}\\ \hline
+ 3 & c\le2\ \text{by Lemma~\ref{smallcost}} & t(P,Q)\le11\\
+ 4 & c=3\ \text{by Lemma~\ref{smallcost} and the triples case} & t(P,Q)\le16\\
+ 5 & c=4\ \text{by Lemma~\ref{costfour} and the four-set case} & t(P,Q)\le21
+\end{array}
+\]
+For example, the four-set proof may use the joint bound for triples, but it does not use Lemma~\ref{costfour}. That lemma is needed only for five-sets. The disconnected case in each row uses the argument for $e=0$ in Proposition~\ref{componentbound} on components of strictly smaller cost. The proof of Theorem~\ref{rounding} is independent of this induction.
+
+\begin{lemma}\label{smallcost}
+If $c(G)\le2$, or $c(G)=3$ with a minimizing witness having $h>0$, then $t(G)\le4c(G)$. For a nonzero connected quadratic equality requires a five-point block.
+\end{lemma}
+\begin{proof}
+By additivity it suffices to treat a connected active graph, since in the disconnected case every component has $c\le2$. Write $c=c(G)$ and choose a minimizing witness $Z$, with $h>0$ if $c=3$. For $h=0$ use Lemma~\ref{lin} or Corollary~\ref{main}. Suppose $h>0$. Theorem~\ref{power} suffices unless the last exponent is $r=c+j$ with $j>0$, so $1\le a\le2$.
+
+Apply the minimum-intersection argument of Section~\ref{bounds} to $G^{h+1}Z=0$. Here $W$ is a term of $G^r$ and $T$ a term of $Z$. Extracting $T$ raises the exponent to $h+1+a=c+1$, so $d\ge j$. We delete $a-d$ points and obtain $F^r=x^IB\ne0$, $F^{c-d+1}H=0$ and $D^{c-d+1}=0$. By Theorem~\ref{power} and Lemma~\ref{rows},
+\[
+ t(G)\le a-d+\min\{k+4(c-d),4r-k\}.
+\]
+When $a>d$ we can save one point in the second estimate by marking the deleted rows as in \eqref{budget}.
+
+If $d=2$, then $c=3$ and $a=2$. The average gives at most twelve, with equality only for $r=5$, $k=8$ and $D$ a five-point block up to isolates. Write $C$ for the crossing part between $I$ and $Y$. Then $CDH=0$ by the part of $F^2H=0$ of degree three on $Y$. Since $D$ has no linear annihilator, every row from $Y$ to $I$ kills $H$. Their union of supports has size at most four by Lemma~\ref{lin}. Omit any other point of $I$ and take four points of the block, costing eleven.
+
+If $d=1$, then $j=1$. For $k\ge5$ the second estimate, with the saving when $a=2$, gives at most $4c-1$. For $k\le4$ we have $HF^c=0$ with $H$ linear. Retaining any $\lceil k/2\rceil-1$ points of $I$ and all of $Y$ kills the $c$th power, by the half-support estimate. Thus
+\[
+ t(G)\le a-1+\lfloor k/2\rfloor+1+4(c-1).
+\]
+Only $a=2$, $c=3$, $k=4$ could cost $4c$. Every one-point retention would then give two disjoint five-point blocks by Theorem~\ref{power}.
+
+We record why this is impossible. By a \emph{retention} we mean the restriction keeping all of $Y$ and the indicated points of $I$. Whenever each one-point retention gives $b$ disjoint blocks up to isolates, every $y\in Y$ has degree zero or four, changing by at most one on exchanging the retained point. Thus $y$ sees all of $I$ or none. At least $b-1$ blocks in any retention lie in $Y$ and are components of $F$. Each such block $U$ stays detached in the original graph. Write $F=U+G'$ on disjoint variables, so $F^r=rU(G')^{r-1}\ne0$ by additivity of last exponents. Every row from $S$ to its complement kills $F^r$ by $G^{r+1}=0$. Its part on $U$ kills $U$ by comparing degree three on the block and hence vanishes. For $b=2$ this contradicts connectedness.
+\end{proof}
+
+A minimum graph cover need not be common. A row with few neighbors bounds the extra cost in terms of $c(G)$ alone, regardless of the degree of the partner.
+\begin{lemma}\label{shortrow}
+Let $c=c(G)$ and $t(G)>3c$. For every minimum cover $X$ of $G$, some row from $X$ to its complement has at most $2c-1$ active points. Consequently the same $X$ can be extended by at most $c$ points to a common cover.
+\end{lemma}
+\begin{proof}
+Let $G^{h+1}Z=0$ with $\deg Z=a$ and $a+h=c$. Suppose every row $L_i$ across the cut has at least $2c$ active points. Take the least $X$-degree $b$ of $Z$ and write its part of that degree as $\sum_{|A|=b}x^A Z_A$. Since $X$ covers $G$, the part of least possible $X$-degree in the equation is
+\[
+       \biggl(\sum_{i\in X} x_i L_i\biggr)^{h+1}
+                         \sum_{|A|=b}x^A Z_A=0 .
+\]
+Fix $A$ with $Z_A\ne0$ and put $p=b+h$. For any $p+1$ other points $J\subseteq X\setminus A$ we claim
+\begin{equation}\label{manyrows}
+                      Z_A\prod_{i\in J}L_i=0 .
+\end{equation}
+Indeed restrict the indices to $T=A\cup J$. For each $(p+1)$-set $S$ in $T$ multiply the coefficient equation at $S$ by $\prod_{i\in T\setminus S}L_i$. After division by $(h+1)!$ this says the sum of $Z_B\prod_{i\in T\setminus B}L_i$ over all $b$-sets $B\subseteq S$ vanishes. By Lemma~\ref{lin} on $2b+h+1$ variables every summand is zero.
+
+For $p=0$ the annihilator $Z$ survives off $X$. The supports of all crossing rows then have union of size at most $2c$ by Lemma~\ref{lin}, hence exactly $2c$ by assumption. The middle-degree argument in Lemma~\ref{complete} gives $t(G)\le2c$. Otherwise for every $p$-set $J'$ outside $A$ in $X$, the form $W=Z_A\prod_{i\in J'}L_i$ has degree $c$ and is nonzero by successive injectivity. By \eqref{manyrows} all rows outside $A\cup J'$ kill $W$. Their span has dimension at most $c$. Indeed restriction to any one term of $W$ is injective on its linear annihilators, since multiplying that term by a variable outside it gives a unique contribution if the linear form vanishes on the term.
+
+There are at least $c+1$ such rows, since $|X|>3c$ and $|A|+p=2b+h\le2c$, so one is a linear combination of the others. Exchange it with one of the $p$ chosen rows. After this exchange the new product is still nonzero and is killed by the exchanged-in row, since its linear combination remained outside. But the new product already contains that row as a factor, contradicting injectivity of its square in degree $c-1$. This proves the row bound. Taking any $\lfloor|\supp L_i|/2\rfloor+1$ of its neighbors gives the common cover by the half-support estimate.
+\end{proof}
+
+The four-set case of Section~\ref{triples} gives the graph estimate needed for the next step of the induction.
+\begin{lemma}\label{costfour}
+If $c(G)=4$ and the active graph is connected, then $t(G)\le16$.
+\end{lemma}
+\begin{proof}
+For an ordinary quartic annihilator use the result proved in Section~\ref{triples}. Otherwise take a minimizing witness as in Lemma~\ref{smallcost}, with $h>0$, $a\le3$. Suppose $t(G)\ge17$. Then $r>4$ and $1\le d\le a$. With $u=a-d$, the same two estimates give
+\[
+             17\le u+k+4(4-d),\qquad
+             17\le4(4+d)-k+\max(0,u-1).
+\]
+For $d\ge2$ these are incompatible. For $d=1$ they force $u=2,k=3$ or $4$. Retaining any one point of $I$ with $Y$ kills the fourth power since $HF^4=0$. Thus $17\le u+k-1+12$, requiring $k=4$ and three disjoint blocks at every choice. The exchange argument of Lemma~\ref{smallcost} again contradicts connectedness.
+\end{proof}
+
+To interpret the component condition on an infinite set, $c(G)\le b$ means that a witness with $a+h\le b$ exists in the same set algebra. The condition passes to finite restrictions by taking a nonzero coefficient of least degree in the discarded variables. Comparing this monomial in the witness equation shows that the restricted power kills the coefficient. By additivity the condition passes to each resulting component.
+
+\begin{proposition}\label{componentbound}
+Let $P,Q$ be nonzero forms of degrees $2,q$ with $q\ge2$ and $PQ=0$. Suppose every active component $G$ of $P$ has at most twenty-one vertices or satisfies $c(G)\le4$. Then $t(P,Q)\le4q$. If every component has at most sixteen vertices or satisfies $c(G)\le3$, equality requires $q$ disjoint five-point blocks.
+\end{proposition}
+\begin{proof}
+Work on a finite set. Put $e=q-\sum_G c(G)\ge0$. This is the degree left over after allowing $c(G)$ points for each active component $G$. Each component satisfies $t(G)\le4c(G)$ by its order, Lemmas~\ref{smallcost} and~\ref{costfour}, or the triples bound of Section~\ref{triples}. A component of cost at most three saves a point unless it is a block. The disconnected reduction in Section~\ref{reductions} uses only the argument below for $e=0$ on components of strictly smaller cost, so the cases can be read in increasing order of $q$.
+
+If a term of $Q$ avoids a union of component covers, fix its monomial outside one component $G$. The corresponding coefficient is a nonzero annihilator of $G$, since the fixed monomial contains no exterior edge. Thus the term uses at least $c(G)$ points in each component. If a block occurs, minimum covers already suffice since it has no linear annihilator. Under the stronger hypothesis, equality in the graph bounds then requires all components to be blocks. Similarly, a component with $c(G)\ge5$ can be covered by taking all but one vertex, at cost at most twenty. Taking minimum covers elsewhere suffices jointly. This also works at cost four under the stronger hypothesis, saving a point.
+
+It remains to treat components of cost at most four, none a block. If $e=0$, a missed term must use exactly $c(G)$ points of every component. On one component cover the graph with all its degree-$c(G)$ annihilators by taking a generic linear combination of a basis, or a minimum graph cover if there are none. This costs at most $4c(G)$ by the pairs, triples and four-set bounds. For degree one use the union of all linear supports if nonempty, of size at most four by Lemma~\ref{lin}. Take minimum covers elsewhere. Under the stronger hypothesis every cost here is at most three and we save at least one point, either on a component of cost two or three or, when all costs are one, on a second component since $q\ge2$.
+
+For $e\ge1$ take a minimum cover on every component. On one of them, of cost $c$, use Lemma~\ref{shortrow} if $t(G)>3c$. This gives a common cover there of size at most $5c$. Otherwise a missed term uses at most $c+e$ points there. A fixed nonzero row across its minimum cover kills all surviving coefficients, so at most $c+e+1$ extra points suffice by the half-support estimate. The total in this component is at most $4c+e+1$. Both estimates are at most $4c+4e$, strictly so for $c\le3$.
+\end{proof}
+
+\para{It suffices to study connected graphs.}
+Suppose $t(P,Q)\le4q$ holds in every degree $q\ge2$ when the active graph of $P$ is connected, allowing isolates. Then it holds without the connectivity assumption.
+
+Work on a finite set as in Section~\ref{prelim}. First $t(G)\le4c(G)$ for every connected quadratic. Use the construction \eqref{double}. Take $m$ such pairs of copies. Sum all their quadratics and connect them through a fresh vertex $v$ by adding one edge from $v$ to each copy. Multiplying the product of the $m$ forms in \eqref{double} by $x_v$ gives a nonzero annihilator. Thus
+\[
+             2m\,t(G)\le4(2m\,c(G)+1).
+\]
+Already $m=3$ suffices by integrality.
+
+Now choose one component $G$ of $P$ and put $b=c(G)+e$, with $e$ as in Proposition~\ref{componentbound}. We can cover $G$ and all its nonzero annihilators of degrees at most $b$ on its active set with $4b$ points. For $b=1$ use the generic linear combination as before. For $b\ge2$, take a basis of annihilators in each degree. Multiply each basis vector of degree below $b$ by each of $4b+1$ monomials of complementary degree on mutually disjoint fresh variables. Take a generic combination of all resulting forms and the degree-$b$ basis. By hypothesis there is a joint cover of size at most $4b$ if this family is nonempty. It must hit every original term, since it cannot hit all its added monomials. Discard the fresh vertices from the cover. If the family is empty the graph bound suffices. Minimum graph covers on the other components now give the result, by the missed-term argument of Proposition~\ref{componentbound}.
+\section{Improving the general upper bound}\label{improved}
+
+We improve the estimate $\lfloor24q/5\rfloor-1$ by one point except when $q\equiv1\pmod5$. The improvement comes from the equality case of the marked row bound, together with a second deletion when the coefficient $H$ has a linear annihilator.
+
+\begin{theorem}\label{rounding}
+For $q\ge3$,
+\[
+                 \tau(2,q)\le \left\lfloor\frac{24q-9}{5}\right\rfloor .
+\]
+\end{theorem}
+\begin{proof}
+Suppose $t=t(P,Q)>(24q-9)/5$. We may work on a finite set. As $q\ge3$, we have $t>4q$.
+
+\para{Reducing to a connected graph.}
+If there are several active components, choose one, $G$, of least cost $c$. Put $P'=P-G$ and $b=q-c$. By additivity $c(P')\le b$ and $2c\le q$, so $b\ge2$. Take a minimum cover $X$ of $G$. Proposition~\ref{longstring} gives $|X|\le24c/5-4/5$, with $|X|\le4$ when $c=1$. It suffices to cover $P'$ and the terms of $Q$ missing $X$ with at most $\lfloor24b/5\rfloor-1$ more points, since the two bounds sum to at most $(24q-9)/5$.
+
+Since $P_{-X}=P'$, we have $P'Q_{-X}=0$. For each $c$-set $T$ of vertices of $G$ outside $X$, take the coefficient of $x^T$ in $Q_{-X}$ in the $T$ variables alone. This removes $T$ from each term containing it. The resulting form has degree $b$ and is killed by $P'$, which uses no variable of $T$. Section~\ref{bounds} gives the required cover for $P'$ and a generic combination of these forms. If they all vanish, Proposition~\ref{longstring} gives $t(P')\le 4b+\lfloor4b/5\rfloor-1$ since $b\ge2$.
+
+Why does this suffice? A term of $Q$ missed by both covers would contain no edge of $P'$. Fix its monomial outside $G$ in $Q$. The resulting nonzero coefficient is killed by $G$, since no edge of $P'$ contributes to that monomial in $PQ$. Thus the term uses at least $c$ points of $G$. Removing any $c$ of them gives a missed term of the generic combination, a contradiction.
+
+\para{The two possible sizes of $I$.}
+We may therefore assume the active graph is connected. Use the notation of Section~\ref{bounds}. Since $t>4q$, we have $r=q+j>q$ and $s=q-d>0$. Also $D\ne0$, since otherwise $S\cup W$ covers both forms and has size $s+2r\le3q+d<4q$.
+
+First suppose $4s\le s+q+1$. Adding \eqref{budget} and \eqref{third} and using $j\le d$ gives
+\[
+           2t\le4r+3s+q\le9q-s .
+\]
+Since $5t\ge24q-8$, we get $3q+5s\le16$. Thus $q=3$, $s=1$ and $t=13$. The last display forces $r=5$, and \eqref{budget} and \eqref{third} give $k=7$. The eight points of $S\cup I$ leave a square-zero quadratic $D$. Unless $D$ is a star, four more points suffice by Lemma~\ref{sq}. Take all active points if there are at most four, or a minimum cover of a block, which has no linear annihilator. A star gives $t(P)\le9$, whereas Lemma~\ref{complete} gives first $t(P)\ge13-4>6$ and then $t(P)\ge13-3=10$.
+
+We are left with $4s>s+q+1$. Averaging \eqref{budget} and \eqref{third} and rounding down gives $t\le5q+2j-3d-1$. This bound and $4q+4j-1$ from \eqref{first} must both exceed $(24q-9)/5$, so
+\[
+              (q-1)/5<j\le 3d-2j<(q+4)/5 .
+\]
+The two integers in this open interval of length one must coincide. Thus $d=j$, $r=s+2d$ and $s>4d-4$. In particular $s>d$ for $d\ge2$, and also for $d=1$ since $q\ge3$. As $5q-d-2\le(24q-9)/5$, we have
+\begin{equation}\label{tightlink}
+               t(P,Q)\ge5q-d-1=5s+4d-1 .
+\end{equation}
+Substitution in \eqref{budget} and \eqref{third} gives $4d-1\le k\le4d$.
+
+\para{A second deletion.}
+Suppose a linear annihilator of $H$ has support $Z$ of size $z>0$. Since $H$ is supported on $I$ and nonzero, $Z\subseteq I$. Let $l$ be the least $Z$-degree in $H$. A nonzero coefficient $H'$ there has degree $d-l$ and is killed by $(F_{-Z})^{s+1}$. The last exponent $r'$ of $F_{-Z}$ satisfies
+\[
+                   s+2d-z\le r'\le s+2(d-l).
+\]
+The first inequality restores the deleted points. For the second, extract a term of $H'$ and restore its $d-l$ points. Since $2l\ge z$, equality holds throughout and $z=2l\ge2$.
+
+For each term $T'$ of $H'$, deleting $T'$ leaves last exponent at most $s+d-l$. Given a term $W'$ of $(F_{-Z})^{r'}$, restore only $T'\cap W'$. Then $r'\le s+d-l+|T'\cap W'|$, forcing $T'\subseteq W'$. This also holds for a scalar $H'$, with $T'=\varnothing$. Let $I'$ be the active set of $H'$, of size $k'$. On deleting $I'$ also, the remaining graph $D'$ contains $D$ and satisfies $(D')^{s+1}=0$. It has a row witness of degree $m'=2r'-k'$ by factoring out $x^{I'}$ from the last power. By Corollary~\ref{purejoint} the joint cost on this restriction is at most $4s$. By \eqref{anyw} it is also at most $\max(2m',m'+q+1)$. If $m'\ge q+1$, average the two bounds and restore the deleted points. This gives
+\[
+        t(P,Q)\le s+z+k'+2s+m'=5s+4d-z .
+\]
+If $m'<q+1$, use $m'+q+1$ alone to obtain $s+z+2r'+q+1=4q+d-z+1$. Both contradict \eqref{tightlink} since $z\ge2$ and $s>d$.
+
+\para{When $H$ has no linear annihilator.}
+Now suppose $\ann H=0$. Write $h_i$ for the row from $i\in I$ into $Y$. Comparing degree $d+1$ on $I$ in $F^{s+1}H=0$ shows that $h_iD^s=0$ for all $i$, since the $x_iH$ are independent. Also $D^s\ne0$, because the joint cost on $Y$ is at least $4s-1$ by \eqref{tightlink} and a smaller exponent contradicts Corollary~\ref{purejoint}.
+
+Count only vertices active in $P$, keeping any original isolates available to $Q$. No isolate of $D$ can be active in $P$, since every $h_i$ misses it, then $F^r$ misses it, and every row from $S$ kills $F^r$. Nor can $D$ have a five-point block component. Each $h_i$ misses the block by comparison in the product $D^s$ of component powers, and the rows from $S$ miss it for the same reason applied to $F^r$. This contradicts connectedness.
+
+For $k=4d-1$ we need joint cost $4s$ on $Y$, forcing blocks by Corollary~\ref{purejoint}. For $k=4d$ the marked bound \eqref{budget} must be tight. By Lemma~\ref{rows} and Theorem~\ref{rowrigid}, all active vertices in $Y$ must therefore lie among the marks, of size at most $2(2r-k)=4s$. There are at most $5s+4d$ active vertices overall.
+
+By Lemma~\ref{complete} and \eqref{tightlink}, $t(P)\ge4s+3d-2\ge9$. Thus every term of $Q$ uses at least three active vertices, since fixing its monomial on the isolates gives an annihilator and we can apply Lemma~\ref{lin} and Corollary~\ref{main}. Taking all but one active vertex suffices, and two can be omitted if they are nonadjacent. Consequently \eqref{tightlink} requires a clique on exactly $5s+4d$ active vertices. For $i\in I$, the restriction $D+x_i h_i$ is therefore a clique on $4s+1$ active vertices. Its $(s+1)$st power vanishes since $D^{s+1}=h_iD^s=0$. By equality in Theorem~\ref{power} it would consist of $s\ge2$ disjoint blocks, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{refinedcost}
+If a finite connected quadratic $G$ has cost $c$ attained with starting degree $a$, then
+\[
+               t(G)\le4c+\max\{0,\lfloor(4a-9)/5\rfloor\}.
+\]
+In particular $t(G)\le4c$ for every such string starting in degree at most three, regardless of its length.
+\end{corollary}
+\begin{proof}
+Suppose $t(G)>4c$. We claim that in Proposition~\ref{longstring} we can strengthen the averaged estimate to $t(G)\le4c+a-j-2$. This already follows there when $d>j$. If $d=j$ and equality holds in the earlier estimate, put $b=c-d$ and $u=a-d$. Then $u\ge2$ and $b\ge u$, since $t(G)=4c+u-1>4c$. We have $r=b+2d$ and
+\[
+                 t(G)=u+4b+4d-1,\qquad k=4d-1\ \text{or}\ 4d .
+\]
+Apply the proof of Theorem~\ref{rounding} with $u$ deleted points and exterior exponent $b$ in place of the two roles of $s$. If $H$ has a linear annihilator the second deletion gives $r'=r-z$ as before. The graph on the smaller exterior needs at most $\min(4b,2m')$ points by Theorem~\ref{power} and Lemma~\ref{rows}. Averaging gives $u+4b+4d-z$, a contradiction. Without a linear annihilator we need $t(D)\ge4b-1$, so $D^b\ne0$. The same detachment argument rules out blocks. Hence $k=4d$, and equality in the marked bound leaves at most $4b$ active exterior points. The required graph cover forces a clique of order $u+4d+4b$. Its $4b$ exterior vertices and one point of $I$ give the same contradiction to Theorem~\ref{power}, since $b\ge2$.
+
+Finally combine $4c+a-j-2$ with $4c+4j-1$, using weights $4/5$ and $1/5$ respectively. Rounding down gives the assertion.
+\end{proof}
+
+Stability restricts the graphs that can come close to this bound. Suppose $G$ is connected and $t(G)>4c$. Put $\eta=24c/5-t(G)$. By the preceding proof, $j\le5c-t(G)-2$, so
+\[
+                  0\le\delta=4r-t(G)\le5\eta-8.
+\]
+With $Z,b,J$ from Theorem~\ref{stability}, we have $c(J)\le c-b$ by \eqref{costdelete}. Hence
+\[
+ t(G)\le |Z|+4b+(24/5)(c-b),\qquad
+                 b\le 5(\eta+\delta)/4 .
+\]
+Thus if $24c/5-t(G)$ stays bounded along a family of connected graphs, a bounded number of deletions followed by removal of isolates leaves graphs of bounded independence number. The argument leaves open the possibility of dense examples.
+
+\section{Triples, four-sets and five-sets}\label{triples}
+The three upper bounds have a common form, $t(P,Q)\le5q-4$ for $q=3,4,5$. The lower examples are in Section~\ref{sec:problem}. We reduce the problem to a coefficient $H$ of $Q$ on a smaller ground set. When $H$ is linear on two or three active points, an appropriate restriction splits into disjoint blocks. With four or five active points the whole graph has small order. We handle the largest remaining orders in Sections~\ref{mixedapp} and~\ref{cliques}. Use the induction order in Section~\ref{small}. Assume for a contradiction that $P,Q$ are nonzero of degrees $2,q$, with
+\begin{equation}\label{bad}
+              PQ=0,\qquad q\in\{3,4,5\},\qquad t(P,Q)\ge5q-3 .
+\end{equation}
+We work on a finite set over $\C$. Here is the notation from Section~\ref{bounds}. Choose terms $W$ of the last power $P^r$ and $T$ of $Q$ with $d=|W\cap T|$ as small as possible. The ground set splits into three parts.
+\[
+ \begin{array}{c|c|l}
+  \text{Part}&\text{Size}&\text{Role}\\ \hline
+  S=T\setminus W & s=q-d & \text{Delete these points to obtain }F=P_{-S}.\\
+  I & k & \text{The active points of }H,\ \text{the coefficient of }x^S\text{ in }Q.\\
+  Y & n-s-k & \text{The remaining points, with } D=P|_Y.
+ \end{array}
+\]
+Here $n=|V|$. We call $I$ the internal set and $Y$ the exterior. Thus $H$ has degree $d$ on $I$, while $B$ below is a row witness of degree $2r-k$ on $Y$. The two identities we will use most often are
+\[
+                  F^r=x^I B\ne0,\qquad HF^{s+1}=0.
+\]
+
+
+\subsection{The reduction to a small coefficient}\label{reductions}
+We first show that the active vertices of $P$ form a connected graph and contain every term of $Q$.
+
+By Lemma~\ref{complete}, $t(P)\ge 5q-3-(q+1)>2q$ for $q=3,4,5$. The same lemma now permits at most $q$ extra points. Thus $t(P)\ge9$ for triples, $t(P)\ge13$ for four-sets and $t(P)\ge17$ for five-sets. Since $c(P)\le q$, we have $c(P)=q$ by Lemma~\ref{smallcost}, the already proved smaller joint bounds and, for $q=5$, Lemma~\ref{costfour}. A term of $Q$ using an isolate would give an annihilator of smaller degree by fixing its monomial on the isolates. Discard the isolates of $P$ and use $V,n$ for the remaining set and its size.
+
+In a disconnected graph all components have $c<q$. The argument of Proposition~\ref{componentbound} with $e=0$ applies directly, using only the smaller degrees. For triples it gives a strict saving unless all components are blocks, impossible by parity. For five-sets even $4q$ is too small. For four-sets the bound $4q=16$ also contradicts \eqref{bad}.
+
+Taking all but one vertex covers both forms, so $n\ge5q-2$. At equality the graph is complete, since both ends of a nonedge could be left out. At $n=5q-1$ and $q=4,5$, an independent triple could also be omitted, since fewer than $q$ vertices cannot contain a term of $Q$. Thus there is no independent triple in these two cases. By Corollary~\ref{purejoint} and parity, $r>q$. We put
+\[
+   F=A+C+D,\qquad C=\sum_{i\in I}x_i h_i,\qquad
+   A=\sum_{i<j\text{ in }I}a_{ij}x_ix_j .
+\]
+Here $h_i$ is the row from $i$ to $Y$. For $a\in S$ write $N_a=L_a|_Y$ and $U=\bigcup_{a\in S}\supp N_a$. By the construction in the proof of \eqref{budget},
+\begin{equation}\label{weightedcost}
+            t(P,Q)\le s-1+k+\rho(D,B;U)\qquad(s>0).
+\end{equation}
+When $s=0$, $I$ covers both forms and $k\le4q$. Only $q=3,k=12$ needs attention. Every row from outside $I$ into $I$ kills $Q$ by $PQ=0$, so their support union has size at most six by Lemma~\ref{lin}. Omit any other point of $I$.
+
+Now $s>0$. If $D=0$, then $S\cup W$ covers the graph since $I\subseteq W$, and hits $Q$ since $W$ meets every term of $Q$. Its size is $s+2r\le3q+d\le4q-1$, a contradiction.
+
+Combining \eqref{bad} with \eqref{budget} and \eqref{third} gives
+\[
+   5q-3-s-\max(4s,s+q+1)\le k\le s+2+4r-5q .
+\]
+For example, at $d=1$ we have $r=q+1$ and $s=q-1$, so $2\le k\le5$. For the other rows use $q+1\le r\le q+d$ and one refinement at $s=1$. There a square-zero nonstar costs at most four jointly by Lemma~\ref{sq} and the common cover of a block, so $k\ge5q-8$. For a star, $4q-3\le t(P)\le k+2$.
+\[
+\begin{array}{c|c|c|c|c}
+q& d & s & r & k\\ \hline
+3&2&1&5&7,8\\
+4&3&1&7&11\\
+4&2&2&6&7,8\\
+5&2&3&7&7,8\\ \hline
+3,4,5&1&q-1&q+1&2,3,4,5
+\end{array}
+\]
+
+For triples only the first and last rows occur. Section~\ref{highd} eliminates the first. In the last row Section~\ref{twothree} handles $k=2,3$. For $k=4,5$ Section~\ref{orderapp} leaves a thirteen-clique or a graph on fourteen vertices, treated in Sections~\ref{cliques} and~\ref{mixedapp} respectively.
+
+To restrict the components of the exterior, suppose that
+\begin{equation}\label{outer}
+           D^s\ne0,\qquad h_iD^s=0\quad(i\in I).
+\end{equation}
+Then all of $Y$ is active in $D$. An isolate would be absent from every $h_i$, hence from $F$ and $B$, then from every $N_a$ since $N_aB=0$. Moreover a component $E$ of $D$ whose last nonzero power has no linear annihilator is impossible. The last power of a sum on disjoint sets is a nonzero scalar times the product of the last powers. By \eqref{outer} each $h_i$ therefore misses $E$, by comparing degrees on $E$. Now $E$ is a component of $F$, and $L_a F^r=0$ gives the same conclusion for the deleted rows. This disconnects $P$. In particular $D$ cannot have a five-point block as a component.
+
+\subsection{Coefficients of degree at least two}\label{highd}
+First take $q=4,d=3$. Since $1+k=12$, the square-zero exterior must cost at least five jointly. It is therefore a star $x_v M$ with at least three leaves. The part of $F^2 H=0$ of degree three on $Y$ gives $CDH=0$. Multiplication by $M$ is injective on linear forms off $v$, so all rows from $Y\setminus\{v\}$ to $I$ kill $H$. Their support union $K$ has at most six vertices. If $I\setminus K$ contains an edge, $S\cup I\cup\{v\}$ covers the graph and contains the edge and all neighbors of both ends, hence is common. Otherwise $S\cup K\cup\{v\}$ covers the graph. Both are impossible.
+
+Now take $d=2$, so $s=q-2$ and $k=7,8$. Suppose $\ann H\ne0$. By Lemma~\ref{lin} the quadratic $H$ has a minimum cover $Z$ of size at most two. Write $G=F_{-Z}$, with a set subscript denoting deletion of all its vertices. Comparing one $Z$-variable in $F^{s+1}H=0$ and combining the rows of $H$ generically gives $MG^{s+1}=0$ with $M$ full on $I\setminus Z$. Extracting any variable of $M$ kills the $(s+2)$nd power off that point, so $G^{s+3}=0$. Since $F^{s+4}\ne0$, we must have $|Z|=2$. Keep $Y$ and just two points of $I\setminus Z$. Every term of $G^{s+1}$ uses at least three of the five or six points of $I\setminus Z$, so this restriction has vanishing $(s+1)$st power. We discarded at most $s+6$ points. For triples the remainder cannot be zero or a star by $t(P)\ge9$, and costs at most four jointly. For four-sets and five-sets the remainder costs at most $4s$ by Corollary~\ref{purejoint}. This excludes all three cases.
+
+Thus $\ann H=0$. The part of $F^{s+1}H=0$ of degree $2s+1$ on $Y$ gives $h_iD^s=0$ for every $i$, by independence of the $x_iH$. Also $D^s\ne0$. For $s=1$ this was proved in Section~\ref{reductions}. For $s=2,3$ the joint cost on $Y$ is at least $4s-1$. An exponent below $s$ would give at most six or eight, respectively, by Corollary~\ref{purejoint} (a zero exterior was already excluded). Hence \eqref{outer} applies.
+
+For $s=2,3$, $k=7$ requires joint cost $4s$ on $Y$, forcing $s$ blocks, already excluded. At $k=8$, \eqref{weightedcost} requires $\rho(D,B;U)\ge4s=2\deg B$. By Lemma~\ref{rows} and Theorem~\ref{rowrigid}, outside $U$ there are only isolates and detached blocks, both excluded. Hence $|Y|=|U|\le4s$, forcing $n=5q-2$ and the complete graph. A full $h_i$ killing the $s$th power on a $4s$-clique contradicts Proposition~\ref{parity}.
+
+For triples, if $D$ is a star with at least three leaves then every $h_i$ is supported on its center. Thus $F^5=5A^4D\ne0$ by degree, $k=8$ and $B$ is proportional to $D$. The deleted row into $Y$ also uses only the center, since it kills $B$. Off the center every leaf is isolated and $A\ne0$, so $S,I$ and the center cover both supports. In the remaining cases $|Y|\le4$, forcing $n=13$, $k=8$ and a four-clique on $Y$. By Lemma~\ref{block}, $C=cM$ for full linear forms on $I,Y$ with $MD=0$. Degree two on $Y$ gives
+\[
+                        2(AH)D+(c^2H)M^2=0 .
+\]
+Since $D,M^2$ are independent ($MD=0$ and $M^3\ne0$), this contradicts injectivity of $c^2$ on quadratics.
+
+\subsection{A linear coefficient on two or three points}\label{twothree}
+We are left with $d=1$, $s=q-1$, $r=s+2$. Rescale the $I$ variables so $H=\sum_{i\in I}x_i$. Taking degree one in $I$ in \eqref{extract} with $Z=Q$ and $h=0$ shows that
+\begin{equation}\label{meetmarks}
+           \text{every term of }D^s\text{ uses at least }s-1
+           \text{ points of }U .
+\end{equation}
+Indeed the part on the left is $HD^s$, while at most one factor $L_a$ on the right can supply an internal variable.
+
+Here and below, \emph{retaining} a subset of $I$ means keeping it together with all of $Y$ and deleting the other vertices. Retaining any $\lceil k/2\rceil-1$ points of $I$ kills the $(s+1)$st power by $HF^{s+1}=0$. For $k=2,3$ we have discarded $s+2$ points, so every such restriction needs at least $4s$ points jointly. It must consist of $s$ disjoint blocks up to isolates by Corollary~\ref{purejoint}. At $k=3$ the exchange argument in Lemma~\ref{smallcost} leaves at least one block detached in $P$.
+
+Let $I$ consist of two points with variables $p,p'$. Thus $D=D_1+\cdots+D_s$ is a sum of blocks, up to isolates. In $HF^{s+1}=0$ the coefficient of $pp^\prime$ shows that the two rows into $Y$ sum to an annihilator of $D^s$, hence to zero. Consequently
+\[
+   F=D+(p-p')M+epp',\qquad B=-(s+2)(s+1)M^2D^s\ne0 .
+\]
+Every block part $M_i=M|_{D_i}$ is nonzero, since otherwise the block detaches by the last-power argument. Here and below a block in a restriction subscript denotes its vertex set.
+
+Suppose first that $s\ge3$. Take a generic combination $N$ of the deleted rows on $Y$, with support $U$, and put $N_i=N|_{D_i}$. Since $NB=0$, we have $NM^2 D_1\cdots D_s=0$. For any three distinct blocks $i,j,l$, compare the part with one extra point in each of them. This gives
+\[
+             N_i=t_iM_i,\qquad t_i+t_j+t_l=0 .
+\]
+Indeed, project the factor on block $i$ modulo the line spanned by $M_iD_i$. Only the term with $N_iD_i$ can survive, and its other factors are nonzero. Thus $N_iD_i$ lies on that line. Multiplication by $D_i$ is injective on linear forms, giving the proportionality. Substitution shows that the three scalars sum to zero.
+
+For $s=4$, subtracting the equations shows that all four scalars are equal. Any one equation then forces their common value to be zero. Thus $U$ misses every block, contrary to \eqref{meetmarks}.
+
+Now let $s=3$. If $M$ has a nonzero part on the isolates, treat them as a fourth group with factor $1$ in place of a block. The same comparison on every triple again forces all four scalars to vanish, contrary to \eqref{meetmarks}. Otherwise $N$ also misses the isolates, by comparing the part with one isolate and one extra point on each of two blocks. If $M_i^2D_i\ne0$, comparing two extra variables there and one in either other block $j$ gives $2t_i+t_j=0$. Together these equations again give $N=0$. By Lemma~\ref{block}, each $M_i$ is a singleton. Choose an edge in each block avoiding these singletons, contrary to \eqref{meetmarks}.
+
+\filbreak
+Finally suppose $s=2$. Then $q=3$ and $I=\{p,p^\prime\}$, with the same letters used for the vertices and variables. Write $D=D_1+D_2$, $Z$ for the points outside the two blocks, and $P_i$ for the row of $i\in Z$ into them. Write $Q_0,Q_i,Q_{ij}$ for the coefficients on $\varnothing,\{i\},\{i,j\}$ in the $Z$ variables. We first determine $Q_0$.
+
+Denote its part of bidegree $(a,b)$ on the two blocks by $C_{a,b}$. Write $m_1$ for multiplication by $D_1$ on the first block. In bidegree $(3,2)$ the equation $DQ_0=0$ reads
+\[
+        C_{3,0}\otimes D_2+(m_1\otimes{\rm id})C_{1,2}=0 .
+\]
+Project the first factor modulo the image of $m_1$. The second term disappears. Since $D_2\ne0$, we have $C_{3,0}=D_1L_1$ for a linear form $L_1$. Injectivity of $m_1$ on linear forms now gives $C_{1,2}=-L_1\otimes D_2$. The $(2,3)$ equation gives $C_{0,3}=-D_2L_2$ and $C_{2,1}=D_1\otimes L_2$, with the sign chosen so that
+\[
+         Q_0=L(D_1-D_2),\qquad L=L_1+L_2 .
+\]
+Let $J_i$ be the $(1,1)$ part of $Q_i$ and write $P_{i,a}$ for the row of $i$ on block $a$. In $DQ_i=-P_i Q_0$, the $(3,1)$ and $(1,3)$ equations give, respectively,
+\[
+ D_1(J_i+P_{i,1}L_2+P_{i,2}L_1)=0,\qquad
+ D_2(J_i-P_{i,1}L_2-P_{i,2}L_1)=0 .
+\]
+Both multiplications are injective on bidegree $(1,1)$. Thus $J_i=0$ and
+\begin{equation}\label{balance}
+        P_{i,1} L_2+P_{i,2}L_1=0 .
+\end{equation}
+
+If $L=0$, then $Q_i=b_i(D_1-D_2)$ by comparing the same bidegrees and then $(2,2)$. The equation at $\{i,j\}$ gives $b_iP_j+b_jP_i=0$, since
+$D_1(J+K)+D_2(J-K)=0$ for linear forms implies $J=K=0$ by the four bidegrees. Indeed the pure bidegrees give the first-block part of $J+K$ and the second-block part of $J-K$ equal to zero by injectivity on linear forms. The two mixed bidegrees force the remaining two parts to vanish. At least three rows $P_i$ are nonzero, the two at $p,p'$ and one more by \eqref{meetmarks}. A nonzero $b_i$ would force the ratios $P_j/b_j$ on all nonzero rows to be pairwise opposite. Thus all $b_i$ vanish. Then $DQ_{ij}=0$ forces all $Q_{ij}=0$, and comparison on triples of $Z$ gives $Q=0$.
+
+If $L\ne0$, the row at $p$ in \eqref{balance} forces $L$ proportional to $M_1-M_2$. Indeed $M_1L_2=-L_1M_2$ is an equality of simple tensors with both $M_i$ nonzero. Substituting back into \eqref{balance} shows that all rows $P_i$ are multiples of $M_1+M_2$. Some deleted row has nonzero block part by \eqref{meetmarks}. Since it kills $B$, comparison off the isolates gives $(M_1+M_2)^3D_1D_2=0$. Bidegrees $(4,3)$ and $(3,4)$ give $M_i^2D_i=0$ for both blocks. Once more Lemma~\ref{block} contradicts \eqref{meetmarks}.
+
+\subsection{Four or five points and the order of the graph}\label{orderapp}
+Only $k=4,5$ remain. We will show that $n$ is either $5s+3$ or $5s+4$. In the first case the graph is complete. In the second, $k=4$ and $|Y|=4s$.
+
+The two estimates we need follow by paying for $S\cup I$ in \eqref{bad} and by using \eqref{weightedcost}, respectively. Write $Q_Y=Q|_Y$. Then
+\[
+        t(D,Q_Y)\ge4s+2-k,\qquad \rho(D,B;U)\ge4s+3-k .
+\]
+In particular $D^s\ne0$. For $s=3,4$ a smaller exponent would cost at most eight or twelve, respectively, by Corollary~\ref{purejoint}. For $s=2$, $t(D)\ge9-s-k\ge2$ excludes a star and a square-zero nonstar costs at most four. Comparing degree two in $I$ in $HF^{s+1}=0$ gives $h_iD^s=0$ by injectivity of $H$ on linear forms. Thus \eqref{outer} applies. Every component of $D$ has a last power with a nonzero linear annihilator, and $U\ne\varnothing$ by \eqref{meetmarks}.
+
+At $k=5$ the marked bound is tight, since $2\deg B=4s-2$. Outside $U$ there can only be isolates and detached blocks, both excluded. Thus $|Y|\le4s-2$ and $n\le5s+3$.
+
+At $k=4$ we are within one of equality, since $2\deg B=4s$. Also $(D_{-z})^s\ne0$ for every $z\in Y$. The same argument works after deletion, with joint cost at least $4s-3$ and, for $s=2$, graph cost at least two. This excludes leaves by the row argument in Proposition~\ref{parity}. For connected $D$, Lemma~\ref{layers} now gives $|Y|\le4s$. For disconnected $D$ we need one observation about a vanishing cube. We will use it again on fourteen vertices.
+
+\begin{lemma}\label{cube}
+Let $G$ be connected on at least nine active vertices with $G^3=0$ and $t(G)\ge4$. Suppose $G$ has no common cover of size at most six. Then $G$ consists of two five-point blocks sharing one vertex and $\ann(G^2)=0$.
+\end{lemma}
+\begin{proof}
+Recall that a common cover must meet every term of every annihilator as well as every edge. A nonzero square-zero nonstar has such a cover of size at most four by Lemma~\ref{sq} and the block case in Section~\ref{joint}. We may always add deleted vertices back to a common cover.
+
+Choose an active vertex $v$ of minimum degree $u$. Let $X$ be its neighbors and $J$ the other active vertices apart from $v$. Write
+\[
+ G=x_v l+K,\qquad K=A+\sum_{i\in X} x_i R_i+E ,
+\]
+where $l$ is full on $X$, $A$ is on $X$ and $E,R_i$ are on $J$. The coefficient of $x_v$ in $G^3$ gives $lK^2=0$. We have $K^2\ne0$, since a zero or star remainder gives $t(G)\le2$ and a square-zero nonstar gives a common cover of size at most five after restoring $v$. In fact $u\ge3$. Otherwise deleting the at most two neighbors leaves a square-zero graph by the half-support bound. It cannot be a star or zero since $t(G)\ge4$, and restoring the neighbors would give a common cover of size at most six.
+
+Every term of $K^2$ uses at least $\lceil u/2\rceil$ points of $X$. Comparing degrees zero, one and, for $u\ge5$, two in $X$ gives
+\[
+ E^2=0,\qquad R_iE=0,\qquad
+ R_iR_j=-a_{ij}E\quad(i\ne j,\ u\ge5),
+\]
+where $a_{ij}$ are the weights of $A$. If $E\ne0$, every point of $J$ is active in $E$, since no $R_i$ can use an isolate of $E$.
+
+\para{Minimum degree three or four.}
+Then $|J|\ge4$. If $E=0$, each point of $J$ must see all of $X$. Three rows from $X$ into $J\cup\{v\}$ are full on at least five points, so their product is nonzero by Lemma~\ref{lin}. The coefficient on these three $X$-indices in $G^3$ is six times that product, a contradiction. A star $E$ would leave a vertex of degree one, since only its center can occur in any $R_i$. A block admits no crossing row. Thus Lemmas~\ref{sq} and~\ref{block} give a four-clique $E$ and a crossing part $NM$, with $N$ on $X$ and $M$ spanning $\ann E$.
+
+Hence $u=4$ by the order assumption. The part of $lK^2=0$ of degree two in $J$ is
+\[
+                2(lA)E+(lN^2)M^2=0 .
+\]
+Since $ME=0$ and $M^3\ne0$, this gives $lN^2=0$. By the observation after Lemma~\ref{block}, only one vertex $w$ of $X$ has a neighbor in $J$. Minimum degree four forces $X$ to be a clique. The two five-cliques on $X\cup\{v\}$ and $J\cup\{w\}$ have square zero. For the second use $ME=0$, and for the first compare degree two in $J$ in $G^3=0$.
+
+Write the two blocks as $E_1+x_w M_1$ and $E_2+x_w M_2$. Off $w$, a linear annihilator of $G^2$ kills $E_1 E_2$, so it has the form $aM_1+bM_2+cx_w$ by Lemma~\ref{block}. The coefficient at $w$ then gives
+\[
+          a M_1^2 E_2+b E_1 M_2^2+c E_1 E_2=0 .
+\]
+The independence of $E_i,M_i^2$ forces $a=b=c=0$.
+
+\para{Minimum degree at least five.}
+Now $|J|\le2$. Indeed suppose $|J|\ge3$. If $E=0$, every point of $J$ sees all of $X$ by minimality of $u$. Two rows full on $J$ cannot have zero product by Lemma~\ref{lin}. Thus $E\ne0$ and $A\ne0$, since $K^2$ has minimum $X$-degree at least three. Choose $a_{ij}\ne0$. Then
+\[
+             R_iR_j=-a_{ij}E\ne0,\qquad R_i^2R_j=R_iR_j^2=0 .
+\]
+Together these two rows use all of $J$, since $E$ is active throughout $J$. Each uses at least three points. If $R_i$ uses one, $R_j$ must use two others, contradicting $R_iR_j^2=0$. If it uses two, $R_i^2R_j=0$ confines $R_j$ to those two. Since multiplication by $R_i$ is injective on linear forms, all other rows are proportional to $R_j$. A third nonzero row would make $R_j^2$ proportional to $E$, contradicting $R_j^3\ne0$. Thus only $i,j$ occur in $A$ and the crossing part, impossible for $K^2$.
+
+If $J$ is empty the graph is complete by minimality, contrary to Theorem~\ref{power}. One point in $J$ would give $u\ge7$, so $K^2=A^2$ by the half-support bound. The row from this point kills $A$ and has at least seven entries, which is impossible.
+
+Thus $J=\{y,z\}$ and $u\ge6$. Write $K=A+yL+zM+dyz$, identifying points with variables. Both $L,M$ use at least $u-1$ points. Comparing the $yz$ and $y$ coefficients in $K^2$ and $lK^2$, respectively, gives
+\[
+                 dA=-LM,\qquad lAL=0 .
+\]
+Since $LM\ne0$ by injectivity, $d\ne0$. Substitution gives $L^2(lM)=0$. As $lM\ne0$, Lemma~\ref{lin} forces $L$ to use at most five points, and likewise $M$. Therefore $u=6$ and both rows omit exactly one point. At the point $p$ omitted by $L$, injectivity of $L^2$ on linear forms gives
+$l_pM_{-p}+M_p l_{-p}=0$. If $M$ omits $p$ this forces $M=0$, and otherwise it contradicts the missing entry of $M$.
+\end{proof}
+
+\para{Counting components when $k=4$.}
+Suppose $D$ is disconnected. We show that each component $G$ of last exponent $b$ has at most $4b$ vertices. This suffices since the exponents sum to $s\le4$. The case $b=1$ follows from minimum degree two and the exclusion of blocks.
+
+Let $b=2$ and write $T$ for the rest of $D$. Its last exponent $a=s-2$ is one or two. Theorem~\ref{power} gives $t(T)\le4a-1$ since blocks are excluded. Moreover $T$ and any partner of degree $q=s+1$ cost at most $4a$ jointly, allowing isolates. For $a=1$ take all its active vertices. For $a=2$ use Corollary~\ref{purejoint}, since $a+q+1=8$.
+
+First take a minimum cover of $G$. The restriction of $Q_Y$ to the remaining vertices is killed by $T$, since all surviving vertices of $G$ are isolates. Hence
+\[
+             t(G)\ge(4s-2)-4a=6 .
+\]
+Conversely a common cover of $G$ of size at most six, together with a minimum cover of $T$, would cost at most $6+4a-1=4s-3$. Indeed, after covering $T$ we may fix the monomial on its remaining isolates. Thus Lemma~\ref{cube} gives $|V(G)|\le8$, since $G^2$ has a linear annihilator by \eqref{outer}.
+
+Finally $b=3$ requires $s=4$ and one other component $E$ of exponent one. A minimum cover of $G$ leaves only isolates alongside $E$, so taking all of $E$ as well covers both supports. It follows that $14\le t(G)+|V(E)|\le t(G)+4$, so $t(G)\ge10$. Now $w(G)\ge6$ and $w(E)\ge2$ by Theorem~\ref{rowrigid}, since $t(E)\ge2$ and equality is impossible at odd witness degree. Hence $B$ has bidegree $(6,2)$ by the tensor product description of row witnesses. Some mark lies on $G$ by \eqref{meetmarks}, since a term of $D^4$ uses only two points of $E$. Each prescribed annihilator of $B$ splits into annihilators on the two components by bidegree. Fix any nonzero coefficient of $B$ in the $E$ variables. This degree-six witness on $G$ has marked cover number at least $15-4=11$, since adding all of $E$ lifts such a cover. Lemma~\ref{layers} gives $|V(G)|\le12$, using $(D_{-z})^4\ne0$ for its deletion hypothesis.
+
+This proves $|Y|\le4s$ for $k=4$. Since a joint cover needs at least $5s+2$ points, $n\ge5s+3$. Thus only two orders remain. At $n=5s+3$ the graph is complete, since we could omit both ends of a nonedge. At $n=5s+4$ we must have $k=4$ and $|Y|=4s$.
+
+\subsection{Excluding the extra vertex}\label{mixedapp}
+We exclude the larger order $n=5s+4$, that is, fourteen, nineteen or twenty-four vertices. The first identity also applies to the complete graphs in Section~\ref{cliques}.
+
+For $k=4$ or $5$, normalize $H$ to the sum on $I$. In $HF^{s+1}=0$, degrees one and two in $I$ give $D^{s+1}=0$ and $h_iD^s=0$. Degree three gives, for distinct $i,j,l$,
+\begin{equation}\label{trirel}
+ T_{ij}+T_{il}+T_{jl}=0,\qquad T_{ij}=a_{ij}D^s+s h_i h_jD^{s-1}.
+\end{equation}
+At five points all $T_{ij}=0$ by injectivity of $H$ on quadratics. At four points we claim
+\begin{equation}\label{mixedprod}
+              h_i h_j h_l D^{s-1}=0\qquad\text{unless }i=j=l.
+\end{equation}
+Multiply each triangle equation by the row at the fourth point. The $D^s$ terms vanish, so the four products on distinct triples sum to zero in every group of three. Hence all four vanish. Multiplying instead by $h_i$ on triangles through $i$ now shows that the three products $h_i^2h_jD^{s-1}$ sum to zero in pairs.
+
+\para{Fourteen vertices.}
+Here $s=2$. We first identify $D$ on its eight vertices. If disconnected, it consists of two square-zero four-cliques by \eqref{outer} and Lemma~\ref{block}. If connected, adjoin one vertex with any nonzero row $h_i$. This extension has cube zero. If all rows vanish, $F=A+D$ makes $B$ proportional to $D^2$, so a nonzero marked row $N_a$ gives such an extension instead.
+
+Each extension is a restriction of $P$ to nine vertices, so it needs at least $12-5=7$ points jointly with the restricted cubic. This excludes a common cover of size six. By Lemma~\ref{complete}, adding at most four points to a graph cover suffices, so its size is at least $7-4=3$. This exceeds the last exponent two. The same lemma now permits only three extra points, giving graph cost at least $7-3=4$. Lemma~\ref{cube} gives two blocks meeting at a vertex. Deleting the new vertex leaves, in the connected case, a five-clique and a four-clique meeting at one vertex. Every nonzero $h_i$ then extends the unique maximal four-clique.
+
+In both cases write $D=D_1+D_2$ for the two square-zero cliques. We claim
+\[
+                        F^4=6 A^2D^2\ne0 .
+\]
+On each maximal four-clique every $h_i$ restricts to a multiple of its full annihilator $M$, by the extension above or by $h_iD^2=0$ in the disjoint case. On any one such clique at most one row can be nonzero. Indeed, take the coefficient of an edge on the other clique away from this four-clique in $h_i^2h_jD=0$. Two such multiples would give a nonzero multiple of $M^3$. In the disjoint case any contribution taking the edge variables from the rows vanishes since $M$ kills its clique. Thus there are at most two nonzero rows, and if there are two they annihilate separate cliques. Hence $C^4=C^2D=0$. Since $F^4=x^I B$, we need only its part of degree four on $I$, namely $6A^2D^2+12AC^2D+C^4$. This proves the claim.
+
+It follows that $I$ meets every triple of $Q$. Indeed, a triple avoiding $I$ must meet every term of $D_1D_2$, since every term of $F^4$ meets it. This requires three points in one maximal four-clique. Otherwise both cliques retain an edge and we can choose disjoint edges, uniquely determined by their union. In the overlapping case at least one clique retains three vertices, so its edge can avoid the common vertex. Now take a term of $Q$ inside a maximal four-clique. Adjoin an edge of the other clique avoiding the shared vertex, if any. The resulting five-set meets the first four-clique in exactly that triple. In the disjoint case it meets the second four-clique in only two points. In the overlapping case there is no second maximal four-clique. Thus the coefficient in $DQ_Y=0$ has just one nonzero summand, a contradiction.
+
+Now $E=P_{-I}$ needs at least $12-4=8$ graph vertices in a cover. Each single-$I$ coefficient of $Q$ annihilates $E$ and is nonzero on the pair $S$. By Corollary~\ref{main}, $E$ consists of two disjoint blocks with $S$ inside one. The other remains a block of $D$, contradicting \eqref{outer}.
+
+\para{Nineteen and twenty-four vertices.}
+Here $s=3,4$. On $I\cup Y$ we need only $|I|=4$, $|Y|=4s$, the absence of an independent triple, the identities above and the component exclusions following \eqref{outer}.
+
+If disconnected, $D$ consists of two cliques. Each has at most four times its last exponent in vertices by Theorem~\ref{power} and the exclusion of blocks. Thus both attain this order. At least one has exponent at least two, so its last power has no linear annihilator by Proposition~\ref{parity}, a contradiction.
+
+If any $h_i=0$, a nonedge of $D$ would form an independent triple with $i$. Thus $D$ would be a $4s$-clique, giving the same contradiction.
+
+Consequently each $G_i=D+x_i h_i$ is connected on $4s+1$ vertices. The identity $h_iD^s=0$ gives $G_i^{s+1}=0$. Since $G_i$ is induced, an independent triple in $G_i$ would also be independent in $P$. Since the complement of a vertex cover is independent, $t(G_i)\ge(4s+1)-2=4s-1$. By Proposition~\ref{parity} all its degrees are even.
+
+In particular the support $X$ of every $h_i$ is exactly the set of odd-degree vertices of $D$. Put $u=|X|$ and let $Z=Y\setminus X$, of size $v=4s-u$. The graph on $Z$ is complete, since a nonedge there would form an independent triple with $i$. Write $D=R+J+K$ for its parts on $X$, across the cut and on $Z$.
+
+The half-support bound and \eqref{mixedprod} control how many points of $X$ and $Z$ a term can use.
+\begin{equation}\label{xmind}
+  \begin{array}{c|cc}
+     &\text{minimum degree in }X & \text{maximum degree in }Z\\ \hline
+    D^s     &\ge u/2   &\le v/2\\
+    D^{s-1} &\ge u/2-1 &\le v/2-1
+  \end{array}
+\end{equation}
+Indeed $h_1^2 h_2D^{s-1}=0$. In $X$-degree $a\le u/2-2$ we can multiply first by $h_2$ and then by $h_1^2$ injectively by Lemma~\ref{lin}.
+
+Thus $v\ge2$. We also have $u\ge4$ since $K^s=0$ and $K$ is a clique. At $u=4$ the first row of \eqref{xmind} gives $JK^{s-1}=0$, impossible by Proposition~\ref{parity} on $4(s-1)$ points and connectedness. At $u=6$ the second row gives $K^{s-1}=0$ on $4s-6$ points, contrary to Theorem~\ref{power}.
+
+At $u=8$ the second row gives $K^{s-1}=JK^{s-2}=0$. For $s=4$ use Proposition~\ref{parity} on the eight-clique. For $s=3$ the four-clique $K$ has a full annihilator $M$ and $J=cM$ by Lemma~\ref{block}. The next equation $2RK+J^2=0$ forces $R=0$ by independence of $K,M^2$, impossible on eight vertices without an independent triple.
+
+\para{The remaining two, four or six vertices of $Z$.}
+We have $u\ge10$, so $v\le6$. For $v=2$, write $K=d yz$ and $J=yL+zM$. The $yz$ coefficients vanish in both rows of \eqref{xmind}. Thus
+\[
+       dR^{j-1}+(j-1)R^{j-2}LM=0\qquad (j=s-1,s).
+\]
+Multiply the first equation by $R$ and subtract. This gives $R^{s-1}=0$, impossible since $t(R)\ge4s-4>4(s-2)$.
+
+We are left with $s=4$. For $v=4$, the parts of $D^3$ of degrees two and three in $Z$ vanish, so
+\[
+             R(RK+J^2)=0,\qquad 6RJK+J^3=0 .
+\]
+Since $t(R)\ge10$, Corollary~\ref{main} applied to each quadratic coefficient gives $RK+J^2=0$. Multiplying by $J$ and comparing with the second equation gives $RJK=0$ and hence $J^3=0$. For any two points $y,z$ of $Z$ their rows into $X$ multiply to $-K_{yz}R/2$. Taking two disjoint pairs now gives $R^2=0$ since $J^4=0$, a contradiction.
+
+For $v=6$, $K^3=0$ by \eqref{xmind} and $K^2\ne0$ by Theorem~\ref{power}. Write $J=\sum_{i\in X}x_i M_i$. Degrees two and three in $X$ in $D^3$ give, on distinct indices,
+\begin{equation}\label{tenrows}
+ \begin{aligned}
+ r_{ij}K^2+2M_iM_jK&=0,\\
+ M_iM_jM_k+(r_{ij}M_k+r_{ik}M_j+r_{jk}M_i)K&=0 ,
+ \end{aligned}
+\end{equation}
+where $r_{ij}$ are the weights of $R$.
+
+We want to use the same row in all three positions. First the $M_i$ span at most three dimensions. By \eqref{xmind} the least $X$-degree in $D^4$ is at least five. If it were six or more, the corresponding least coefficient on $Z$ would be a row witness of degree at most two. Taking $X$ and a cover of $K$ from Lemma~\ref{rows} would give $t(G_1)\le10+2(8-6)=14$. Thus the least degree is five. A nonzero least coefficient has degree three on $Z$ and is killed by every $M_i$, by complementarity in the first layer of Lemma~\ref{bfs}. Its linear annihilators are determined by their entries on any one of its triples, by adjoining each additional point in turn.
+
+Remove a basis of the ten rows and then a basis of the remaining rows. At least four indices remain. They contain an edge of $R$, and their rows lie in the span of each removed basis. To extend \eqref{tenrows} by multilinearity, replace $r_{ij}$ by
+\[
+     \beta(M_i,M_j),\qquad
+     \beta(M,N)=-2(MNK)_T/(K^2)_T
+\]
+for a fixed term $T$ of $K^2$. Use a different list of indices for each argument, so \eqref{tenrows} always applies to distinct indices before expansion by linearity. The span of the final list lies in both earlier spans. We may therefore put any vector $M$ in that span into all slots, obtaining
+\[
+                bK^2+2M^2K=0,\qquad M^3+3bMK=0,\qquad b=\beta(M,M).
+\]
+We can choose $M$ with $b\ne0$, since $\beta$ is symmetric and nonzero on the surviving edge. If $M$ uses at least five points, injectivity gives $M^2=-3bK$, contradicting the first equation. Otherwise the second equation fails on two omitted points and one active point, since $K$ is complete.
+
+\subsection{The complete graphs}\label{cliques}
+Deleting $S$ from the remaining clique leaves $4s+3$ vertices. We will show that $HF^{s+1}$ cannot vanish there. The key is to group variables on which the linear forms have the same coefficients. The four-point argument works for every $s\ge1$. For five points we will use the possible sizes of these groups when $s=2,3,4$.
+
+\begin{lemma}\label{oddmiddle}
+On $n=2b$ or $2b+1$ points let $U\ne0$ have degree $b$. Let $\mathcal L$ be a space of linear forms containing the sum of the variables. Group points whose coefficients agree in every member of $\mathcal L$.
+\begin{itemize}
+\item If $n=2b$ and $LU=0$ for all $L\in\mathcal L$, all classes are even. Each term of $U$ uses half of each class, and the sum on each class kills $U$.
+\item If $n=2b+1$ and $L^2U=0$ for all $L\in\mathcal L$, the products $LU$ span at most a line.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Take a full $L\in\mathcal L$ and put $j=n-2b+1$. Then $L^jU=0$. Scale $L$ to the sum. Write $R$ for multiplication by this sum and $\partial=\sum_i\partial_i$ for the sum of the deletion operators. On degree $k$, $\partial R-R\partial$ is multiplication by $n-2k$, as one sees on each monomial. Hence
+\[
+  0=\partial R^jU=R^j\partial U+j(n-2b-j+1)R^{j-1}U=R^j\partial U .
+\]
+Thus $\partial U=0$ by Lemma~\ref{lin} in degree $b-1$, or directly if $b=0$. Scaling back gives $\sum_i L_i^{-1}\partial_i U=0$.
+
+As in Lemma~\ref{complete}, choose $M\in\mathcal L$ separating the classes and apply the identity to the sum plus $zM$. Independence of $(1+zt)^{-1}$ for distinct $t$ shows that $\sum_{i\in A}\partial_i U=0$ for each class $A$. Taking complements within $A$ turns deletion into multiplication by its sum. Thus each term uses at most $\lfloor |A|/2\rfloor$ points of $A$ by Lemma~\ref{lin}. The total degree forces equality everywhere, with zero or one odd class according to the parity of $n$. On an even class we are at the middle, where the deletion sum and multiplication by the class sum have the same kernel, as in Theorem~\ref{rowrigid}. Only the odd class, if present, can contribute to $LU$.
+\end{proof}
+
+\begin{proposition}\label{fourfull}
+For every $s\ge1$, a quadratic $F$ on a clique of order $4s+3$ has $HF^{s+1}\ne0$ for every linear form $H$ on exactly four of its points.
+\end{proposition}
+\begin{proof}
+Otherwise normalize $H$ to the sum on $I$ and use \eqref{mixedprod}. Put $G=D^{s-1}$ on the remaining $4s-1$ points. This is one if $s=1$ and nonzero by Theorem~\ref{power} otherwise. By injectivity $h_i^3 G\ne0$ for each $i$. Thus $h_2G,h_3G,h_4G$ are independent, since multiplication by $h_i^2$ singles out each in turn. They remain independent after multiplication by $h_1$, which is injective in degree $2s-1$.
+
+But $U=h_1G$ satisfies $L^2U=0$ for every $L$ in the span of $h_2,h_3,h_4$ by \eqref{mixedprod}. Scale one of these full rows to the sum. Lemma~\ref{oddmiddle} makes the same three products span at most a line.
+\end{proof}
+
+\begin{proposition}\label{largerclique}
+For $s=2,3,4$, a quadratic $F$ on a clique of order $4s+3$ has $HF^{s+1}\ne0$ for every linear form $H$ on exactly five of its points.
+\end{proposition}
+\begin{proof}
+Proceed in increasing order of $s$. Suppose the product is zero. Normalize $H$ to the sum on $I$ and put $G=D^{s-1}$ on the $4s-2$ remaining vertices. From \eqref{trirel} and the preceding degree comparisons,
+\[
+     D^{s+1}=0,\qquad h_iD^s=0,\qquad s h_i h_jG=-a_{ij}D^s\quad(i\ne j).
+\]
+Here $D^s\ne0$ by Theorem~\ref{power}. We will force all five rows $h_i$ to be proportional.
+
+\para{A witness for each pair of rows.}
+For a triple $i,j,k$ in $I$ let
+\begin{equation}\label{ecoef}
+ E_{ijk}=(s-1)h_i h_j h_k D^{s-2}
+                  +(a_{ij}h_k+a_{ik}h_j+a_{jk}h_i)G .
+\end{equation}
+This is the coefficient on the triple in $F^{s+1}$ divided by $s(s+1)$. It cannot vanish. Otherwise the $(s+1)$st power vanishes on $Y\cup\{i,j,k\}$, a clique of order $4s+1$, contrary to Theorem~\ref{power} and its equality case for $s\ge2$. The pair equations and $h_kD^s=0$ give $D E_{ijk}=0$. On the restriction, the $(s+1)$st power is $s(s+1)x_ix_jx_k E_{ijk}$, since all lower internal degrees vanish. Multiplication once more gives zero. Hence this is the last power, and its row equations on $Y$ give the row equations for $E_{ijk}$ on $D$ after removing $x_ix_jx_k$.
+
+For four distinct indices the pair equations give
+\[
+ h_l E_{ijk}=(s-1)h_i h_j h_k h_l D^{s-2}
+       -\frac{D^s}{s}(a_{ij}a_{kl}+a_{ik}a_{jl}+a_{jk}a_{il}).
+\]
+Thus the product is symmetric in all four indices. On each four-set the four triple coefficients sum to zero by $HF^{s+1}=0$. Multiply by the row at the missing fifth point. The five products are indexed by the one point they omit. For each choice of the missing fifth point we have summed all products except the one indexed by it. Subtracting these equations makes the five products equal, and each sum is zero, so they all vanish.
+
+Thus for each pair $l,m$ the complementary triple gives a nonzero witness $E$ of degree $2s-1$ killed by $h_l,h_m$. Scale $h_l$ to the sum. By Lemma~\ref{oddmiddle} for $\mathcal L=\ann E$, its classes are even and each term of $E$ uses half of each class. In particular every value of $h_m$ occurs an even number of times.
+
+Let $C$ be the row of $D$ from $z$ into a class $A$ not containing $z$. We claim that $C$ is constant on $A$. Separating the class degrees in the row equation at $z$ gives $x_zCE=0$. In the class containing $z$, the product $CE$ is at the middle degree and killed by the class sum. If $CE\ne0$, every term would contain $z$, yet its complementary term in that class would omit $z$. Thus $CE=0$ and $C\in\ann E$.
+
+\para{Excluding a class of size two.}
+Suppose $h_l,h_m$ are nonproportional. A class $\{x,y\}$ would give
+\[
+        E=(x-y)E',\qquad D=D_0+(x+y)K+\rho xy ,
+\]
+writing points as variables. Some row $h_i$ in \eqref{ecoef} must distinguish $x,y$, since otherwise $E$ would be symmetric in $x,y$. Interchange $x,y$ in the equations for $h_iD^s$ and $h_i h_jG$ with $j=l,m$, and subtract. The difference of the rows is a nonzero multiple of $x-y$. This factor kills both $x+y$ and $xy$ and acts injectively on forms off the pair. We obtain
+\[
+             D_0^s=0,\qquad h_{j,0}D_0^{s-1}=0,
+\]
+where subscript zero deletes $x,y$. For $s\ge3$ this contradicts Proposition~\ref{parity} on the $4(s-1)$-clique.
+
+For $s=2$, $h_{l,0}$ and $h_{m,0}$ are proportional by Lemma~\ref{block}. Since $h_l,h_m$ are independent and each is constant on the pair, their span contains $x+y$. Thus $0=(x+y)D^2=4xyKD_0$, so $KD_0=0$. Since $D_0^2=0$, we have
+\[
+                       D^2=2xy(\rho D_0+K^2).
+\]
+By the same lemma the full linear forms $K$ and $h_{l,0}$ killing $D_0$ are proportional. Hence $h_lD^2=2xyh_{l,0}K^2\ne0$, since the cube of a full linear form on four points is nonzero. This contradicts the row equation.
+
+\para{The remaining class sizes.}
+Group points by the value of $h_m$, possibly merging classes of $\ann E$. The sizes are even and at least four. Six points cannot split. On ten or fourteen points the possibilities are
+\[
+            4+6,\qquad 4+10,\qquad 6+8,\qquad 4+4+6 .
+\]
+In the first two cases a combination of $h_l,h_m$ has support four. For $i\in I\setminus\{l,m\}$ the lifted rows $h_j+a_{ij}x_i$, $j=l,m$, kill $(D+x_i h_i)^s$ by the pair equations. Indeed, the constant term is $h_jD^s=0$ and the coefficient of $x_i$ is $a_{ij}D^s+s h_i h_jG=0$. The same combination of lifted rows has support four or five on $4s-1=4(s-1)+3$ points. For support four apply Proposition~\ref{fourfull} with parameter $s-1$. For support five apply the induction hypothesis with that parameter, which is at least two here.
+
+In the last two cases the six-point group $A$ is a single class. Write $L$ for its sum and $W=D^4$. We claim that $L$ and the sum on the other eight points separately kill $W$. For $6+8$ they lie in the span of $h_l,h_m$.
+
+For $4+4+6$ denote the three sums by $U,V,L$, and the distinct values of $h_m$ by $\alpha,\beta,\gamma$. We have
+\[
+  UW+VW+LW=0,\qquad \alpha UW+\beta VW+\gamma LW=0 .
+\]
+The scalar matrix has kernel spanned by $(\beta-\gamma,\gamma-\alpha,\alpha-\beta)$, whose entries are nonzero. Thus $VW=\lambda UW$ and $LW=\mu UW$ for nonzero scalars $\lambda,\mu$. By commutativity $V^jW=\lambda^j U^jW$ and $L^jW=\mu^j U^jW$ for all $j\ge0$.
+
+Choose $p$ maximal with $W_p=U^pW\ne0$, so $p\le4$. For each group sum $\sigma\in\{U,V,L\}$ we have $\sigma^{p+1}W=0$ and $\sigma^pW$ is a nonzero multiple of $W_p$. Let $a$ be the size of this group. Fixing the monomial outside it, Lemma~\ref{lin} rules out every nonzero coefficient of group degree $e$ with $2e+p+1\le a$. Thus $e\ge\lceil(a-p)/2\rceil$. Multiplication by $\sigma^p$ adds exactly $p$ points of the group to each surviving term. All three lower bounds therefore hold simultaneously in $W_p$, giving
+\[
+       8+p=\deg W_p\ge 2\left\lceil\frac{4+p}{2}\right\rceil
+                    +\left\lceil\frac{6+p}{2}\right\rceil .
+\]
+Only $p=0,2$ are possible. At $p=2$ the three group degrees of $W_2$ must be $(3,3,4)$. In particular $W$ has a nonzero part of degree one in the first group. This group of four is a single class, so every row into it from outside is constant there. To obtain degree one in $D^4$, exactly one factor must cross into the group. Thus this part is $U B$ with $B\ne0$ off the group. But then the part of $U^3 W$ of group degree four is $U^4 B\ne0$, contradicting maximality. We conclude that $p=0$, as claimed.
+
+\para{The six-point group.}
+By the half-support bound on the two groups, every term of $W$ now uses three or four points of $A$. Write $D=R+LN+K$, with $R$ on $A$ and $K$ on the other eight points. The vanishing part of degree two on $A$ gives
+\[
+                    4RK^3+6L^2N^2K^2=0 .
+\]
+If $K^3\ne0$, $R$ is proportional to $L^2$. Otherwise $NK^2\ne0$ by Proposition~\ref{parity} since $N$ is full. Multiply the part of degree three by $L$ to get
+\[
+                12L^2 R N K^2+4 L^4N^3 K=0 .
+\]
+Again $R$ is proportional to $L^2$, by injectivity of $L^2$ on quadratics on six points. Thus $W$ is symmetric on $A$. A symmetric form killed by $L$ there can use only the top degree six, a contradiction.
+
+All five rows are therefore proportional, say $h_i=\alpha_i M$. The ratios $a_{ij}/(\alpha_i\alpha_j)$ are constant by the pair equations. Thus $E_{ijk}/(\alpha_i\alpha_j\alpha_k)$ is constant and nonzero. The four-set equations give $\sum_{i\in T}\alpha_i^{-1}=0$ for every four-set $T\subset I$, impossible.
+\end{proof}
+
+Propositions~\ref{fourfull} and~\ref{largerclique} exclude the last cases of \eqref{bad}. Together with the examples in Section~\ref{sec:problem} this proves
+\[
+        \tau(2,3)=11,\qquad \tau(2,4)=16,\qquad 19\le\tau(2,5)\le21 .
+\]
+
+\para{Fields without a primitive cube root of unity.}
+Suppose $K$ is such a field of characteristic zero. If a finite pair over $K$ attains eleven for triples or sixteen for four-sets, then $c(P)=q$ and the active graph of $P$ is connected. Once $c(P)=q$, no term of $Q$ can use an isolate. Indeed, fixing a nonconstant monomial on the isolates would give a nonzero annihilator of smaller degree.
+
+For four-sets, $c(P)\le4$. If the cost were smaller or the active graph disconnected, every component would have cost at most three. Equality in Proposition~\ref{componentbound} would then force five-point blocks, impossible over $K$. In fact $w(P)>8$ by Theorem~\ref{witnessjoint}, so $P^5\ne0$ as well.
+
+For triples, Lemma~\ref{complete} first gives $t(P)\ge11-4=7>6$, then $t(P)\ge11-3=8$. A component of cost one or two needs at most three or seven cover vertices, respectively, by Lemma~\ref{smallcost} and the absence of blocks. Hence $c(P)=3$. If the graph is disconnected the component costs are $1+2$ or $1+1+1$. In the first case take a minimum cover on the cost-one component. On the other component cover the graph and all its quadratic annihilators with seven points, using a generic combination and Corollary~\ref{main}. If there are no nonzero quadratic annihilators, just cover the graph. In the second case take minimum covers on two components and cover the third together with all its linear annihilators using at most four points as in Proposition~\ref{componentbound}. The missed-term argument there applies since the costs sum to three. Both constructions use at most ten points.
+
+\filbreak
+\section{What would require twenty-one points?}\label{costfive}
+The bounds for five-sets leave two possibilities above the example of size nineteen. We ask what could force the larger value, twenty-one. We first study the graph alone, then the joint cover.
+
+\begin{proposition}\label{c5}
+If $c(P)=5$ and a minimizing witness starts below degree five, then $t(P)\le20$.
+\end{proposition}
+\begin{proof}
+For a disconnected graph use additivity and the graph bounds through cost four. Suppose $P$ is connected on its active vertices and $t(P)\ge21$. Discard isolates, since fixing any isolate used by a minimizing witness would lower the cost. Corollary~\ref{refinedcost} rules out every starting degree at most three. By hypothesis there must therefore be a quartic $Z$ with $P^2Z=0$. The proof of the corollary gives $21\le20+4-j-2$, so $j=1$. The estimate $20+4+2j-3d-1$ in Proposition~\ref{longstring} gives $d=1$. Delete the three points of $S$ as there. Thus $r=6$, $F^6=x^I B\ne0$ and $F^5H=0$ with $H$ linear. The two graph bounds give $21\le3+k+16$ and $21\le3-1+24-k$, so $2\le k\le5$.
+
+In Section~\ref{orderapp} the same parameter $s$ counted deleted points and gave the exterior exponent. Here we delete $a-d=3$ points but the exterior exponent is $c(P)-d=4$. After deleting $S$ and $e$ points of $I$, the remaining graph needs at least $18-e$ points in a cover. Also $\rho(D,B;U)\ge19-k$. Formula~\eqref{extract} with $h=1$ and $|S|=3$ gives
+\[
+                 F^4H=-24\biggl(\prod_{a\in S}L_a\biggr) F Z_\varnothing .
+\]
+Here $Z_\varnothing=Z|_{V\setminus S}$. In the part of degree one on $I$, at least two factors $L_a$ must contribute points of $U$. Thus every term of $D^4$ meets $U$ in at least two points. These two marks suffice. In the disconnected case below the graph bound replaces the argument with three marks in Section~\ref{orderapp}.
+
+For $k=2,3$, the retentions of Section~\ref{twothree} require sixteen graph vertices in a cover. The exchange argument for $k=3$ and the comparison on four blocks for $k=2$ apply unchanged, since the latter requires just one mark on a block.
+
+For $k=4,5$, $t(D)\ge18-k$ gives $D^4\ne0$, and \eqref{outer} follows as before. At $k=5$ the marked equality gives $|Y|\le14$. At $k=4$ we have $t(D)\ge14$, so $(D_{-z})^4\ne0$ for all $z$. There are no isolates by \eqref{outer}. A leaf at $y$ with neighbor $z$ would give $x_yx_zD^4=0$, contradicting this deletion property. Thus Lemma~\ref{layers} gives $|Y|\le16$ if $D$ is connected. Otherwise there are exactly two components, each needing $4b-1$ points for its exponent $b$, since no block is possible. For each such component $G$, take a nonzero linear form $M$ with $MG^b=0$. Adjoining a new vertex $x$ gives a connected graph $G+xM$ with $(b+1)$st power zero and cover number at least $4b-1$. Proposition~\ref{parity} bounds its order by $4b+1$, so $G$ has at most $4b$ vertices.
+
+Thus there are at most twenty-three active vertices. At twenty-two they form a clique, excluded by Propositions~\ref{fourfull} and~\ref{largerclique} on the nineteen points off $S$. At twenty-three we must have $k=4$, $|Y|=16$ and no independent triple. On $I\cup Y$ this is precisely the case $s=4$ excluded in Section~\ref{mixedapp}. Indeed $HF^5=0$ gives the mixed products there, and the component exclusions following \eqref{outer} hold as above. This proves the graph bound.
+\end{proof}
+
+\begin{proposition}\label{lastcases}
+On a finite set, if a quintic partner requires $t(P,Q)=21$, the parameters of Section~\ref{bounds} must satisfy
+\[
+ \begin{array}{c|c|c|c}
+ r&d&s&k\\ \hline
+ 6&1&4&2,\ldots,6\\
+ 7&2&3&8,9
+ \end{array}
+\]
+In the second row $H$ has no nonzero linear annihilator. At $k=8$ there exists a quadratic annihilator of $H$ whose graph on $I$ is complete. At $k=9$ the graph of $P$ is a clique on twenty-two active vertices and contains a twelve-clique on which the fourth power vanishes.
+\end{proposition}
+\begin{proof}
+We work on a finite set. We may assume all vertices active and the graph connected, by Proposition~\ref{componentbound} and the cost bound on a term using an isolate. We have $t(P)\ge16$ by completion. The case $s=0$ costs at most twenty and $D=0$ costs at most nineteen by taking $S\cup W$ for $s>0$. By \eqref{first}--\eqref{third},
+\[
+ 6\le r\le5+d,\qquad
+ 21-s-\max(4s,s+6)\le k\le s+4r-22 .
+\]
+For $d=1,2,3,4$ the lower endpoints are $1,6,11,13$. Substituting $s=5-d$ into the upper endpoint forces $r=5+d$ in every case and gives upper endpoints $6,9,12,15$. A linear $H$ supported on one point would give $r\le5$. For $d=4$ we need a star on $Y$, with at least three leaves since the joint cost there is at least five. As in the argument for $q=4,d=3$, the rows from the leaves and isolates into $I$ have support union of size at most eight. An edge in the rest of $I$ gives a common cover of size at most seventeen by taking $S,I$ and the center. Otherwise at most ten points suffice for the graph.
+
+\para{A quadratic coefficient.}
+Suppose $d=2$. We first exclude $\ann H\ne0$ throughout the range $6\le k\le9$.
+
+As in Section~\ref{highd}, a minimum cover $Z$ of $H$ has size two. For $G=F_{-Z}$ we have $G^5\ne0$ since $F^7\ne0$, and $MG^4=0$ for a full linear form on $J=I\setminus Z$. Retain $Y$ and any $b=\lceil |J|/2\rceil-1$ points of $J$. The fourth power there vanishes, so the joint cover costs at most twelve. Including the discarded points costs $3+k-b+12$, at most twenty for $k=6,7$. At $k=8,9$ each retention must therefore give three disjoint blocks up to isolates by Corollary~\ref{purejoint}.
+
+Here $b=2,3$ respectively. Every $y\in Y$ sees all of $J$ or none, since its degree in a retention is zero or four and changes by at most one under an exchange. If no $y$ sees $J$, the retained points are isolates as $b<5$. Every pair in $J$ occurs together in some retention, so there are no edges within $J$. Then $G=D$ and $G^4=0$, a contradiction.
+
+Otherwise choose $y$ seeing all of $J$. Its fixed neighbors in $Y$, together with $y$, form a set of size $5-b$. Fix $b-2$ further points of $J$ to make a triangle. Any two of the remaining points extend this same triangle to a five-point block. This is impossible even for three candidate points. Indeed scale the triangle edges to one over $\C$. Each incident column $(u_1,u_2,u_3)$ from a candidate has sum zero by the square-zero equation. For a pair of columns $u,v$, the three quantities $u_i v_j+u_j v_i$ for $i<j$ are equal by the same equation. Summing over the two pairs at each $i$ shows that $u_i v_i$ is independent of $i$. With three columns $u,v,w$ this makes $u_i^2=(u_iv_i)(u_iw_i)/(v_iw_i)$ constant and nonzero. Three signed copies of one nonzero number cannot sum to zero.
+
+We now have $\ann H=0$. The joint cost on $Y$ is at least $18-k\ge9$, so $D^3\ne0$ by Corollary~\ref{purejoint}. As in Section~\ref{highd}, \eqref{outer} holds and $D$ has no block component. Retain $Y$ and any one point of $I$. The fourth power vanishes since $h_iD^3=0$. For $k\le7$ the joint cost there must be at least $21-(3+k-1)\ge12$. This forces three disjoint blocks, at least two of which would be components of $D$.
+
+For $k=8,9$, write
+\[
+                T_{ij}=a_{ij}D^3+3h_i h_jD^2\qquad(i\ne j).
+\]
+At $k=8$ each $T_{ij}$ is nonzero. Otherwise we can retain both $i,j$ with $Y$ and still have vanishing fourth power, since $4T_{ij}$ is its coefficient on the pair. Again this requires joint cost at least twelve and leaves a block in $D$. Comparing degree four on $I$ in $F^4H=0$ gives $H\sum_{i<j}x_ix_j T_{ij}=0$. A generic linear functional on the coefficient space on $Y$ now gives the required quadratic annihilator at $k=8$, since it can be chosen nonzero on all twenty-eight coefficients.
+
+At $k=9$ the marked estimate \eqref{weightedcost} requires $\rho(D,B;U)\ge10=2\deg B$. The exclusions following \eqref{outer} leave only marked points, so $|Y|\le10$. Thus $n\le22$. All but one vertex always suffice, and both ends of any nonedge can be omitted, proving the clique assertion. Some $T_{ij}$ must now vanish. Otherwise the same generic construction would yield a nine-clique contrary to Lemma~\ref{nine}. For such a pair the restriction to $Y\cup\{i,j\}$ is a twelve-clique with fourth power zero. By Proposition~\ref{parity} its cube has no nonzero linear annihilator.
+
+\para{A cubic coefficient.}
+Suppose $d=3$, so $s=2$ and $t(D)\ge16-2-k\ge2$. The joint cost on $Y$ is at least seven, hence $D^2\ne0$ since a square-zero nonstar costs at most four. If $\ann H=0$, the argument of Theorem~\ref{rounding} after the second deletion applies directly in its no-annihilator case, with $k=11,12$. Indeed $k=11$ requires joint cost eight with $t(D)\ge3$. For $t(D)\le4$ at most three extra points suffice by Lemma~\ref{complete}. For $t(D)>4$ the last case of the proof of Corollary~\ref{purejoint} forces two blocks. Both are impossible. At $k=12$ we have marked equality and obtain an eight-clique with a full linear annihilator of its square.
+
+If $\ann H\ne0$, perform the second deletion of Theorem~\ref{rounding}. Here $Z$ is the support of a nonzero linear annihilator of $H$ and $I^\prime$ is the active set of a least $Z$-degree coefficient of $H$. Let $z,k^\prime$ denote their sizes. The remaining quadratic $D^\prime$ is the restriction of $F$ off $Z\cup I^\prime$. Since $z+k'\le k\le12$, we have $t(D')\ge16-2-z-k'\ge2$. The last exponent of $D'$ is at most two. Its joint cost is at least $19-z-k'\ge7$ and at most eight by Corollary~\ref{purejoint}. Since $z\ge2$ and $z+k'\ge11$, we have $m'=16-2z-k'\le3$. If $t(D')>m'$ the common cover costs at most six by the argument preceding \eqref{anyw}, impossible. For $t(D')=3$ completion costs at most six as well since the last exponent is at most two. Thus $t(D')=2$, forcing $z+k'=k=12$ by $t(P)\ge16$. In particular $D'=D$.
+
+Let $x,y$ cover $D$. Together with $S$ and $I$ they give a minimum graph cover of size sixteen. Every row from this cover to its complement has at least eight active points, since otherwise four extra points suffice by Lemma~\ref{complete}. Write $D=axy+xL+yM$. Then $D^2=2xyLM$. By successive injectivity every linear form killing $D^2$ uses only $x,y$. Comparing internal degree four in $F^3H=0$ gives $CD^2 H=0$ in the notation of Section~\ref{reductions}. Thus every row from $Y\setminus\{x,y\}$ into $I$ kills $H$. Their support union has size at most six, impossible since all twelve points must have neighbors across the cover.
+\end{proof}
+
+\para{What remains open.}
+The first unknown value is $\tau(2,5)$. It is either $19$, $20$ or $21$. A finite pair requiring twenty-one points would have a single active component of cost five on at least twenty-two vertices by Proposition~\ref{componentbound}. It would satisfy $P^6\ne0$ and $w(P)>10$, and every product of two quintic annihilators would vanish. Corollary~\ref{gap} also requires $t(P)-\nu^*(P)\ge7/2$. Proposition~\ref{lastcases} restricts its last exponent to six or seven. In the latter case a quadratic coefficient on eight or nine points would have to satisfy further conditions on its annihilators or on a twelve-clique.
+
+For the graph alone, a counterexample to $t(G)\le4c(G)$ at cost five would require every minimizing witness to have degree five by Proposition~\ref{c5}. More generally, the row-witness conjecture \eqref{conjecture} would settle both the finite-degree problem and the one-sided asymptotic question. We do not know whether $\tau(2,q)/q$ has a limit.
+
+Proposition~\ref{fourfull} excludes a linear coefficient on four points for every $s$. Does Proposition~\ref{largerclique} extend to all $s\ge2$ for five points? Its proof uses $s\le4$ when listing the possible class sizes. For five-sets the cases left by Proposition~\ref{lastcases} include a quadratic coefficient, which neither clique exclusion addresses.
+
+\par\medskip\noindent
+The source archive includes checks of the examples, coefficient identities and numerical bounds. We also tested the row-witness conjecture on two families of weighted graphs on ten vertices. Of 190 parameter choices, 114 gave cost three. Each of these admitted a row witness of degree six. For eight weightings of three disjoint four-cliques we found $c=3$ and $w=6$. The proofs do not rely on these computations.
+
+\bibliographystyle{amsplain}
+\makeatletter
+\renewcommand{\@biblabel}[1]{[#1]}
+\makeatother
+\bibliography{bib}
+
+\end{document}

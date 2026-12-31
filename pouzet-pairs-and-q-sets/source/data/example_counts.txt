@@ -1,0 +1,8 @@
+Pouzet K8: product zero, cover 7, edges 28, fractional matching 4
+One block: product zero, cover 4, edges 10, fractional matching 5/2
+Two disjoint blocks: product zero, cover 8, edges 20, fractional matching 5
+Two intersecting blocks: product zero, cover 7, edges 20, fractional matching 9/2
+Block plus cycle: product zero, cover 6, edges 14, fractional matching 9/2
+Block plus K4 minus an edge: product zero, cover 6, edges 15, fractional matching 9/2
+Block plus K4: product zero, cover 7, edges 16, fractional matching 9/2
+Pairs and triples: product zero, cover 11

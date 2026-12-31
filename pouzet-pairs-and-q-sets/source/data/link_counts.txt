@@ -1,0 +1,11 @@
+q,d,s,r -> k [((3, 1, 2, 4), [2, 3, 4, 5]), ((3, 2, 1, 5), [7, 8]), ((4, 1, 3, 5), [2, 3, 4, 5]), ((4, 2, 2, 6), [7, 8]), ((4, 3, 1, 7), [11]), ((5, 1, 4, 6), [2, 3, 4, 5]), ((5, 2, 3, 7), [7, 8])]
+c=4, graph cost at least 17 before one-point retention [(3, 1, 2, 5, 3), (3, 1, 2, 5, 4)]
+Row count for the exchange through c=100 passed.
+Mixed row identities, rank 16 of 16
+Five-point inclusion determinant -48
+s = 2 all 10 unrestricted triple coefficients passed.
+s = 3 all 10 unrestricted triple coefficients passed.
+s = 4 all 10 unrestricted triple coefficients passed.
+Complementary-index systems in orders 4 and 5 invertible.
+Wing sizes 4 4 terms 36 three-point covers 8
+Wing sizes 5 4 terms 48 three-point covers 4

@@ -1,0 +1,4 @@
+One block. Row kernel dimensions in degrees 1 and 2 are 0 and 1.
+Two blocks. Multiplication kernel dimensions in degrees 1, 2 and 3 are 0, 1 and 10.
+The ten variable multiples of the block difference span the cubic kernel.
+Sections 12.5 and 12.6. All-but-one sum matrices have full rank for sizes 3, 4 and 5.
