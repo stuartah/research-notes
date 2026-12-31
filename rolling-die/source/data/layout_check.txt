@@ -1,0 +1,4 @@
+Local programs 79 maximum active ends 28 maximum operations 1728
+Horizontal operations (row-major) [114, 378, 642, 106, 354, 602, 98, 330, 562]
+Worked layout [[114, 235, 214], [354, 74, 73]]
+Initial bands 777 total 785 side 15720 padding 4

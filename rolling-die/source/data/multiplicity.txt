@@ -1,0 +1,8 @@
+Rooted oriented short cycles: [(4, 8), (6, 24), (8, 112), (10, 560)] restoring the pose: [(8, 16), (10, 40)]
+Ten-step boundaries in a 3 by 2 box: [('EEESSWWWNN', (6, 5, 3)), ('EEESWSWWNN', (5, 4, 1)), ('EEESWWSWNN', (6, 2, 4)), ('EEESWSWNWN', (4, 1, 5)), ('EESESWWNWN', (1, 5, 4))]
+Center poses from north, east, south and west: [(4, 1, 5), (5, 3, 6), (4, 6, 2), (5, 4, 1)]
+Board 5 1 oriented paths 2 maximum cycle rank 0 bound 0
+Board 5 2 oriented paths 44 maximum cycle rank 1 bound 1
+Board 4 3 oriented paths 124 maximum cycle rank 1 bound 1
+Board 4 4 oriented paths 552 maximum cycle rank 1 bound 2
+Board 5 4 oriented paths 2012 maximum cycle rank 3 bound 3

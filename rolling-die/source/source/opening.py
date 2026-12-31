@@ -1,4 +1,8 @@
 """Check both square witnesses and write the TikZ source of Figure 1."""
+
+if __name__ == "__main__" and not __debug__:
+    raise SystemExit("Run without -O or -OO.")
+
 from pathlib import Path
 from itertools import pairwise
 from verify import A,roll,step

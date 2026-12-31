@@ -1,0 +1,3 @@
+Disk and strand tests: 103 site settings, 9 seams, 527 closing positions
+Dense folds: 816 rectangles, 219624 edges traced
+Successor prediction: 64 settings across four layouts, {1: 8, 3: 24, 5: 24, 7: 8}

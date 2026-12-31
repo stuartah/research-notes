@@ -1,0 +1,10 @@
+Figure 1 with mirror die: zero paths, two after exchanging 3 and 4.
+Side 6 two ordinary paths, rows [1, 4, 4, 2, 2, 4] columns [2, 2, 1, 4, 4, 4]
+Side 7 two ordinary paths, rows [4, 2, 2, 4, 4, 2, 2] columns [1, 4, 4, 4, 1, 2, 4]
+Side 8 two ordinary paths, rows [2, 2, 4, 4, 2, 2, 4, 2] columns [1, 4, 2, 1, 4, 4, 4, 2]
+6 by 6: grid cycles 1072 restoring pose 134
+Example cycle EEEEESSSWSESWWWWWNEEENWWWNEEEENWWWWN cuts 36 all ordinary paths 40
+State counts [576, 159, 145] projected edges 153, forced 138 undecided 12
+Side 12: ordinary cycles 2 poses identical. Changed edges 12
+First EEESSWNWSSSSENNEEEENESEESSSWSWNNENWWWSESSSWWSESENENESENNENNNNNNWSWNWWWSWNNEEEEEEESSSSSSSSWSESSWNWSWNWSWWWNWSWWWNNESENENWWWNEEEEENWNNWSSWWWNNNNNN
+Second EEESSENNEEEEEEESSSSSSSSWSESSWNWSWNWSWWWNWSWWWNNESENENWWWNEEEEENWNNESESSSWWSESENENESENNENNNNNNWSWNWWWSEESEESSSWSWNNENWWNWWWWNNWSSSSENESSWWWNNNNNN

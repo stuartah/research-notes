@@ -1,12 +1,17 @@
 \documentclass[11pt]{amsart}
 \usepackage[letterpaper,textwidth=460pt,top=.98in,bottom=.96in,headsep=15pt]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[expansion=false]{microtype}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={A second route for a rolling die},pdfauthor={Stuart Hadfield}}
+\hypersetup{pdftitle={Finding and counting routes for a rolling die},pdfauthor={Stuart Hadfield}}
 \newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{initiallemma}{Lemma}
+\newtheorem*{smallprop}{Proposition}
+\newcommand{\codefile}[1]{\texttt{\detokenize{#1.py}}}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\mLeft}{M_{\mathrm L}}
@@ -14,21 +19,21 @@
 \newcommand{\oL}{\mathrm L}
 \newcommand{\oR}{\mathrm R}
 \newcommand{\barf}[1]{\overline{#1}}
-\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
 \setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
-\setlength{\abovecaptionskip}{5pt}
+\setlength{\abovecaptionskip}{4pt}
 \setlength{\parskip}{0pt}
 \newcommand{\ASP}{\mathsf{ASP}}
 \newcommand{\shP}{\#\mathsf P}
 \newcommand{\NP}{\mathsf{NP}}
+\newcommand{\coNP}{\mathsf{coNP}}
 \setlength{\emergencystretch}{1em}
 \newcommand{\lead}[1]{\par\addvspace{.32\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
 \allowdisplaybreaks
 \raggedbottom
-\title[A second route for a rolling die]{A second route for a rolling die}
+\title[Finding and counting routes for a rolling die]{Finding and counting routes for a rolling die}
 \DeclareRobustCommand{\authorlink}[1]{\href{https://orcid.org/0000-0002-4607-3921}{#1}}
 \author[Stuart Hadfield]{\authorlink{Stuart Hadfield}\textsuperscript{*}}
-% Quantum Artificial Intelligence Laboratory, NASA Ames Research Center, Moffett Field, California 94035, USA
 \dedicatory{\normalfont\small USRA Research Institute for Advanced Computer Science\\[1pt]
 \footnotesize\href{mailto:shadfield@usra.edu}{\texttt{shadfield@usra.edu}}}
 \date{30 December 2026}
@@ -38,51 +43,91 @@
 
 \begin{abstract}
 \setlength{\leftskip}{-1.5pc}\setlength{\rightskip}{-1.5pc}
-Consider rolling a die across a labeled board. The die must visit each cell exactly once, with the number on top matching the cell's label. \href{https://topp.openproblem.net/p68}{Problem~68 of The Open Problems Project (TOPP)} asks how hard it is to tell whether a fully labeled rectangle admits such a path. This problem was recently shown to be NP-complete by \href{https://github.com/luljaj/rolling-die-np/blob/main/paper/paper.pdf}{Uljaj}. If a path exists, must it be unique? A conjecture from the 2010 Louisville workshop (\href{https://dwest.web.illinois.edu/regs/UL2010.pdf\#page=20}{Problem~15}) says yes for squares of side at least six. We exhibit two paths on the same \(6\times6\) board and extend the example to every larger square.
+Roll a die across a labeled board, visiting each cell once with the indicated face on top. \href{https://github.com/luljaj/rolling-die-np/blob/e66bec0db4b21567cfb6b5411a1b718ccc0cec54/paper/paper.pdf}{Uljaj} proved that deciding whether such a path exists on a fully labeled rectangle is NP-complete, answering the path question in \href{https://topp.openproblem.net/p68}{TOPP~68}. For every \(n\ge6\) we give an \(n\times n\) board with two paths sharing endpoints and turn counts in each row and column. For ordinary rolls with return to the initial orientation, an exhaustive search shows that the smallest square with two cycles has side 12. Our two cycles differ on twelve edges, the minimum on any fully labeled rectangle.
 
-Given one solution, how hard is it to decide whether there is another? We prove NP-completeness for both paths and cycles, even on square boards. Counting solutions is \(\shP\)-complete. Our reduction encodes the Hamiltonian cycles of an oriented grid graph of maximum degree three as puzzle solutions, one for one. The board area grows at most linearly with the area of the graph's bounding rectangle. This is optimal in the worst case for such an encoding. On each resulting board, all solutions agree on the die's orientation at every cell and on the turn counts in each row and column. Even letting the die spin freely between rolls adds no new routes. Yet one \(400\times400\) board has exactly \(2^{80}\) solutions.
+How hard is it to find a second route? Fix either paths or cycles. From any NP search instance we construct a fully labeled square and one route in polynomial time. The other routes of that type correspond one for one to the solutions, with polynomial-time maps both ways. Finding a first route and finding another given one are both \(\ASP\)-complete. Deciding whether another exists is NP-complete, testing uniqueness of the supplied route is coNP-complete and counting routes is \(\shP\)-complete. For oriented grid graphs of maximum degree three in an \(h\times w\) rectangle, we encode Hamiltonian cycles using \(O(hw)\) cells, optimal for a one-to-one encoding in the worst case. All routes of the chosen type agree on the die's orientation at each cell and on all row and column turn counts. Even arbitrary spins add no routes.
 \end{abstract}
 
-\maketitle\vspace{-10pt}
+\maketitle\vspace{-17pt}
 
 \section{Can the labels determine the route?}\label{sec:intro}
-Start at the upper left of either drawing in Figure~\ref{fig:six}, with 1 on top of the die, 2 facing east and 3 facing south. Roll east five times. Including the start, the numbers on top are \(1,5,6,2,1,5\), just as in the first row. Follow either path to the end. Both visit all 36 cells, match every label and finish on the same cell. Each makes 17 turns, with the same number in \emph{each row and each column}.
+A puzzle maker rolls a die across a rectangular board, visiting each cell once and marking it with the number on top. Can you retrace the path from the numbers alone? Problem~68 of The Open Problems Project (TOPP)~\cite{topp} asks how hard it is to tell whether \emph{any} path fits the numbers. We ask when \emph{two} paths fit and how hard it is to find a second one. If the die must also return to its starting cell and orientation, how small can a square with two solutions be?
+
+Without the return condition, a conjecture from the 2010 Louisville workshop~\cite[Problem~15]{lake} predicts uniqueness on squares of side at least six. The two paths in Figure~\ref{fig:six} even share both endpoints. Start at the upper left with 1 on top, 2 facing east and 3 facing south~\cite[Section~6]{uljaj}. Opposite faces sum to seven. Five rolls east give the first row, \(1,5,6,2,1,5\).
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=.65\linewidth]{fig/opening.pdf}
-\caption{Two solutions to one board. The disks mark the endpoints. The heavier segments show the three edges unique to each path. The margins count turns.}
+\includegraphics[width=.64\linewidth]{fig/opening.pdf}
+\caption{After 16 rolls the paths diverge at the 6 just east of the finish. Both make 17 turns (see margins). Only the final orientations differ.}
 \label{fig:six}
 \end{figure}
 
-To tell the paths apart, look at the east face of the die at the finish. It shows 3 in the left drawing and 4 in the right, although both paths end with 6 on top. This is the only cell where the orientations differ. Could we recover the route if we knew the full orientation at \emph{every} cell and the turn counts in every row and column?
+\newpage
+\begin{initiallemma}[Common endpoints]
+For every \(n\ge6\) some fully labeled \(n\times n\) board has two paths with the same start, initial orientation, first roll, finish and turn counts in each row and column. Their orientations differ only at the finish.
+\end{initiallemma}
+\noindent\begin{minipage}[c]{.765\linewidth}
+\begin{proof}
+Start with Figure~\ref{fig:six}. Add a top row and a right column as shown. From the new lower right, roll north \(n\) times, west \(n\) times and south once to the old start. Work backwards from the old initial orientation to label this common prefix. The old start now has an incoming edge, and its outgoing edge is the same for both paths. All new turns therefore agree. Rotate the board and die half a turn to put the new start at the upper left and repeat.
+\end{proof}
+\end{minipage}\hfill
+\begin{minipage}[c]{.21\linewidth}\centering
+\includegraphics[width=.92\linewidth]{fig/extend.pdf}
+\end{minipage}
+
+\medskip
+In Figure~\ref{fig:six} the east face at the finish is 3 on the left and 4 on the right. The mirror die has no path on this board. Swapping 3 and 4 recovers both paths (\texttt{examples.py}).
+
+Why ask for the same endpoints? Cutting different edges of a single cycle already gives different paths. For example, start as in Figure~\ref{fig:six} and roll
+\[
+  \texttt{EEEEE\,SSS\,W\,S\,E\,S\,WWWWW\,N\,EEE\,N\,WWW\,N\,EEEE\,N\,WWWW\,N}.
+\]
+These rolls cover the \(6\times6\) square and restore the starting position and orientation. Mark the top faces as before. No two of the 36 cuts give the same endpoints.
+
+Can two cycles agree on the orientation of the die at \emph{every} cell?
+\begin{smallprop}[Two cycles]
+The board in Figure~\ref{fig:twelve} admits exactly two cycles by ordinary rolls. The die has the same orientation at every cell on both cycles.
+\end{smallprop}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.87\linewidth]{fig/cycles.pdf}
+\caption{Start at the marked cell as in Figure~\ref{fig:six} and roll east. The two cycles exchange six edges for six others around the shaded \(3\times5\) rectangle. With free spins this board has 317 cycles.}
+\label{fig:twelve}
+\end{figure}
+
+\begin{proof}
+Trace both drawings to check the labels, orientations and closing rolls. To exclude other cycles, start with four orientations per cell. A cycle needs two distinct neighbors at each visit. In each round discard simultaneously every state with legal rolls to fewer than two neighbors among the surviving states. Two rounds leave 159 and then 145 of the 576 states. Project the remaining transitions onto 153 undirected edges. Repeatedly take both edges at cells with just two available and delete all alternatives at cells with two taken. This forces 138 edges. The remaining twelve form the highlighted perimeter. Each vertex there needs one more edge, leaving just two alternating matchings (\texttt{examples.py}).
+\end{proof}
 
 \newpage
-Even these clues can leave exponentially many possibilities. On one \(400\times400\) board all \(2^{80}\) solutions agree on every clue (Section~\ref{sec:many}). How much can we tell from the top faces alone?
+\lead{How small can a square with two cycles be?}
+Figure~\ref{fig:twelve} attains two minima. No smaller square admits two cycles (Theorem~\ref{thm:small}), and no pair on a fully labeled rectangle differs on fewer than twelve edges (Proposition~\ref{prop:twelve}). We require ordinary rolls and full return of the die's orientation, ignoring starting point and direction.
 
-Problem~15 of the University of Louisville's 2010 Open Problems in Discrete Mathematics Workshop~\cite[p.~20]{lake} defines a solution as a path. It conjectures that a solvable \(n\times n\) board has a unique solution for \(n>5\). Figure~\ref{fig:six} refutes it at the first such size. The paths share both endpoints, so they cannot come from cutting different edges of a single cycle.
+Buchin et al.~\cite[Observation~3, p.~18]{cube} report uniqueness on squares through side eight. Odd sides fail by parity. This leaves side ten. Of the \(467\,260\,456\,608\) grid cycles~\cite{oeis}, exactly \(39\,351\,741\,716\) restore the orientation. Can two give the same labels? Cutting the square in half reduces the search to \(1\,330\,775\) direct comparisons (Appendix~\ref{sec:ten}). No pair agrees.
 
-The same ambiguity occurs at every larger size. To pass from side \(n\) to \(n+1\), add a top row and a right column. Start at the new lower right, roll up the new column, left along the new row and down to the old start. Work backwards from the common initial orientation to label this prefix. The old start is now an interior cell and contributes equally to the turn counts because the first steps agree. Rotate the board and die half a turn to put the new start at the upper left and repeat.
+For rectangles, P\'alv\"olgyi~\cite{pal} gave two cycles on an \(18\times13\) board in 2012. As \texttt{gavenren}~\cite{fix} notes, both require 5 in place of 4 in row 16, column 3, counting from one at the upper left. De~Biasi's \(30\times9\) board~\cite[Figure~4]{biasi} is the example cited by TOPP~\cite{topp}. After the correction each rectangle admits exactly two ordinary cycles with the mirror die \((1,2,4)\) and none with ours \((1,2,3)\), listing the top, east and south faces. Figure~\ref{fig:twelve} reverses these counts. Swap 3 and 4 to switch dice.
 
-For a \emph{cycle} the die must roll back to its starting cell in its original orientation. In 2007 Buchin et al.~\cite[Section~4.2 of the full version]{cube} asked whether a fully labeled rectangle could support two different cycles. In 2012 P\'alv\"olgyi~\cite{pal} gave a construction and De~Biasi~\cite[Proposition~3.1]{biasi} exhibited two cycles on one rectangle.
-
-Those two cycles illustrate why it matters \emph{where} the turns occur. In De~Biasi's Figure~4 we count 48 maximal horizontal runs in each cycle. Each run begins and ends with a turn, giving 96 turns in all. Yet the first row alone distinguishes the cycles, with two turns versus four. Row and column turn counts can serve as an answer key in route puzzles~\cite[p.~6]{hiking}.
+De~Biasi's two cycles show why it matters \emph{where} the turns occur. Each has 48 maximal horizontal runs with a turn at each end, hence 96 turns. Yet the first row has two turns in one cycle and four in the other. Row and column turn counts serve as an answer key in route puzzles~\cite[p.~6]{hiking}. We call them \emph{line counts}.
 
 \lead{Does a solution exist?}
-Problem~68 of The Open Problems Project (TOPP)~\cite{topp} asks how hard it is to decide whether a die can visit every cell of a fully labeled rectangle exactly once, always showing the cell's label on top. De~Biasi~\cite{biasi} proved hardness for cycles with blocked cells. Uljaj~\cite{uljaj} recently proved NP-completeness for paths on fully labeled rectangles. Two manuscripts~\cite{nobody,huang} adapt his proof to cycles. A third~\cite{sirafy} requires only the top face to agree on return.
+De~Biasi~\cite{biasi} proved hardness for cycles with blocked cells. Uljaj~\cite{uljaj} proved NP-completeness for paths on fully labeled rectangles. The 11 December 2026 revision of TOPP~\cite{topp} lists cycles as open. Two subsequent manuscripts~\cite{nobody,huang} replace Uljaj's endpoint frame by background rows to prove NP-completeness for cycles with full return. A variant~\cite{sirafy} requires only the top face to agree on return. A \(4\times6\) board of \texttt{Cameron-Lyons} admits a cycle only under this weaker rule.
 
 \lead{Is there a second solution?}
-Suppose we supply one complete route. Deciding whether there is another is NP-complete on squares, for both paths and cycles. This remains true if both routes must have the same turn counts in every row and column. For ordinary rolls we can even supply the full orientation at every cell. Buchin et al.~\cite[short version, Section~4, p.~143]{cube} asked whether a cycle could be found in polynomial time given these orientations. Even deciding existence with this information is NP-complete.
+Given a Boolean formula, we can construct a fully labeled square and exhibit one route without knowing whether the formula is satisfiable. Each satisfying assignment gives exactly one further route, and we can recover the assignment from that route. The supplied route is therefore unique exactly when the formula is unsatisfiable.
 
-Much of the ordinary-roll argument is implicit in Uljaj's construction~\cite[Sections~6--9]{uljaj}. Each of his switches has two settings. A successful choice of settings fixes the route and the orientations. Changing a switch preserves the row and column turn counts, which we call \emph{line counts}. Combining this correspondence with a reduction that preserves solutions one for one already gives search and counting hardness on rectangles.
+An NP search problem has solutions of polynomial length checkable in polynomial time. For either paths or cycles we can encode its solutions bijectively as routes on a square, or as all routes except one supplied in advance. Both maps and their inverses take polynomial time. Finding a first route and finding another given one are thus \(\ASP\)-complete. \(\ASP\) stands for \emph{Another Solution Problem}. We use Yato and Seta's notion of completeness~\cite{yato} in the bijective form of~\cite[p.~2]{grid}.
 
-What changes if the die may spin in place between rolls? A connection that forces a single path in Uljaj's construction can now admit three. At \(k\) disjoint copies this can turn one solution into at least \(3^k\) routes (Section~\ref{sec:strip}). We replace the connection so that only the switches offer a choice. On the resulting squares every route possible with unlimited spins already works by ordinary rolls.
+Given a valid route, deciding whether another exists is \(\NP\)-complete and testing uniqueness is \(\coNP\)-complete. This holds even with line counts and, for ordinary rolls, the full orientation prescribed at each cell. Buchin et al.~\cite[short version, Section~4]{cube} asked about Hamiltonicity when \textquotedblleft the labeling specifies the orientation of the die.\textquotedblright\ The constructions of~\cite{nobody,huang} already give hardness on rectangles by prescribing the orientations of their pieces. We obtain hardness on squares, including for second solutions and counting. The top labels alone force all solutions to agree on every orientation.
 
-Preserving individual routes lets us transfer search and counting results. Every NP search problem reduces to the puzzle by a bijection on solutions computable in polynomial time in both directions. This is what we mean by \(\ASP\)-completeness~\cite[p.~2]{grid}, where \(\ASP\) stands for Another Solution Problem. A reduction is \emph{parsimonious} if it preserves the number of solutions.
+\lead{What changes if the die can spin?}
+Much of the ordinary-roll argument is implicit in Uljaj's construction~\cite[Sections~6--9]{uljaj}. Each successful choice of switch settings fixes the route and the orientations. Changing a switch preserves the line counts. Together with the grid graph theorem~\cite[Theorem~19]{grid}, this already gives search and counting hardness for paths on rectangles.
+
+Allowing spins between rolls breaks this correspondence. A board made from Uljaj's pieces has one ordinary path and 1,484 with free spins (Section~\ref{sec:strip}). We replace both the connections between switches and the endpoint frame. On the resulting squares even arbitrary spins add no routes. The same square works for every limit on consecutive spins. Section~\ref{sec:many} gives \(400\times400\) examples with \(2^{80}\) routes sharing all the clues.
 
 \newpage
 \section{One board for every rotation rule}\label{sec:main}
-A roll tips the die over an edge into a neighboring cell. A spin about the vertical axis keeps the same face on top but can change which face comes up next. We call a nontrivial net spin between rolls a \emph{reset}.
+A roll tips the die into a neighboring cell. A spin about the vertical axis preserves the top face but can change the next one. A nontrivial net spin between rolls is a \emph{reset}.
 
 A \(3\times3\) board shows what one reset can do. Start at the upper left in the orientation of Figure~\ref{fig:six}. The first array gives the labels. The other two number the cells in order of visit.
 \[
@@ -101,25 +146,26 @@ A \(3\times3\) board shows what one reset can do. Start at the upper left in the
 1&2&3\\6&\mathbf{5}&4\\7&8&9
 \end{array}
 \]
-The paths follow \texttt{EESSWWNE} and \texttt{EESWWSEE}. At visit 5 on the second path the die shows 5 on top and 3 to the east. Rolling west would put 3 on top, but the next label is 4. A half-turn at the center brings 4 to the east and the remaining rolls work. Could we avoid the spin? The first two labels and the eastward step force 1 on top and 5 to the west at the start. This fixes the orientation. Since rolls are reversible, traversing the path backwards cannot help.
+The paths are \texttt{EESSWWNE} and \texttt{EESWWSEE}. On the second path the die reaches the center with 5 on top and 3 facing east. A west roll would bring up 3, but the next label is 4. A half-turn brings 4 to the east and the rest of the path works. The first roll fixes the starting pose (1 on top and 5 to the west), so the spin is unavoidable. Reversibility rules out going backwards without a spin.
 
 \lead{Which routes count?}
-Fix a die of one handedness with opposite faces summing to seven. Its \emph{pose} is its full orientation. A route is a Hamiltonian path or cycle on the grid of side-adjacent cells. A turn uses perpendicular edges. The top face must match the label at every visit. Paths have no endpoint resets. Cycles restore the starting pose after closure and any reset at the start.
+Fix the die of Figure~\ref{fig:six}. Its \emph{pose} is its full orientation. A route is a Hamiltonian path or cycle on the grid of side-adjacent cells. We fix one of these two types throughout each problem. A turn uses perpendicular edges. The top face must match the label at each visit. Paths have no endpoint resets. Cycles restore the initial pose after the closing roll and any reset at the start.
 
-Allow at most \(r\) consecutive resets, counting cyclically for cycles. Thus \(r=0\) means ordinary rolls, \(r=1\) permits isolated resets and \(r=\infty\) allows arbitrary spins. Write \(\mathcal R_r(B)\) for the routes on board \(B\) with free start and pose. Only the undirected edges count. Reversing a route, starting a cycle elsewhere or changing only the spins gives the same solution.
+Allow at most \(r\) consecutive resets. On a cycle, count runs cyclically. If every visit needs a reset, the single run has length equal to the number of cells. Thus \(r=0\) gives ordinary rolls, \(r=1\) allows isolated resets and \(r=\infty\) allows arbitrary spins. Let \(\mathcal R_r(B)\) be the routes of the chosen type on \(B\) with free start and pose. Only the undirected edge set counts. Direction, starting point and spin choices do not distinguish solutions.
 
-A \emph{tour} follows directed edges, visits each vertex once and returns to the start. Each of our two squares, one for paths and one for cycles, works for every rotation rule.
+A \emph{tour} is a directed Hamiltonian cycle up to choice of start. An \emph{oriented grid graph} is an induced subgraph of the square lattice with one direction assigned to each edge.
 
 \begin{theorem}\label{thm:main}
-For each oriented grid graph of maximum total degree three we can construct in polynomial time a fully labeled square \(B\) for paths and another for cycles. In each case the directed Hamiltonian cycles of the graph correspond bijectively to
+For each oriented grid graph of maximum total degree three we can construct in polynomial time a fully labeled square \(B\) for paths and another for cycles. On each square the tours of the graph correspond bijectively to
 \[
               \mathcal R_0(B)=\mathcal R_1(B)=\cdots=\mathcal R_\infty(B).
 \]
-Both maps take polynomial time. All routes on each square have the same turn counts in every row and column. They force the same pose at each cell, so no reset occurs. On squares, for each fixed \(r\in\{0,1,\ldots,\infty\}\),
+The bijection and its inverse take polynomial time. All routes of the chosen type have the same turn counts in every row and column and force the same pose at each cell. No reset occurs. For either type on fully labeled squares, the following hold for each fixed \(r\in\{0,1,\ldots,\infty\}\).
 \begin{enumerate}
-\item given one route, deciding whether there is another is \(\NP\)-complete,
-\item finding a route is \(\ASP\)-complete, and
-\item counting routes is \(\shP\)-complete under parsimonious reductions.
+\item Finding a route is \(\ASP\)-complete, as is finding another given one valid route.
+\item Deciding whether a route exists is \(\NP\)-complete.
+\item Given a valid route, deciding whether another exists is \(\NP\)-complete. Deciding whether the supplied route is unique is \(\coNP\)-complete.
+\item Counting all routes and counting the remaining routes given one valid route are both \(\shP\)-complete under parsimonious reductions.
 \end{enumerate}
 These results persist with line counts, start, initial pose and first roll prescribed. One may also prescribe the empty reset set or give all poses for ordinary rolls.
 \end{theorem}
@@ -127,20 +173,18 @@ These results persist with line counts, start, initial pose and first roll presc
 
 
 \lead{Guide to the proof.}
-Choose one outgoing edge at each vertex. Section~\ref{sec:choice} turns these choices into curves forming a single circle exactly for a tour. Section~\ref{sec:strip} arranges the curves in a rectangle. Each switch encodes a choice of edge. The connections between switches must be forced.
-
-Section~\ref{sec:physical} shows that every intended route works by ordinary rolls and even unlimited spins add no others. Section~\ref{sec:finish} recovers the tour and proves the complexity and counting results. Appendix~\ref{sec:area} rearranges the same pieces to obtain the optimal area bound.
+Section~\ref{sec:choice} turns successor choices into curves forming a single circle exactly for a tour. Section~\ref{sec:strip} lays them out with one switch per binary choice. Section~\ref{sec:physical} forces the connections even with free spins and realizes every intended route by ordinary rolls. Section~\ref{sec:finish} recovers the tour and proves the complexity results. Appendix~\ref{sec:area} reduces the area to \(O(hw)\) for a graph in an \(h\times w\) rectangle.
 
 \newpage
 \section{One choice of successors, one closed curve}\label{sec:choice}
-One outgoing edge per vertex can leave a vertex without a predecessor or produce several disjoint cycles. In either case we want a disconnected drawing, so that no single route can cover it.
+Our first step is to turn a choice of successors into a collection of closed curves. We recall Uljaj's tree criterion and switch pairings~\cite[Sections~2--3]{uljaj}, keeping track of the number of curves for each choice.
 
-We use the \(\ASP\)-complete problem of finding a tour in an oriented grid graph of maximum total degree three~\cite[Definition~9 and Theorem~19]{grid}. The graph is induced by a finite set of square lattice points, with one direction per edge. We start at the graph stage of Uljaj's reduction~\cite[Sections~2--5]{uljaj} because earlier reductions for existence can multiply solutions. For example, Plesn\'{\i}k's reduction can realize one satisfied clause in several ways~\cite[proof of Theorem~3.1]{bosboom}.
+We use the \(\ASP\)-complete problem of finding a tour in an oriented grid graph of maximum total degree three~\cite[Definition~9 and Theorem~19]{grid}. We start with the grid graph in Uljaj's reduction~\cite[Sections~2--5]{uljaj} because earlier reductions for existence can multiply solutions. For example, Plesn\'{\i}k's reduction can realize one satisfied clause in several ways~\cite[proof of Theorem~3.1]{bosboom}.
 
 \lead{Testing the choices by connectivity.}
 Reject an empty graph or any input with a vertex lacking an incoming or outgoing arc. Split each vertex into an arrival and a departure, linked by a forced arc in that order. Redirect incoming arcs to the arrival and outgoing arcs from the departure. The split preserves planarity since each group is consecutive around a vertex of degree at most three. At one fixed vertex delete its split arc \(t\to s\), where \(t\) is the arrival and \(s\) the departure. The tours now correspond to spanning directed paths from \(s\) to \(t\). Adding back the arc and contracting the split arcs recovers the tour.
 
-In the resulting \(N\)-vertex graph choose one successor at each vertex except \(t\). Each choice is forced or binary. Form an undirected graph \(K\) on these vertices and one copy \(u'\) of each \(u\ne s\). For each chosen arc \(v\to u\) add both \(vu\) and \(vu'\). Then
+In the resulting \(N\)-vertex graph choose one successor at each vertex except \(t\). Each choice is forced or binary. A vertex may be missed altogether, or the choices may form a separate cycle. To detect both failures by connectivity, form an undirected graph \(K\) on these vertices and one copy \(u'\) of each \(u\ne s\). For each chosen arc \(v\to u\) add both \(vu\) and \(vu'\). Then
 \[
  |V(K)|=2N-1,\qquad |E(K)|=2N-2,\qquad
  \deg_K(u')=\#\{\text{chosen arcs into }u\}.
@@ -163,20 +207,20 @@ Each binary choice gives a \emph{switch} with ten boundary ends, or \emph{pins}.
  \mRight&=(4,9)(0,1)(2,3)(5,6)(7,8).
 \end{aligned}
 \]
-For example, alternating contacts and strands from 4 in \(\mLeft\) visits \(4,5,0,1,2,3,4\).
+For example, alternating contacts and strands in \(\mLeft\) gives \(4,5,0,1,2,3,4\). Thus the root connects to the contacts at 0 and 2. The other two contacts are capped separately.
 
 \newpage
 \section{The choices in a rectangle}\label{sec:strip}
-A switch must offer two ways through. Everywhere else the connections must be fixed. If a connecting piece admitted two traversals, a single tour could give two puzzle solutions.
+Each switch must offer two ways through. Everywhere else the route must be forced. Even two traversals connecting the same ends would give two solutions for a single tour.
 
-Before arranging the switches, trace the permanent joins. With no switches, test the sole successor assignment directly. Represent success by one fixed circle and failure by two. If switches remain, a separate fixed circle or a disconnected graph of switches and exterior arcs makes one circle impossible. Use two fixed circles in these cases and for the initial rejections.
+Trace all permanent joins. With no switches, test the sole assignment and draw one circle for success, two for failure. If switches remain, a separate fixed circle or a disconnected switch graph precludes one circle. Draw two in either case and for the initial rejections.
 
 \lead{Why change the join?}
-Consider the three-column piece used by Uljaj~\cite[Section~8]{uljaj}. Keep the horizontal pairs at the top and bottom left and the adjacent guard columns vertical. This leaves 35 cells to visit on the way from the upper right to the lower right. With the prescribed entry pose, ordinary rolls force path A in Figure~\ref{fig:tiles}. If the die may spin between rolls, paths B and C work as well.
+Consider the three-column piece of Uljaj~\cite[Sections~7--8]{uljaj}. Keep the horizontal pairs at the top and bottom left and the adjacent guard columns vertical. This leaves 35 cells to visit on the way from the upper right to the lower right. With the prescribed entry pose, ordinary rolls force path A in Figure~\ref{fig:tiles}. If the die may spin between rolls, paths B and C work as well.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=.79\linewidth]{fig/tiles.pdf}
+\includegraphics[width=.71\linewidth]{fig/tiles.pdf}
 \caption{Three traversals of the same connection. The disks mark the ends of the long path. The two short horizontal pairs stay fixed. The heavier edges in B and C are absent from A. All three traversals make the same connections to the rest of the board.}
 \label{fig:tiles}
 \end{figure}
@@ -189,23 +233,57 @@ B & \texttt{SSSSSSWNNNNNWSSSSSSSENESSWWSSENESS}\\
 C & \texttt{SSWNWSSSSSSSENNNNNESSSSSSWWSSENESS}
 \end{tabular}
 \end{center}
-Every step passes this test. From the ordinary entry pose (6 on top, 5 east and 3 south), only A gives the required labels by rolling alone. See \texttt{tiles.py} for a check of Figure~\ref{fig:tiles}.
+Every step passes this test. From the ordinary entry pose (6 on top, 5 east and 3 south), only A gives the required labels by rolling alone. See \codefile{tiles} for a check of Figure~\ref{fig:tiles}.
 
 The three traversals visit the same cells and join the same ends. With free spins we can therefore substitute them independently at \(k\) disjoint occurrences used this way in a solution, giving at least \(3^k\) distinct routes. We need a connection that still forces a single traversal when spins are allowed.
 
 \newpage
-Uljaj's ordering~\cite[Sections~4--5]{uljaj} places each switch once, before we choose any successors.
+\lead{Why the frame must change too.}
+In Figure~\ref{fig:tiles} we kept the guard columns vertical. Now let the die use them. Keep only the prescribed edges entering or leaving the piece, called \emph{ports}, as in Uljaj~\cite[Sections~7--8]{uljaj}. The same issue arises in the ten-row endpoint frame. Even if we require exactly the original pairing of the exterior ends, \emph{each} piece now has seven realizations.
 
-Imagine moving a horizontal line down the drawing. At each height, list the strands crossing the line from left to right. A \emph{birth} inserts two adjacent ends joined above by a U-shaped arc, called a \emph{cup}. A \emph{death} joins two adjacent ends and removes them. A fixed circle takes a birth and a death. A switch acts on five consecutive strands, with pins \(0,\ldots,4\) above and \(9,\ldots,5\) below, each read left to right.
+Here a cover is a collection of paths that together visit every cell once, with ends at the prescribed ports or at the two path endpoints. No separate circuit is allowed. We count edge sets, ignoring the choices of spins. For the old join include one background column on each side and require a vertical edge above and below each column. For the old frame use its two upper endpoints and the six lower ports. The table uses the digits in~\cite[Section~8]{uljaj}.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & Ordinary & \multicolumn{3}{c}{Free spins}\\
+\cmidrule(l){3-5}
+ & Covers & Covers & Pairings & Covers with original pairing\\
+\midrule
+Guarded join, \(13\times5\)&1&167&17&7\\
+Frame, \(10\times6\)&1&52&7&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To reproduce the last column, label the upper and lower join ports \(u_i,d_i\) from left to right, starting at zero. Keep the pairs \(u_1u_2\), \(d_1d_2\) and \(u_id_i\) for \(i=0,3,4\). In the frame join endpoint \(i\) to \(d_i\) for \(i=0,1\) and pair \(d_2d_3,d_4d_5\). At \(k\) disjoint copies of the doubly guarded join in a solution with this pairing, the replacements therefore give at least \(7^k\) routes, independently of what lies outside.
+
+\lead{A whole board.}
+Take width 6 and height 45. Counting from zero, place Uljaj's frame at the top and his three-column operations at (column, row) \((1,12)\) and \((3,28)\). At offset \(a\) rename faces by matching the reference pose to the pose after \(a\) eastward rolls. Elsewhere use the background of Section~\ref{sec:turns}, including the last row. This gives one ordinary path and 1,484 paths with free spins. With offsets 3 then 1 the board has one ordinary path and 1,414 with free spins. Here the connections themselves may change.
+
+\lead{Checking the counts.}
+Process cells in row order. At each cell the upper and left edges are known. Try all choices of lower and right edges giving degree two, counting ports and using degree one at a path endpoint. With free spins exclude equal or opposite labels on an edge. For ordinary rolls also require one pose consistent with the chosen edges and adjacent labels. Each edge fixes its two poses, so these local tests suffice.
+
+Keep the pairing of the exposed ends, including named terminals. Each new cell either starts a path, extends one or splices two. Discard a splice closing a circuit. Add multiplicities of identical pairings, initially one for the prescribed incoming stubs. At the end read the counts by terminal pairing. For the whole board the only terminals are the two endpoints, forced by the labels at the upper left. The accompanying \texttt{check\_uljaj.py} also verifies the two local counts by a separate enumeration using degree constraints. These computations illustrate the need for the replacements. The reduction below uses no numerical claim from this comparison.
+
+\newpage
+We now turn the drawing into a sequence of operations. Sweep a horizontal line down the drawing, listing the strands that cross it from left to right. A \emph{birth} inserts two adjacent ends joined above by a \emph{cup}. A \emph{death} joins two neighbors and removes them. A switch has pins \(0,\ldots,4\) above and \(9,\ldots,5\) below, read left to right.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=.85\linewidth]{fig/lanes.pdf}
+\includegraphics[width=.76\linewidth]{fig/lanes.pdf}
 \caption{A switch on five nested cups, the join \(J\) and its vertical reflection \(J^v\) applied to two ends followed by two cups. The blue strand joins the two ends.}
 \label{fig:lanes}
 \end{figure}
 
-Put a switch on the five right legs of five nested cups (Figure~\ref{fig:lanes}). This exposes the pins in cyclic order \(4,3,2,1,0,9,8,7,6,5\). To send the first pin to the end, enclose the drawing by another cup and join its left leg to the first pin. At most nine such cups give any cyclic shift. Grow a spanning tree of the plane switch multigraph, allowing loops and parallel edges. To attach a switch at an exposed pin, insert its list immediately after that pin, starting with the pin to attach. Join the adjacent attachment pins. This preserves the cyclic order around a disk neighborhood of the tree. Its complement on the sphere is a disk, so the remaining arcs form a noncrossing matching. A shortest pair in the list is adjacent, since any intervening ends would pair inside it. Join it and repeat.
+\begin{lemma}[Strip order, after Uljaj~{\cite[Section~4]{uljaj}}]\label{lem:order}
+For a connected plane diagram of switches and exterior arcs, a single sequence of births, deaths and switches preserves the circle count for every setting. Each switch appears exactly once.
+\end{lemma}
+\begin{proof}
+Place the switch on the right legs of five nested cups (Figure~\ref{fig:lanes}). The pins emerge in order \(4,3,2,1,0,9,8,7,6,5\). To shift the first pin to the end, first make an enclosing cup. Build the switch between its legs and join the left leg to the first pin. That pin now exits on the right. Up to nine enclosing cups, joined from the inside out, give any cyclic shift.
+
+Grow a spanning tree of the plane switch multigraph. To attach a disk at an exposed pin, insert its list just after that pin, attachment pin first. Join these neighbors. This preserves cyclic order around a disk neighborhood of the tree. The complementary disk contains a noncrossing matching, including loops and parallel edges. A shortest pair is adjacent since intervening ends would pair inside it. Join it and repeat. The settings play no role in this order.
+\end{proof}
 
 
 \lead{A six-lane join.}
@@ -220,7 +298,7 @@ Number the six lanes \(0,\ldots,5\) locally, from left to right on both boundari
 Use superscript \(h\) to reverse the column order and \(v\) to interchange upper and lower boundaries. An index gives the first lane of the operation. Other lanes pass through. For example \(J^v\) joins two strands followed by two spare cups, leaving three cups below. Its upper pairs \(03,12\) connect the strands through the input cup \(23\), and the cup \(45\) passes to \(23\).
 
 \subsection{Using the spare cups}\label{sec:spare}
-Think of one spare cup as two lanes available for the next birth. A death frees two lanes again. To deliver one cup without closing an extra circle, we send four across the intervening strands and bring three back.
+To deliver one cup without closing a circle, send four across the intervening strands and bring three back.
 
 Let \(P\) stand for two adjacent ends joined above. Write \(J_i\) for a copy starting at lane \(i\) and read products in time order, from left to right. With a strand \(t\) in lane 0,
 \[
@@ -228,13 +306,13 @@ Let \(P\) stand for two adjacent ends joined above. Write \(J_i\) for a copy sta
       \ \xrightarrow{\,J_0\,}\ (03,12,45,t_6)
       \ \xrightarrow{\,J^{hv}_0\,}\ P^3t .
 \]
-Here \(t_j\) marks the new lane of \(t\). Tracing the pairs shows that no circle closes. For \(tP^4\) append \(J^{hv}_2\) to get \(P^4t\). Reflect left to right to slide cups the other way.
+Here \(t_j\) marks the lane of \(t\). No circle closes. For \(tP^4\) append \(J^{hv}_2\) to get \(P^4t\). Reflect the slides to move cups the other way.
 
 \newpage
 Take \(W\ge16\) lanes numbered from zero, with \(W\) a multiple of eight and at least eight greater than the maximum list length. Begin with consecutive pairs along the top. The active list occupies the leftmost lanes. We call a horizontal layer of simultaneous operations a \emph{band}. All remaining ends form consecutive spare cups.
 
 \lead{Birth.}
-Slide the first four spare cups left to the insertion point, one strand at a time. Activate the first cup and slide the other three back to the right. This inserts exactly two adjacent ends, without changing the order of the old ones.
+Slide the first four spare cups left to the insertion point, one strand at a time. Activate the first cup and slide the other three back to the right. The delivered cup gives the two new ends. The old ends keep their order.
 
 \lead{Death.}
 Except at the last death, slide three spare cups left until they just follow the two ends to be joined. Apply \(J^v\) starting on those ends. It joins them through the first cup as in Figure~\ref{fig:lanes}. The four resulting cups slide back to the right. Any circle formed is precisely the one formed by the requested join.
@@ -242,7 +320,7 @@ Except at the last death, slide three spare cups left until they just follow the
 A switch acts directly on five active ends and leaves all spare cups alone. For a graph with \(m\) vertices there are \(O(m+1)\) list changes and at most \(O(m+1)\) active ends. Each change before the last death costs \(O(m+1)\) operations regardless of extra spares. The last death uses \(O(W)\) joins in eight bands.
 
 \lead{Last death.}
-Joining the last two ends \(u,v\) directly would leave the spare cups to form separate circles. We must join \(u\) to \(v\) through them all. Divide the lanes into groups of eight. Usually \(u,v\) occupy lanes 0 and 1. For Appendix~\ref{sec:area} we allow them to occupy the first two lanes of \emph{any} group, with all other lanes paired consecutively within groups.
+We realize Uljaj's bottom matching~\cite[Section~5]{uljaj} in eight bands, joining the last two ends \(u,v\) through every spare cup. Divide the lanes into groups of eight. Usually \(u,v\) occupy lanes 0 and 1. Appendix~\ref{sec:area} needs the same operation when \(u,v\) occupy the first two lanes of \emph{any} group. All other lanes are paired consecutively within their groups.
 
 In each group slide the strand at local lane 1 past the three cups on its right. This sends \(v\) to local lane 7 and leaves \(u\) at 0 in their group. In every other group an outer arc now joins local lanes 0 and 7. All groups have inner pairs \(12,34,56\).
 
@@ -253,34 +331,37 @@ At each seam apply \(J^v\) starting at the last lane of the left group. Number t
 between them. Pair consecutive lanes at the bottom starting with \((0,1)\). Alternating these pairs with~\eqref{eq:odd} takes us from \(u\) through lanes \(0,1,2,\ldots,W-1\) to \(v\). Run even and odd groups separately, then even and odd seams separately. This takes \(2\cdot3+2\cdot1=8\) bands, with simultaneous joins starting 16 lanes apart.
 
 \section{Forcing the routes by colors}\label{sec:physical}
-It suffices to consider the two extreme rules. We first use colors to rule out unwanted routes when spins are unrestricted. We then give one pose per cell that realizes every intended route by ordinary rolls. Every intermediate rule must therefore give the same set of routes.
+It suffices to consider the two extreme rules. We use colors to exclude unwanted routes even with free spins. Then we give one pose per cell that realizes every intended route by ordinary rolls. Every intermediate rule must therefore give the same set of routes.
 
 With 1 on top, a roll brings up a side face. A free spin lets us choose any of \(2,3,4,5\). With 6 on top the choices are identical. The three colors are the opposite pairs \(\{1,6\},\{2,5\},\{3,4\}\). Thus the color of \(i\) is \(\min(i,7-i)\). With free spins a step is possible exactly when the colors differ. For example, on an eastward step the next label must be on the west face. For a fixed handedness, knowing the top face and the face that will roll to the top fixes the entire pose. The incoming and outgoing rolls at a cell can therefore be reconciled by rotating about the vertical axis, since the top faces agree. This includes the closing visit of a cycle. Thus \(\mathcal R_\infty\) is exactly the set of Hamiltonian routes along edges of different colors.
 
 \newpage
 \subsection{The switch and its line counts}\label{sec:turns}
-We use Uljaj's four cores~\cite[Section~6]{uljaj}. A core is a two-row strip in which the route has a local choice. Four such choices must fit together without trapping a separate circuit. Only two combinations survive, one for each setting of the switch.
+A switch consists of four two-row strips, the \emph{cores} of Uljaj~\cite[Section~6]{uljaj}.
 
-\lead{Background.}
-Write a pose as (top, east, south), let \(\barf a=7-a\) and take \(A=(1,2,3)\). East and south rolls are \(H(t,e,s)=(\barf e,t,s)\) and \(V(t,e,s)=(\barf s,e,t)\). West and north use their inverses. Number rows \(y\) downwards and columns \(x\) rightwards from zero. Unless specified, print the top of the pose \(V^yH^x A\). On odd rows the top label is constant, so no horizontal step is possible. A cell of degree two there must use both vertical edges.
+Write a pose as (top, east, south), let \(\barf a=7-a\) and take \(A=(1,2,3)\). East and south rolls are \(H(t,e,s)=(\barf e,t,s)\) and \(V(t,e,s)=(\barf s,e,t)\). West and north use their inverses. Number rows \(y\) downwards and columns \(x\) rightwards from zero. Unless specified, print the top of the pose \(V^yH^x A\). On odd background rows the top label is constant, so no horizontal step is possible. A cell of degree two there must use both vertical edges.
 
 Begin at row 12. Each band consists of a 17-row operation followed by three background rows. All operations start and end in rows divisible by four. Adjacent odd rows force the vertical edges entering and leaving each operation. For paths the top two endpoints are forced locally as shown in Section~\ref{sec:join}, independently of these degree conditions.
 
-\lead{Four cores.}
+\begin{lemma}[Four cores]\label{lem:core}
+Uljaj's switch admits only \(\mLeft,\mRight\) even with free spins, once the exterior edges are fixed and separate circuits are excluded. Both settings work with the same poses.
+\end{lemma}
+\begin{proof}
 At offsets \(5k\), \(0\le k\le3\), use two rows on columns \(a+j\), \(0\le j\le4\). Their upper and lower poses are
 \[
        C=V^kH^a A,\qquad U_j=H^j C,\qquad D_j=H^j VC .
 \]
-Fill the three rows after each nonfinal core by rolling south from \(D_j\). The fourth roll returns to \(D_j\), the next \(U_j\). Both end columns agree with the background throughout, so the exterior columns run vertically. The rows immediately above and below each core are constant across its width since \(H\) preserves the south face. Thus every core cell has one required edge going out vertically. What remains is a perfect matching on the two rows.
+Fill the three rows after each nonfinal core by rolling south from \(D_j\). The fourth roll returns to \(D_j\), which is \(U_j\) for the next core. Both end columns agree with the background throughout, so the exterior columns run vertically. The rows immediately above and below each core are constant across its width since \(H\) preserves the south face. Thus every core cell has one required edge going out vertically. What remains is a perfect matching on the two rows.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=.74\linewidth]{fig/switch.pdf}
+\includegraphics[width=.68\linewidth]{fig/switch.pdf}
 \caption{The two settings. Dashed lines show the contacts of the switch. The vertical edge of each matching alternates sides, using each side twice.}
 \label{fig:switch}
 \end{figure}
 
 Call a vertical matching edge a \emph{rung}. At odd offsets \(j\) both rows have the color of the east face of \(C\). At even offsets their colors differ. Thus only offsets \(0,2,4\) permit rungs. The odd width requires a rung. Two successive rungs would leave an odd gap in each row, impossible to pair horizontally. The one rung determines both rows. At offset 0 the horizontal pairs are \(12,34\) and at 4 they are \(01,23\). At 2 they are \(01,34\), sharing a pair with every possible neighbor. A repeated pair on facing rows traps a separate circuit along the connecting vertical strands. Thus only the two alternating sequences of rung positions, \(0404\) and \(4040\), survive. Tracing gives \(\mLeft,\mRight\) of Section~\ref{sec:choice}. Both work with the displayed poses since \(H^4=I\) and the first upper and last lower poses agree with the background.
+\end{proof}
 
 \begin{lemma}\label{lem:clues}
 The symmetric difference of the two settings has 40 edges. The six unordered pairs of incident directions have the same counts along every row and column.
@@ -291,14 +372,16 @@ Each upper row gives two NE and two NW turns and one straight passage. Each lowe
 
 \newpage
 \subsection{The join and the path endpoints}\label{sec:join}
-Figure~\ref{fig:patches} specifies the fixed join \(J\) and the frame that opens one pair into two path endpoints. Solid lines give ordinary rolls. Degrees and the exclusion of separate circuits rule out all other choices even with unlimited resets.
+\begin{lemma}[Join and frame]\label{lem:finite}
+With the ports below, the join and frame of Figure~\ref{fig:patches} each have just one cover without a separate circuit, even with free spins. Both work by ordinary rolls.
+\end{lemma}
 
 \begin{figure}[ht]
 \centering
-\begin{minipage}[t]{.405\linewidth}\vspace{0pt}\centering
+\begin{minipage}[t]{.382\linewidth}\vspace{0pt}\centering
 \includegraphics[width=.97\linewidth]{fig/patches.pdf}
 \end{minipage}\hfill
-\begin{minipage}[t]{.55\linewidth}\vspace{0pt}
+\begin{minipage}[t]{.59\linewidth}\vspace{0pt}
 \small
 \textbf{Checking the diagrams.} Give each cell degree two, except the two endpoints of the frame, which have degree one. Count each required outside edge toward this degree. Delete all edges of equal colors. Repeat the following steps until neither applies.
 \begin{enumerate}
@@ -323,22 +406,25 @@ The rejected cases have circuits of lengths \(6\) for \(J\) and \(8\), \(24\) or
 \label{fig:patches}
 \end{figure}
 
-\lead{Boundary conditions.}
+\begin{proof}
 For \(J\) include one background column on each side when present. Farther out, odd background rows force vertical edges and saturate the cells between them. Thus no horizontal edge leaves this patch. Require ports above and below each column. At a wall one may add a column with its vertical edges fixed.
 
-For cycles the first row pairs consecutively since row 1 forces all edges down. For paths put the frame at the upper left. Cells \((0,0),(1,0)\) have only the downward edge available, so these are the two endpoints. Include two background columns on the right. Farther right all columns run vertically below the top row. The remaining top cells pair from the right wall. Thus only lower ports are needed across the eight columns. The frame leads from the two endpoints to lower ports 0 and 1 respectively and pairs the rest consecutively.
+For cycles we use the background closure of~\cite{nobody,huang}. Row 1 forces all edges down from row 0, so row 0 pairs consecutively. For paths put our nine-row frame at the upper left. Cells \((0,0),(1,0)\) have only the downward edge available, so these are the two endpoints. Include two background columns on the right. Farther right all columns run vertically below the top row. The remaining top cells pair from the right wall. Thus only lower ports are needed across the eight columns. The frame leads from the two endpoints to lower ports 0 and 1 respectively and pairs the rest consecutively.
 
-\lead{Counting the completions.}
 In \(J\) the six undecided edges bound columns 0--2 in rows 15--16. In the frame two unit squares with upper left corners \((2,2),(1,4)\) remain, linked by \((2,3)(2,4)\). The ends of this link still need two edges each, all other vertices one. Each square needs five more edge ends. Internal edges supply them in pairs, so the link is forced. Each perimeter now has two alternating matchings. Tracing gives the circuit lengths in Figure~\ref{fig:patches}.
 
-To check the poses, roll along each solid component from a background port. The top labels agree throughout and the other ports recover their background poses. In \(J\) the through strands go from 2 and 3 to 4 and 5, with the remaining pairs as in Figure~\ref{fig:lanes}. The frame starts at \((0,0)\) in pose \(A\). See \texttt{verify.py}.
+To check the poses, roll along each solid component from a background port. The top labels agree throughout and the other ports recover their background poses. In \(J\) the through strands go from 2 and 3 to 4 and 5, with the remaining pairs as in Figure~\ref{fig:lanes}. The frame starts at \((0,0)\) in pose \(A\). See \codefile{verify}.
+\end{proof}
 
-\lead{Moving a patch.}
 For a reflection replace the east or south face by its opposite as that coordinate reverses. Relabel faces respecting opposites to send the transformed origin pose to the background pose at its new site. This restores handedness and intertwines rolls with their reflected directions. It preserves the entire background since the row shift is divisible by four. The same relabeling rule applies to translations without reflection.
 
 \newpage
-\subsection{Closing the square}
-The bottom must pair consecutive lanes, starting with 0 and 1. One final row would give odd height, so we use four. For paths first add a virtual edge between the two endpoints. This restores the first upper pair, so~\eqref{eq:odd} applies in both cases.
+\lead{Closing the square.}
+For paths first add a virtual edge between the two endpoints. This restores the first upper pair, so~\eqref{eq:odd} applies in both cases.
+
+\begin{lemma}[Ending]\label{lem:ending}
+With~\eqref{eq:odd} above it, the four-row ending forces consecutive pairs starting with 0 and 1. Its two paths per copy use ordinary rolls.
+\end{lemma}
 
 \begin{figure}[ht]
 \centering
@@ -347,13 +433,15 @@ The bottom must pair consecutive lanes, starting with 0 and 1. One final row wou
 \label{fig:cap}
 \end{figure}
 
-Repeat the four columns of Figure~\ref{fig:cap}, with required edges above row 0. Across a seam a row-0 edge would close a separate circuit with the corresponding pair in~\eqref{eq:odd}. Row 2 has equal labels across a seam. In each copy \((0,0)\) must go right since its lower neighbor has the same color. Thus \((1,1)\) cannot go up. It cannot go right either, so it goes left and down. The cell \((0,2)\) is vertical, forcing \((0,1)\) down as well as right. This excludes every row-1 crossing. Row 3 alone cannot cross since the columns to the left of the seam have an even number of upper ports.
+\begin{proof}
+Repeat the four columns of Figure~\ref{fig:cap}, with required edges above row 0. Across a seam a row-0 edge would close a separate circuit with the corresponding pair in~\eqref{eq:odd}. Row 2 has equal labels across a seam. In each copy \((0,0)\) must go right since its lower neighbor has the same color. Thus \((1,1)\) cannot go up. It cannot go right either, so it goes left and down. The cell \((0,2)\) is vertical, forcing \((0,1)\) down as well as right. This excludes every row-1 crossing. The columns left of any seam have an even number of upper ports. Summing their degrees shows that the number of seam edges is even, ruling out a lone crossing in row 3.
 
-Within each copy degrees now force the two paths shown. The direction words from 0 to 1 and from 2 to 3 are \texttt{E} and \texttt{SSWNWSSEEENNN}. Both agree with the port poses \(H^x A\) by direct rolling. The height before padding is \(12+20b+4\) for \(b\) bands, independent of \(W\). Increase \(W\) to a multiple of eight at least this height and large enough for the list. Pad with a multiple of four background rows before the ending.
+Within each copy degrees now force the two paths shown. The direction words from 0 to 1 and from 2 to 3 are \texttt{E} and \texttt{SSWNWSSEEENNN}. Both agree with the port poses \(H^x A\) by direct rolling.
+\end{proof}
+
+The height before padding is \(12+20b+4\) for \(b\) bands, independent of \(W\). Increase \(W\) to a multiple of eight at least this height and large enough for the list. Pad with a multiple of four background rows before the ending.
 
 \section{Recovering and counting the routes}\label{sec:finish}
-To recover a tour we need only read the first rung of each switch. The point of forcing the connections was to ensure that once we know those rungs, we know the entire route.
-
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 A tour specifies a setting of every switch. The resulting single boundary circle gives a cycle on the cycle board. Replacing the first pair by the two endpoint strands gives a path on the path board. Both use the prescribed poses, with the path starting south and the cycle east at the upper left.
 
@@ -363,32 +451,50 @@ Tours differing in \(d\) successors differ in \(d\) switches, hence in \(40d\) e
 
 \newpage
 \lead{Search and counting.}
-A cycle can be traced from any of its cells in either direction. Guessing a starting cell and direction would therefore count the same cycle many times. Instead we guess only its undirected edges.
+Guess one bit per grid edge to specify the route. Check degrees, connectivity and the supplied clues. Reject any chosen edge joining cells of the same color. Each remaining edge fixes both poses during the roll. A visit needs a reset exactly when the incoming and outgoing poses differ. Check the lengths of the reset runs, including the closing visit for cycles. Try starts and directions deterministically and handle a single cell directly. This polynomial-time verifier gives one witness per route.
 
-Check degrees, connectivity and the supplied clues. Reject any edge with equal colors. Each remaining edge fixes its two poses. At an internal visit a reset is needed exactly when the incoming and outgoing poses disagree. Check the lengths of these runs, including the closing visit for cycles, trying allowable starts and directions deterministically. Handle a single cell directly. Thus one bit per grid edge suffices to count each route once. The source theorem~\cite[Theorem~19]{grid} gives \(\ASP\)-completeness and, by taking accepting computation histories as witnesses, parsimonious \(\shP\)-completeness.
+By~\cite[Theorem~19]{grid}, every NP search problem reduces to finding a tour by a polynomial-time bijection with a polynomial-time inverse. Composition proves \(\ASP\)-completeness for finding a route. Satisfying assignments give \(\NP\)-hardness of existence. Accepting computation histories give \(\shP\)-hardness under \emph{parsimonious} reductions, which preserve the solution count.
 
 \lead{A second solution.}
-We need a first route that we can supply without knowing whether a Boolean formula is satisfiable. Use the NP search problem whose solutions are a single distinguished symbol and all satisfying assignments of the formula, tagged to distinguish them from that symbol. The bijection maps the symbol to our supplied route in polynomial time. A second route exists exactly when there is a satisfying assignment. Guessing and checking a different edge set proves membership in \(\NP\). The same argument works for any fixed number of supplied distinct solutions.
+Let \(S(x)\) be the set of solutions of any NP search problem on input \(x\), written as binary strings. Prefix each solution with a 1 and add 0 as a known solution. This gives another NP search problem with solution set
+\[
+                        S^+(x)=\{0\}\cup\{1s:s\in S(x)\}.
+\]
+Let \(f_x\) be our bijection from \(S^+(x)\) to routes. Supply \(R_*=f_x(0)\) without knowing whether \(S(x)\) is empty. Then \(s\mapsto f_x(1s)\) maps \(S(x)\) bijectively onto all routes except \(R_*\). To invert it, decode the route and drop the initial 1. Both maps take polynomial time.
+
+Reject invalid supplied routes and assign such inputs zero further solutions. Otherwise verify a further route by checking validity and comparing edge sets. This proves \(\ASP\)-completeness, and using accepting histories again proves \(\shP\)-completeness for counting further routes.
+
+Take \(S(x)\) to be the satisfying assignments of a formula \(x\). A second route exists exactly when \(x\) is satisfiable, proving \(\NP\)-completeness. On valid inputs uniqueness is the complementary property. An invalid supplied route or a second solution certifies a negative answer. Since unsatisfiability reduces to uniqueness, the latter is \(\coNP\)-complete.
+
+For fixed \(k\ge1\), replace 0 by \(k\) distinct strings starting with 0 and supply their images. The argument still applies to finding, detecting or counting further routes.
 \end{proof}
 
-Deciding existence is NP-complete for paths and cycles, even with every pose given for ordinary rolls. This answers the question of Buchin et al.~\cite[short version, Section~4, p.~143]{cube} in the negative unless \(\mathsf P=\NP\). With unrestricted rotations and top labels alone, three labels suffice. Replacing each label by its color preserves the allowed edges, though it need not preserve ordinary rollability.
+For ordinary rolls, the cycle complexity results persist if only the top face must agree on return~\cite{sirafy}. A final spin then suffices to restore the pose, placing the cycle in \(\mathcal R_\infty(B)\). On our squares it therefore works with full return and no spins. For verification try each start and direction.
 
+\begin{corollary}[Three labels]\label{cor:three}
+With free spins and top labels alone, all the complexity conclusions of Theorem~\ref{thm:main} hold on squares using only \(1,2,3\). On squares with at most two labels, finding either a first route or a further route given one takes polynomial time. The counting problem is then not \(\shP\)-complete under parsimonious reductions.
+\end{corollary}
+\begin{proof}
+Replace \(i\) by \(\min(i,7-i)\). Section~\ref{sec:physical} shows that this preserves every allowed edge, hence the route set for free spins. It can destroy ordinary rollability.
+
+With two colors, every step flips color and checkerboard parity together. A spanning route thus forces a checkerboard coloring, which permits every grid edge. A nontrivial board with only one color has no route. On a checkerboard, row and column snakes give distinct paths for side at least two. Cycles require even side. For even side, reserve the first column for the return and snake across the others in successive rows. For side at least four the transpose differs. At row 1, column 2, counting from zero, the first cycle goes straight across and the second turns. The \(2\times2\) cycle is unique. A single cell has one path and no cycle.
+
+For each side and route type every checkerboard gives the same count. Supplying one route simply subtracts one. A polynomial-time reduction on \(m\)-bit inputs can print only polynomially many different side lengths. Yet the \(\shP\) function counting \(m\)-bit strings strictly smaller than the input takes \(2^m\) different values. A parsimonious reduction would have to realize them all.
+\end{proof}
+
+\newpage
 \subsection{How many routes can share the clues?}\label{sec:many}
-On a \(400\times400\) square we can give the solver 80 independent choices between two alternatives, for exactly \(2^{80}\) routes. The key is to make each choice invisible to the next one. A short sequence of joins and a single switch returns the same pairs it received, whichever setting was chosen. We can repeat this sequence across the square and down it.
+On a \(400\times400\) square, even the full pose at each cell and every line count can leave exactly \(2^{80}\) routes. We give a family of examples and an upper bound for any fixed array of poses.
 
 \begin{proposition}\label{prop:many}
-For \(n=200(q+1)\) with integer \(q\ge1\), there is an \(n\times n\) board with exactly
+For each of the two route types and each \(n=200(q+1)\) with integer \(q\ge1\), some \(n\times n\) board has exactly
 \[
                   2^{\,n(n-200)/1000}
 \]
-routes under every rotation rule. They all admit the same poses and have the same direction-pair counts along every row and column. This holds separately for paths and cycles.
+routes of that type under every rotation rule. They share all poses and all direction-pair counts in every row and column. In the path case they also share both endpoints.
 \end{proposition}
 \begin{proof}
-Start ten lanes with the consecutive pairing \(P^5\). Write \(S_2\) for a switch starting at lane 2. The five operations
-\[
-                         J_1\ J^h_3\ S_2\ J^v_0\ J^{hv}_2
-\]
-return to \(P^5\). For clarity the table traces both choices, writing two digits for a pair.
+In a group of ten lanes start with \(P^5\). Use \(J_1\ J^h_3\ S_2\ J^v_0\ J^{hv}_2\), where \(S_2\) is a switch at lane 2. The table gives the pairs after each step. Both settings restore the original pairs, so each new switch is independent of the earlier ones.
 \begin{center}
 \small
 \begin{tabular}{@{}ccc@{}}
@@ -403,18 +509,105 @@ After&Left setting&Right setting\\
 \bottomrule
 \end{tabular}
 \end{center}
-No step closes a circle. To check this, trace each new upper pair through the previous matching. A circle would use only upper pairs and old arcs. In each row every such trace reaches a lower end.
+Trace each upper pair through the previous matching. Every such trace reaches a lower end, so no circle closes. Run the sequence \(2q\) times in parallel in all \(n/10\) groups. The starts of simultaneous operations are ten lanes apart, leaving room for the background columns. The last death of Section~\ref{sec:spare} joins all pairs into one circle. The frame opens it into one path.
 
-\newpage
-Apply the five operations simultaneously in all \(n/10\) groups of ten lanes. Run this sequence \(2q\) times in all. Concurrent joins are ten columns apart, so the background columns used in Figure~\ref{fig:patches} are separated. Now use the last death of Section~\ref{sec:spare}, treating the first pair as the two active strands joined above. It gives a single circle. Opening that pair by the frame gives a single path.
-
-The height is \(12+20(10q+8)+4=200q+176\), leaving 24 padding rows. Every route determines its choices, so we have exactly \(2q(n/10)=n(n-200)/1000\) independent binary choices. For \(q=1\) there are 40 groups of ten lanes, each with two successive binary choices, giving \(4^{40}=2^{80}\) routes. Lemma~\ref{lem:clues} gives the common line data.
+The height is \(12+20(10q+8)+4=200q+176\), leaving 24 padding rows. Every route determines its settings, so the \(2q(n/10)=n(n-200)/1000\) independent switches give the stated count. Lemma~\ref{lem:clues} gives the common line data.
 \end{proof}
 
-The table proves the result for every \(q\). To check the first case directly, \texttt{whole\_count.py} starts from the top labels of each \(400\times400\) square and counts connected edge sets under unrestricted rotations. It imposes no internal ports. Both counts are \(2^{80}\).
+\begin{proposition}[Fixed poses]\label{prop:upper}
+Fix one pose at each cell of an \(h\times w\) rectangle. There are at most \(2^{\lfloor(h-1)(w-1)/4\rfloor}\) Hamiltonian cycles realizing these poses by ordinary rolls. The same bound holds for Hamiltonian paths between two fixed endpoints.
+\end{proposition}
+\begin{proof}
+Keep only edges along which a roll takes one prescribed pose to the other, as in~\cite[Section~2.1]{cube}. Assume a route exists, so the graph is connected. If it has \(m\) edges, it has \(r=m-hw+1\) bounded faces by Euler's formula. The \(r\) bits recording the edges used outside a fixed spanning tree determine the route. Otherwise two routes would differ by a nonempty even-degree subgraph of a tree.
 
-\begin{thebibliography}{13}
-\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}
+Every cycle restores the pose. We recall the short-cycle restriction of Buchin et al.~\cite[full version, Fact~1, p.~14]{cube}. A simple grid cycle of length at most eight has a bounding box whose side lengths in steps sum to at most four. Up to symmetry it encloses a \(1\times j\) strip for \(1\le j\le3\), a \(2\times2\) square or that square minus one corner. For a strip, \(j\) east rolls and one south roll give different top faces in the two orders. For the L-shape, \texttt{EESWSWNN} takes \(A\) to \((4,6,2)\). Testing one pose suffices since a roll sequence permutes the six face positions.
+
+Thus the only possible short cycle surrounds a \(2\times2\) square. Its central vertex must connect to the boundary, so the cycle alone cannot bound a face. Every bounded facial walk contains a simple cycle and has even length. It therefore has length at least ten, counting bridges twice.
+
+The outer walk spans both dimensions, so \(2m\ge10r+2(h+w-2)\). Substituting \(m=r+hw-1\) gives \(4r\le(h-1)(w-1)\), as required.
+\end{proof}
+
+\lead{How fast can the number grow?}
+For either route type let \(M_n\) be the largest number of ordinary routes on an \(n\times n\) square with common poses and line counts, fixing both endpoints for paths. What is \(\limsup_{n\to\infty} n^{-2}\log_2(1+M_n)\)? Propositions~\ref{prop:many} and~\ref{prop:upper} place it between \(1/1000\) and \(1/4\).
+
+\newpage
+\subsection{How few edges can change?}\label{sec:difference}
+The cycles in Figure~\ref{fig:twelve} share 138 of their 144 edges. Could we change just four edges by exchanging two opposite sides of a unit square for the other two?
+
+\begin{proposition}[Twelve edges]\label{prop:twelve}
+Suppose a die can follow two distinct Hamiltonian cycles \(C,C'\) on the same fully labeled rectangle by ordinary rolls, returning to its starting pose on each. Then
+\[
+                     |E(C)\mathbin{\triangle}E(C')|\ge 12 .
+\]
+Figure~\ref{fig:twelve} attains equality by replacing six edges with six others.
+\end{proposition}
+\begin{proof}
+Let \(D\) consist of the edges used by exactly one cycle. Each vertex has degree 0, 2 or 4 in \(D\). At a vertex of degree 2 in \(D\), the cycles share one incident edge. Its two labels fix the poses at its ends. Thus the cycles agree on the pose at that vertex, even if they disagree elsewhere.
+
+Suppose \(D\) has fewer than twelve edges. Split it into edge-disjoint simple cycles. Each has even length at least four, so there are at most two.
+
+If there are two, one surrounds a unit square and the other surrounds a unit square or a domino. Their boundaries meet at most once, since a square or domino containing two corners of the unit square would share an edge with it. Roll around the unit square, starting at the common vertex if there is one. At the three other corners the common poses let us pass from one cycle to the other. The initial and final poses must both show the label of the starting cell on top. But \texttt{ESWN} takes \(A=(1,2,3)\) to \((5,3,6)\). By relabeling faces and rotating the square, the top changes for every starting pose and corner.
+
+Thus \(D\) is a single simple cycle. Now every vertex on it has a common pose, so rolling around \(D\) must restore the full pose. Buchin et al.~\cite[full version, p.~14]{cube} identify the two shortest returning shapes. As in the proof of Proposition~\ref{prop:upper}, the only one through length eight is a \(2\times2\) square, measuring sides in steps.
+
+At length ten, the width and height of the bounding box sum to at most five and the box contains at least ten grid vertices. This leaves a \(1\times4\) strip or a \(2\times3\) box. In the latter, six horizontal steps leave just two vertical steps across each row of unit squares. The enclosed cells of each row thus form an interval. The two intervals overlap by connectivity and together span three columns. Up to symmetry this gives five shapes. Rotating or reflecting a loop just conjugates its permutation of face positions, preserving full return. Below each we give the clockwise rolls from the marked corner and the final pose from \(A\). None returns to \(A\).
+\begin{center}
+\includegraphics[width=.90\linewidth]{fig/perimeters.pdf}
+\end{center}
+\noindent
+The \(2\times2\) square and \(1\times4\) strip both restore the pose. Neither can be \(D\).
+
+\emph{The square.} Put \(A\) at its upper left. Rolling to the center through its north, east, south or west neighbor would give, respectively, \((4,1,5)\), \((5,3,6)\), \((4,6,2)\) or \((5,4,1)\). These poses are all different. Yet a Hamiltonian cycle must use two edges at the center.
+
+\emph{The strip.} Any interior chord would cut off a shorter strip. Both ends of the chord have common poses, so this shorter boundary would also restore the pose, contrary to the short-cycle restriction. There is no interior vertex. The common edges therefore pair the boundary vertices by disjoint exterior paths. Adding the point at infinity makes the exterior a disk. These paths give a noncrossing matching. A pair with the fewest intervening vertices is consecutive, since any intervening vertices must match among themselves. The path for a consecutive pair and the boundary edge between its ends form a cycle missing the other boundary vertices. One of \(C,C'\) would contain this proper cycle, a contradiction.
+\end{proof}
+
+\newpage
+\section*{Sources and verification}\label{sec:checks}
+The accompanying v1.5 source includes editable figures, a board builder and 22 Python checks. From the unpacked root, with Python 3.10 or later and assertions enabled, run
+\[
+\begin{array}{ll}
+ \text{Full source}&\texttt{python3 source/check\_all.py}\\
+ \text{Compact source}&\texttt{python3 anc/check\_all.py}
+\end{array}
+\]
+Use \texttt{anc/} for \texttt{source/} in the compact archive. The grid counts use C++17.
+
+\lead{Small boards.}
+\texttt{examples.py} checks sides 6 through 8 and Figure~\ref{fig:twelve}. The \(6\times6\) cycle gives 40 paths, including its 36 cuts. \codefile{cycles_2012} replays the historical examples. \codefile{cycle_counts} tests both dice, finds no cycle on the uncorrected array and counts 317 cycles with free spins in Figure~\ref{fig:twelve} by the sweep of Section~\ref{sec:strip}, allowing closure only at the last cell.
+
+\lead{The smallest square.}
+The program \texttt{returns.cpp} counts cycles that restore the die's orientation. It discards the interior labels. The two searches in \texttt{ten.cpp} and \texttt{audit.cpp} also test whether two cycles give the same labels. Appendix~\ref{sec:ten} gives the algorithm and counts. The complexity results do not depend on these computations.
+
+\smallskip
+\noindent
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.35\linewidth}@{\hspace{.02\linewidth}}p{.625\linewidth}@{}}
+\toprule
+Programs & Scope\\
+\midrule
+\codefile{strand_check}, \codefile{identities} & Strip order on test diagrams, cup moves, final joins and the two settings of the repeated construction.\\[3pt]
+\codefile{tiles}, \texttt{switch\_check.py} & Uljaj's three-column connection and the four cores. Each of four column phases admits \(3^4=81\) degree completions. Two avoid circuits.\\[3pt]
+\codefile{verify}, \codefile{frontier} & The join, frame and ending. The two methods use the same digits.\\[3pt]
+\codefile{mesh}, \codefile{mesh_labels}, \codefile{check_mesh}, \codefile{layout_check}, \codefile{illustration} & Folded layouts, site matchings, spacing, operation counts and worked examples in Appendix~\ref{sec:area}.\\
+\codefile{boundary_check} & A separate check using disks and disjoint sets, including 103 local settings, 527 closing positions and folds of 816 rectangles.\\[3pt]
+\codefile{squares}, \codefile{whole_count} & Both \(400\times400\) examples. The second program recovers \(2^{80}\) routes in each from the labels alone.\\
+\codefile{multiplicity} & All 704 rooted, directed simple grid cycles of length at most ten, the five drawings in Section~\ref{sec:difference} and the face bounds in Section~\ref{sec:many}.\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\codefile{end_to_end} traces the rolls through each piece. For the worked example it checks every label on both \(15720\times15720\) boards. For the first lower-bound graph it composes the pieces at the full width of \(138696\) for all 16 settings, finding two tours without storing the whole board.
+
+\lead{Attribution and scope.}
+The tree and boundary arguments, switch, cups, strip order and pose formulas follow Uljaj~\cite[Sections~2--6]{uljaj}. We redraw his pieces and use his digits for comparison. The cycle closure follows~\cite{nobody,huang}. We prove the color test, equality of line counts and validity of the new join, frame, slides, eight-band closure, ending and folded layout. The computations check finite cases. The cited Lean developments do not verify this reduction.
+
+\lead{Methodology.}
+OpenAI ChatGPT and Codex assisted with the constructions, proofs, literature search, writing and code, including the twelve-edge proof and both searches in Appendix~\ref{sec:ten}. A review of an earlier draft reported counts for both dice and for free spins in Figure~\ref{fig:twelve}. We recomputed them from the labels. The author is responsible for the content of this note.
+
+\newpage
+
+\begin{thebibliography}{15}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
 \bibitem{lake}
 J.~Lake, presenter. \href{https://dwest.web.illinois.edu/regs/UL2010.pdf\#page=20}{Rolling cube problem}. University of Louisville Open Problems in Discrete Mathematics Workshop, 2010, Problem~15, p.~20. Problem attributed there to J.~O'Rourke.
 \bibitem{topp}
@@ -422,19 +615,28 @@ E.~D. Demaine, J.~S.~B. Mitchell and J.~O'Rourke, eds.
 \href{https://topp.openproblem.net/p68}{Rolling a die over a labeled board}. The Open Problems Project, Problem~68.
 \bibitem{cube}
 K.~Buchin, M.~Buchin, E.~D. Demaine, M.~L. Demaine, D.~El-Khechen, S.~Fekete, C.~Knauer, A.~Schulz and P.~Taslakian.
-\href{https://erikdemaine.org/papers/DiceRolling_CCCG2007/paper.pdf\#page=17}{On rolling cube puzzles}. CCCG 2007, full version, Section~4.2, p.~17. \href{https://erikdemaine.org/papers/DiceRolling_CCCG2007/short.pdf}{Short version}, 141--144.
+\href{https://erikdemaine.org/papers/DiceRolling_CCCG2007/paper.pdf\#page=18}{On rolling cube puzzles}. CCCG 2007, full version, Fact~1, p.~14, and Section~4.2, pp.~17--18. \href{https://erikdemaine.org/papers/DiceRolling_CCCG2007/short.pdf}{Short version}, 141--144.
 \bibitem{pal}
-D.~P\'alv\"olgyi (domotorp). \href{https://mathoverflow.net/a/89493}{Answer to \emph{Die-rolling Hamiltonian cycles}}. MathOverflow, answer 89493, 25 February 2012, edited 27 February. We read 5 for 4 in row 16, column 3 from the upper left. See \texttt{cycles\_2012.py} for this and the turn counts in~\cite{biasi}.
+D.~P\'alv\"olgyi (domotorp). \href{https://mathoverflow.net/a/89493}{Answer to \emph{Die-rolling Hamiltonian cycles}}. MathOverflow, answer 89493, 25 February 2012, edited 27 February. See correction~\cite{fix}.
 \bibitem{biasi}
 M.~De Biasi. \href{https://www.nearly42.org/vdisk/cstheory/rollingcubenpc3.pdf\#page=4}{Rolling a cube can be tricky}. Version 0.03, May 2012, Proposition~3.1 and Figure~4.
 \bibitem{uljaj}
-L.~Uljaj. \href{https://github.com/luljaj/rolling-die-np/blob/main/paper/paper.pdf}{Spanning a fully labeled rectangle with a rolling die}. Preprint and \href{https://github.com/luljaj/rolling-die-np}{Lean development}, December 2026.
+L.~Uljaj. \href{https://github.com/luljaj/rolling-die-np/blob/e66bec0db4b21567cfb6b5411a1b718ccc0cec54/paper/paper.pdf}{Spanning a fully labeled rectangle with a rolling die}. December 2026. Manuscript (\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}) and Lean development. \texttt{paper/paper.tex}.\\
+\url{https://github.com/luljaj/rolling-die-np}\\
+\texttt{e66bec0db4b21567cfb6b5411a1b718ccc0cec54}.
 \bibitem{nobody}
-Nobody (riderdecade). \href{https://github.com/riderdecade/topp-68-rolling-die-hamiltonian-cycle}{Hamiltonian cycles of a rolling die on fully labeled rectangles are NP-complete}. Lean formalization and manuscript, December 2026. See the \href{https://github.com/riderdecade/topp-68-rolling-die-hamiltonian-cycle/blob/main/docs/proof-overview.md}{proof overview}, Section~1.
+Nobody (riderdecade). \href{https://github.com/riderdecade/topp-68-rolling-die-hamiltonian-cycle/blob/b7da17d48b0ad2518e8e4d4979394a84dd47e213/docs/proof-overview.md}{Hamiltonian cycles of a rolling die on fully labeled rectangles are NP-complete}. December 2026. Lean development and manuscript. See \texttt{docs/proof-overview.md}, Section~1.\\
+\url{https://github.com/riderdecade/topp-68-rolling-die-hamiltonian-cycle}\\
+\texttt{b7da17d48b0ad2518e8e4d4979394a84dd47e213}.
 \bibitem{huang}
-kolinhuang0427. \href{https://github.com/kolinhuang0427/open-math-results/blob/88fbeaef199ccc465b594a0d359b953c4b10e67d/targets/topp68-rolling-die-cycle/PROOF.md}{NP-completeness of rollable Hamiltonian cycles on fully labeled rectangles (TOPP \#68)}. Open Math, revision \texttt{88fbeaef}, Sections~5--6.
+kolinhuang0427. \href{https://github.com/kolinhuang0427/open-math-results/blob/88fbeaef199ccc465b594a0d359b953c4b10e67d/targets/topp68-rolling-die-cycle/PROOF.md}{NP-completeness of rollable Hamiltonian cycles on fully labeled rectangles (TOPP \#68)}. December 2026. \texttt{targets/topp68-rolling-die-cycle/PROOF.md}, Sections~5--6.\\
+\url{https://github.com/kolinhuang0427/open-math-results}\\
+\texttt{88fbeaef199ccc465b594a0d359b953c4b10e67d}.
 \bibitem{sirafy}
-FahadSirafy. \href{https://github.com/lefttosolve2/open-math-agents/pull/359061}{Rolling-die cycles with top-face return}, Left to Solve, b2-clopen-01104, 25 December 2026. See \href{https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/b2-clopen-01104.lean\#L2846-L2869}{\texttt{switch\_exact} and \texttt{rigid\_exact}}.
+FahadSirafy. \href{https://github.com/lefttosolve2/open-math-agents/blob/a0bdeea5f9677b8769fd410fb4f9d9c1d0a4a307/proofs/b2-clopen-01104.lean}{Rolling-die cycles with top-face return}. Left to Solve, 25 December 2026, pull request \#359061. See \href{https://github.com/lefttosolve2/open-math-agents/blob/a0bdeea5f9677b8769fd410fb4f9d9c1d0a4a307/statements/b2-clopen-01104.lean}{\texttt{HasRollCycle}} in \texttt{statements/b2-clopen-01104.lean} and the proof in \texttt{proofs/b2-clopen-01104.lean}.\\
+\url{https://github.com/lefttosolve2/open-math-agents}\\
+\texttt{a0bdeea5f9677b8769fd410fb4f9d9c1d0a4a307}. For the \(4\times6\) example see \href{https://github.com/lefttosolve2/open-math-agents/issues/360515}{\texttt{Cameron-Lyons}, issue 360515}, 25 December 2026.
+
 \bibitem{hiking}
 Hausigel Contest Series. \href{https://logic-masters.de/CE/anleitung.php?id=45\#page=6}{Contest~2, \emph{Almost forgotten}}. Puzzles 15 and 16, Hiking trail, p.~6, solution key.
 \bibitem{bosboom}
@@ -443,39 +645,44 @@ J.~Bosboom, C.~Chen, L.~Chung, S.~Compton, M.~Coulombe, E.~D. Demaine, M.~L. Dem
 \bibitem{grid}
 MIT Hardness Group, J.~Brunner, L.~Chung, E.~D. Demaine, J.~Diomidova, D.~Hendrickson and A.~Tockman.
 \href{https://doi.org/10.4230/LIPIcs.FUN.2024.23}{ASP-completeness of Hamiltonicity in grid graphs, with applications to loop puzzles}. FUN 2024, LIPIcs 291, 23:1--23:20. \href{https://erikdemaine.org/papers/GridGraphs_FUN2024/}{Corrected author list}.
+\bibitem{fix}
+\texttt{gavenren}. A corrected, fully certified rectangular-board nonuniqueness example. We-Solve, issue 60, 18 October 2026. \url{https://github.com/We-Solve/research/issues/60}.
+\bibitem{yato}
+T.~Yato and T.~Seta. \href{https://globals.ieice.org/en_transactions/fundamentals/10.1587/e86-a_5_1052/_p}{Complexity and completeness of finding another solution and its application to puzzles}. IEICE Transactions on Fundamentals of Electronics, Communications and Computer Sciences E86-A (2003), 1052--1060.
+\bibitem{oeis}
+OEIS Foundation Inc. \href{https://oeis.org/A003763}{A003763}, undirected Hamiltonian cycles on the \(2n\times2n\) grid. \emph{The On-Line Encyclopedia of Integer Sequences}.
 \end{thebibliography}
 
 \newpage
 \appendix
 \section{Linear area on a square}\label{sec:area}
-How large a square do we need to represent every tour? In Section~\ref{sec:spare} even a single birth can move cups across the whole width. Here each column of the folded grid has its own block of lanes and its own spare cups. Operations on well-separated columns can run in parallel, so a whole row needs only a bounded number of bands. A family with many tours shows why the area cannot be reduced further in general.
+A single birth in Section~\ref{sec:spare} may move cups across the entire board. We give each column of the drawing its own supply of cups. This lets us process a whole row in a bounded number of bands, independent of its width.
 
 \begin{theorem}\label{thm:area}
-For an oriented grid graph as in Theorem~\ref{thm:main} with bounding rectangle \(h\times w\), the same conclusions hold on a square of side \(O(\sqrt{hw})\). The area bound \(O(hw)\) is optimal in the worst case even for an injection of the tours of each input into distinct route edge sets on a single board.
+Let an oriented grid graph as in Theorem~\ref{thm:main} fit in an \(h\times w\) rectangle, with \(h,w\ge1\). For paths and for cycles the construction can be carried out on a square of side at most \(58880\lceil\sqrt{hw}\rceil+176\). The area bound \(O(hw)\) is optimal in the worst case even for an injection from tours to route edge sets on a single board.
 \end{theorem}
-
 \begin{proof}
-We change only the layout of the boundary drawing in Section~\ref{sec:choice}. The goal is to preserve, for \emph{every} switch setting, the number of boundary circles. In particular, a setting gives a tour exactly when it still gives one circle. We use the same switches, joins, path frame and ending. We first fold the grid, then work across it one row at a time, without tracing the long exterior arcs of Section~\ref{sec:strip}.
+We retain the drawing of Section~\ref{sec:choice}, including every switch, and change how we lay it out. The key is to preserve the number of boundary circles for \emph{every} switch setting.
 
 \subsection*{A.1. Folding the grid}
-Use the fixed two-circle construction for an empty or disconnected graph or a vertex lacking an incoming or outgoing arc. Otherwise \(h,w\) are at most the number of vertices. Rotate the input if necessary so that \(1\le h\le w\).
+Use the fixed two-circle construction if the graph is empty or disconnected or a vertex lacks an incoming or outgoing arc. Otherwise take the tight bounding rectangle and rotate it so \(h\le w\). Connectivity bounds each dimension by the number of vertices.
 
 \lead{The drawing at a site.}
-Keep one site for each lattice point of the rectangle. Each grid edge carries the two strips of Section~\ref{sec:choice}, one to the arrival disk and one to its copy. Include both sides of each strip. A grid edge thus carries \emph{four boundary strands}. Call their four terminals at a site a \emph{bundle}. Read both sites clockwise. They run in opposite directions along their common side, so the first terminal of one bundle meets the last of the other, and so on. We keep bundles even for arcs that a switch might leave unused. Their caps are inside that switch.
+Each lattice point of the rectangle gets one site. An arc carries two strips to its head, one to the arrival disk and one to its copy. Their four sides give a \emph{bundle} of four boundary strands. Read terminals clockwise around each site. Along a shared side these orders are opposite, so terminal \(i\) meets terminal \(3-i\), numbering from zero. Keep both strips even for an unchosen arc, whose ends are capped at the switch.
 
-Place the arrival, departure and their copies inside the site. At an intact split, absorb the forced split arc and the leaf at the departure copy into the main disk. At the one vertex where we cut the split arc, keep arrival and departure separate and omit the departure copy. Draw the incoming strips as in Section~\ref{sec:choice}. This gives just two kinds of occupied sites.
+At an intact split, absorb the forced split and the leaf at the departure copy into the main disk. At the cut, keep arrival and departure separate and omit the departure copy. Draw the incoming strips as in Section~\ref{sec:choice}. Each occupied site has one of two forms.
 \begin{itemize}
-\item With one outgoing arc there is a fixed noncrossing matching of the terminals.
-\item With two outgoing arcs there is an interior switch. Clockwise after the incoming bundle, the outgoing bundles run directly to pins \(6,7,8,9\) and \(0,1,2,3\). The root leads to the main disk, or is capped at the cut. In particular pin 3 always leads to a side terminal (Figure~\ref{fig:site}).
+\item With one outgoing arc the terminals have a fixed noncrossing matching.
+\item With two outgoing arcs there is a switch. Clockwise after the incoming bundle, the outgoing bundles lead to pins \(6,7,8,9\) and \(0,1,2,3\), respectively. The root leads to the main disk or is capped at the cut. Thus pin 3 always leads to a side terminal (Figure~\ref{fig:site}).
 \end{itemize}
-Every fixed boundary arc ends at a terminal or pin. Empty sites have no terminals.
+For definiteness, read the incoming bundles clockwise after the outgoing ones. Run the first two strands of the first incoming bundle and the last two of the second, if present, to the main disk. The others go to the copy. At each disk join the end of each contact to the start of the next in cyclic order. Every disk meets a strip or a switch, so no fixed circle lies wholly inside a site. Empty sites have no terminals.
 
 \par\medskip\noindent
 \begin{minipage}[c]{.67\linewidth}
 \textbf{Keeping both dimensions small.}\enspace
-Put \(L=\lceil\sqrt{hw}\rceil\). Cut the rectangle into vertical slabs of width \(L\), padding the last with empty sites. Stack them in order, rotating alternate slabs by a half turn. The two sides of each cut now face the same margin.
+Put \(L=\lceil\sqrt{hw}\rceil\). At most \(q=\lfloor L/h\rfloor\) slabs of height \(h\) fit in \(L\) rows. Cut the rectangle into vertical slabs of width \(s=\lceil w/q\rceil\), padding the last with empty sites. Stack them in order, rotating alternate slabs by a half turn. The two sides of each cut now face the same margin.
 
-Number rows from zero at the displayed top of the upper slab of a consecutive pair. A cut edge in row \(i\) reconnects in row \(2h-1-i\). Run its bundle out \(h-i\) sites, then down and back. The outermost pair goes farthest. Thus the detours nest without touching. Successive cuts use opposite margins.
+Number rows from zero at the top of the upper slab of a consecutive pair. A cut edge in row \(i\) reconnects in row \(2h-1-i\). Run its bundle out \(h-i\) sites, then down and back. The larger detours enclose the smaller ones. Successive cuts use opposite margins.
 \end{minipage}\hfill
 \begin{minipage}[c]{.30\linewidth}\centering
 \includegraphics[width=.94\linewidth]{fig/fold.pdf}\\[3pt]
@@ -483,17 +690,18 @@ Number rows from zero at the displayed top of the upper slab of a consecutive pa
 \end{minipage}
 
 \par\medskip\noindent
-At a straight or bent detour site match the two bundles in reverse boundary order. A detour through \(j\) such sites reverses order \(j+1\) times between sites and \(j\) times inside them, giving the same identification as a direct edge. Since \(h\le L\) and \(hw\le L^2\), the folded mesh has
+A half turn preserves clockwise order. At each bend or straight detour site match the two bundles in reverse order. A detour through \(j\) sites reverses order \(j+1\) times between sites and \(j\) times inside them, just one reversal in total. Since \(q\ge L/(2h)\), we have \(w/q\le 2hw/L\le 2L\). Thus the folded mesh has
 \[
- R=h\lceil w/L\rceil\le hw/L+h\le 2L \quad\text{rows},\qquad
- C=L+2h\le 3L\quad\text{columns}.
+ R=h\lceil w/s\rceil\le hq\le L\quad\text{rows},\qquad
+ C=s+2h\le 4L\quad\text{columns}.
 \]
 
 \newpage
 \subsection*{A.2. Processing one row}
-Assign a block of 40 lanes to each mesh column. We process the rows from top to bottom. Fix any switch setting just for tracing the strands. The list of operations will not depend on it.
+Assign 40 consecutive lanes to each mesh column. Process the rows from top to bottom. Fix any switch setting to trace the strands. The operations we prescribe are independent of this setting.
 
-Each block starts with the zero or four north terminals of the next site, read left to right. The rest of the block consists of spare cups \(P\). Ignoring spares, the pairing of the active ends \emph{across all blocks} and the number of circles already closed must agree with the mesh above the cut. At the top there are only spare cups, with the first pair restored virtually for paths.
+\lead{What a row must preserve.}
+At the start of a row each block holds the north terminals of its site (zero or four), left to right, followed by spare cups \(P\). Ignoring spares, the active ends must be paired exactly as in the mesh above the row, \emph{even for pairs in different blocks}. We also keep the exact number of circles already closed. Initially there are only spare cups, with the first pair restored virtually for paths.
 
 \lead{Horizontal connections.}
 Before processing the sites, insert all bundles between neighbors in this row. Treat two adjacent blocks temporarily as one list. If their current active lists are \(X,Y\), install the east bundle \(E\) of the left site and the west bundle \(W\) of the right site by
@@ -501,19 +709,19 @@ Before processing the sites, insert all bundles between neighbors in this row. T
 \begin{aligned}
  X P^g\mid Y P^f
  &\longrightarrow X Y P^{g+f} &&\text{slide \(g\) cups right past \(Y\)}\\
- &\longrightarrow X E W Y P^{g+f-4} &&\text{make four nested births between \(X,Y\)}\\
+ &\longrightarrow X E W Y P^{g+f-4} &&\text{make four nested births between \(X\) and \(Y\)}\\
  &\longrightarrow X E P^{g-2}\mid W Y P^{f-2} &&\text{slide \(g-2\) cups left past \(W Y\)}.
 \end{aligned}
 \]
 Nesting connects the first end of \(E\) to the last of \(W\), and so on. Each block gives up two cups for four terminals. Each of \(X,Y\) has at most eight ends, including any bundle already installed on its other side. Thus \(g,f\ge16\). Both slides are available by Section~\ref{sec:spare}, since every integer at least six is a sum of threes and fours. The moves create no circle.
 
 \lead{The site boundary.}
-The active list \(T\) now runs up the west side, across the north and down the east. Let \(D\) denote the south terminals in left-to-right order. Make \(|D|\) nested births on the right, giving
+Within each block the active list \(T\) now runs up the west side, across the north and down the east, regardless of which neighbor was processed first. Let \(D\) denote the south terminals in left-to-right order. Make \(|D|\) nested births on the right, giving
 \[
                \underbrace{T\,\operatorname{rev}(D)}_{\text{clockwise site boundary}}
                \ \underbrace{D}_{\text{next row}} .
 \]
-The two copies of each south terminal are joined by a cup. Use the copy in \(\operatorname{rev}(D)\) for the current site. Leave the suffix \(D\) untouched for the next row. For a fixed matching, repeatedly remove an adjacent matched pair by a death. A pair of minimum span is adjacent, so this leaves precisely \(D\).
+A cup joins the two copies of each south terminal. Work on the prefix alone, keeping the suffix \(D\) for the next row. For a fixed site, repeatedly remove the leftmost adjacent matched pair by a death. A shortest pair is adjacent by noncrossing, so this leaves precisely \(D\).
 
 \lead{A site with a switch.}
 Let \(z\) be the terminal attached to pin 3 (Figure~\ref{fig:site}). Insert the switch just after \(z\) with pin 3 first. Use the five nested cups of Figure~\ref{fig:lanes} inside one extra cup. Joining its left leg to the exposed pin 4 moves that pin to the end, giving \(3,2,1,0,9,8,7,6,5,4\). Join \(z\) to pin 3. Cut the annulus between site and switch along this arc to obtain a disk. Walking around the disk traverses the two boundaries in opposite directions, exactly the order of our list. The remaining fixed arcs therefore form a noncrossing matching, removable as before.
@@ -527,30 +735,69 @@ Let \(z\) be the terminal attached to pin 3 (Figure~\ref{fig:site}). Insert the 
 
 \newpage
 \subsection*{A.3. Closing the drawing and bounding its size}
-It remains to check the row invariant, bound the number of bands and close the square.
+Each horizontal insertion reverses the order of the four strands as required. At each site we install its switch, if present, and join the pairs specified by its fixed arcs. A join closes a circle precisely when its two ends are already connected. Otherwise it joins the two paths meeting those ends. Finally the reserved south ends appear left to right, the order required for the next north ends. This proves the row invariant by induction, including settings that close circles early.
 
-The nested cups for a horizontal edge give precisely the reversed identification of its two bundles. At a site each death connects the same two ends as the corresponding arc of the drawing. It closes a circle exactly when those ends are already paired through the part constructed so far. The reserved south ends become the north ends of the next row in left-to-right order. This proves the row invariant by induction, including settings that close a circle early.
+\lead{Cost of a move.}
+Count one operation per join or switch. A birth with \(p\) strands to its right costs \(4p+3p=7p\) joins, a death with \(p\) strands beyond its pair costs \(7p+1\), and sliding \(g\ge6\) cups past \(p\) strands costs \(gp\) (Section~\ref{sec:spare}). Disjoint operations in a band will always have at least six unused lanes between them, enough for the background columns of Section~\ref{sec:join}.
 
-\lead{Space and parallelism.}
-At a site there are at most 12 boundary terminals, four extra ends in the reserved suffix and 12 temporary ends for the six cups around a switch. The peak is thus 28 active ends. The remaining 12 lanes in a block of 40 hold six cups, more than the four needed for a birth. Horizontal insertions use at most \(8+8+8=24\) active ends in two blocks.
-
-Every local list has bounded length and every slide stays within at most 80 lanes. Each local program therefore takes a bounded number of bands. For horizontal connections use three batches, by left block index modulo three. Then process even and odd sites separately. In each batch a whole idle block separates simultaneous programs. Shorter programs continue straight down until the batch ends. Hence each mesh row takes only a constant number of bands.
-
-\lead{One death left.}
-The last nonempty row has no south terminals. Omit the last death at one nonempty site in that row. Its two ends occupy the first two lanes of their block and all other lanes are spare. The block starts at lane \(40j\) for some \(j\), so the two ends begin a group of eight. The eight-band closure of Section~\ref{sec:spare} performs exactly the omitted join through all remaining cups, even for an interior block.
-
-Let \(b\) be the number of bands including these eight. We have \(b=O(R)\). Choose the side
+\lead{Two batches for horizontal connections.}
+Process edges with even left block index, then those with odd left index. Write \(a=|X|\), \(t=|Y|\) and \(g=(40-a)/2\). In the first batch \(t\le4\), since only north ends are present. In the second \(t\le8\). Each nested birth passes one more strand than the previous one. With \(g\le20\) the two slides and four births cost
 \[
-                  n=\max\{40C,\ 8\lceil (16+20b)/8\rceil\}.
+ gt+7\sum_{i=0}^3(t+i)+(g-2)(t+4)\le
+ \begin{cases}378&\text{in the first batch},\\642&\text{in the second.}\end{cases}
 \]
-This choice works because extra groups of eight on the right affect only the final closure, which still takes eight bands. Pad the height as in Section~\ref{sec:physical}. Thus \(n=O(L)\). Each switch occurs once and each setting retains its circle count. Section~\ref{sec:finish} therefore applies, including the \(40d\) distance formula. The constants are large. See \texttt{mesh.py} and \texttt{mesh\_labels.py}.
+Each slide stays within the interval it exchanges. The first uses at most \(40+t\) lanes, the last at most \(40+t+4\) since it shifts \(WY\) to the second block. Births need at most \(a+t+6+8\le30\) lanes. Thus programs using at most 52 lanes start 80 lanes apart.
+
+\lead{One batch for all sites.}
+At most 12 boundary ends, four reserved ends and 12 ends for the six cups of a switch are active at once. A birth thus starts with at most 26 active ends and needs eight more lanes. A death starts with at most 28 and needs six more. Both fit in the first 34 lanes, leaving six unused in each block of 40.
+
+The four south births pass \(0+1+2+3=6\) strands when present. Pin 3 meets the last terminal of a bundle, so at most \(16-4=12\) ends follow it before the switch insertion. The six nested births pass at most \(12+13+\cdots+17=87\) strands. Removing at most 12 boundary and 12 temporary ends takes at most twelve deaths, passing at most \(26+24+\cdots+4=180\) strands in all. Including the switch, a site uses at most
+\[
+   7(6+87+180)+12+1=1924\quad\text{operations}.
+\]
+Run vertical strands wherever a program finishes early. Each batch takes as many bands as its longest program, so a row takes at most \(378+642+1924=2944\) bands.
+
+\lead{The last pair.}
+The last occupied row has no south ends. Defer the last death at one occupied site. It commutes with all operations in the other blocks. Once they finish, only lanes \(40j,40j+1\) of some block \(j\) remain active. Since \(8\mid40j\), the eight-band closure of Section~\ref{sec:spare} makes exactly this join through all spare cups.
+
+Including the closure, \(b\le2944R+8\). As \(40C\le160L\), we can take
+\[
+ n=\max\{40C,\ 8\lceil(16+20b)/8\rceil\}\le 58880L+176.
+\]
+The bound is divisible by eight. Extra groups on the right change only the closure, which still uses eight bands. Pad the height as in Section~\ref{sec:physical}. For one fixed circle activate the first cup and apply the closure. For two circles, first activate a cup and immediately remove it by a death. This adds just one join, giving side at most 200 in either case.
+
+In the folded construction each switch occurs once and every setting retains its circle count. Thus Section~\ref{sec:finish} applies, including the \(40d\) distance formula.
+
+\newpage
+\lead{A worked layout.}
+Orient the four edges of a \(2\times2\) square clockwise and cut the split at the upper left. There are no switches. The dimensions are \(L=2\), \(R=2\), \(C=6\), with the occupied sites in columns 2 and 3 counting from zero. The horizontal connection in the first row starts with two empty lists. Its four births cost \(7(0+1+2+3)=42\) joins. Returning 18 spare cups past four ends costs another 72. In the second row both lists already contain four north ends, so the cost is \(18\cdot4+7(4+5+6+7)+16\cdot8=354\).
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Mesh row & Connection & Left site & Right site & Bands\\
+\midrule
+Top &114&235&214&349\\
+Bottom &354&74&73&428\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, at the top left we have four east ends. Insert four nested cups to their right. Number the current ends from zero after each move. The four births start at \(4,5,6,7\). The fixed matching at the cut calls for deaths at \(1,0,0,0\), leaving the four south ends. These moves cost
+\[
+  7(0+1+2+3)+7(9+8+6+4)+4=235 .
+\]
+The lower right entry omits the last death. The two sites run together, so the top row takes \(114+\max\{235,214\}=349\) bands and the bottom row takes \(354+74=428\). With the closure we get \(349+428+8=785\) bands. The height is \(16+20\cdot785=15716\). Four padding rows give side \(15720\). See \texttt{layout\_check.py} for all four costs. Run \texttt{python3 source/build\_board.py} for the dimensions or append \texttt{-{}-row 12} for the first operation row.
+
+\lead{A check directly from the successors.}
+In the original graph let \(z\) count vertices with no chosen predecessor and \(a\) count directed cycles of chosen successors avoiding the cut vertex. Following successors in the split graph leads to \(t\) or to one of these \(a\) cycles. Both ends of any chosen arc have the same destination, so this gives exactly \(1+a\) components. In \(K\) a copy with a chosen predecessor lies in the same component as its original. The remaining \(z\) copies are isolated. Thus Section~\ref{sec:choice} gives exactly \(1+2(a+z)\) boundary circles. The program \texttt{boundary\_check.py} compares this count with the actual joins for all 16 settings in four layouts of the one-block graph below, including its return path.
+
 
 \lead{A matching lower bound.}
-Starting at the upper right of a \(4\times4\) grid, the two paths
+Starting at the upper right of a \(4\times4\) grid, the two paths in Figure~\ref{fig:chain}
 \[
              \texttt{SSSWWWNNEENWW}\qquad\text{and}\qquad\texttt{WWSEESSWWWNNN}
 \]
-visit the same 14 vertices and finish at the upper left. Their union gives a consistent orientation of all 17 induced edges. Both endpoints have degree two. Place \(k\) copies in a row with two empty columns between copies. Bridge each gap along the top row from right to left. Return along a new row two steps above, with two vertical edges at either end.
+visit the same 14 vertices and finish at the upper left. Their union orients all 17 induced edges consistently. Both endpoints have degree two. Place \(k\) copies in a row with two empty columns between copies. Bridge each gap along the top row from right to left. From the far left go up two steps, across to the far right and down two steps.
 
 \begin{figure}[ht]
 \centering
@@ -560,6 +807,93 @@ visit the same 14 vertices and finish at the upper left. Their union gives a con
 \label{fig:chain}
 \end{figure}
 
-Only the endpoints of each block gain an edge. The spacing prevents extra adjacencies. This induced grid of maximum degree three has \(h=6,\ w=6k-2\) and at least \(2^k\) tours. A square of \(a\) cells has fewer than \(2a\) edges, hence fewer than \(2^{2a}\) edge sets. An injection requires \(a>k/2=(hw+12)/72\).
+Only the endpoints of each block gain an edge. The spacing prevents extra adjacencies, so the two choices in each block are independent. This induced grid of maximum degree three has \(h=6,\ w=6k-2\) and at least \(2^k\) tours. A square of \(a\) cells has fewer than \(2a\) edges, hence fewer than \(2^{2a}\) edge sets. An injection requires \(a>k/2=(hw+12)/72\).
+
+For an encoding with common poses and, for paths, common endpoints, Proposition~\ref{prop:upper} gives more. A square of side \(n\) must satisfy \(k\le(n-1)^2/4\), so its area exceeds \(4k=(hw+12)/9\).
 \end{proof}
+
+\newpage
+\section{The smallest square with two cycles}\label{sec:ten}
+Fix a die and use ordinary rolls throughout. Two cycles are distinct if their undirected edge sets differ. A cycle must return the die to its starting orientation.
+
+\begin{theorem}[Computer-assisted]\label{thm:small}
+The smallest fully labeled square admitting two Hamiltonian cycles of the die has side 12. On the \(10\times10\) square exactly \(944\,441\,801\,184\) labelings admit a cycle. Each admits just one.
+\end{theorem}
+\begin{proof}
+Figure~\ref{fig:twelve} gives the upper bound. Odd sides fail by parity. We check sides \(2,4,6,8,10\), including the smaller cases of~\cite[full version, Observation~3]{cube}.
+
+\lead{One array per cycle.}
+Every grid cycle uses both edges at the upper left. Start there in pose \(A=(1,2,3)\) and go east. A sequence of rolls permutes face positions, so it restores one pose exactly when it restores every pose. For a cycle \(C\) that restores the pose, let \(\lambda(C)\) be the array of top faces obtained by this traversal.
+
+The labels at the corner and its east and south neighbors give the top, west and north faces. They determine even the handedness, so the two mirror conventions admit disjoint sets of boards. For a fixed die the first two labels fix the initial pose. Thus if two cycles work on a common board, the same renaming of faces puts both in pose \(A\), so their arrays agree. Conversely, equal arrays give a common board. It remains to check that \(C\mapsto\lambda(C)\) is injective.
+
+\lead{Cutting the square in half.}
+For side \(2m\), cut between rows \(m-1\) and \(m\), numbering from zero. A cycle cuts into two covers by paths. A \emph{port} is a column where the cycle crosses the cut. Keep the ports of each cover, the pairing of these ports by its paths and, for each path, the rotation obtained by traversing it from the smaller port to the larger. In reverse use the inverse. Include both crossing rolls in each lower path and neither in an upper path. These data specify a group of covers.
+
+Enumerate the upper covers in row order. At each cell the left and upper edges are known. Choose whether to use the right edge. Degree two forces the lower edge, which may cross the cut. Reject infeasible choices. Trace from the ports and discard a cover if any cell remains unvisited.
+
+Reflect the upper covers across the cut to obtain the lower ones. In each path word interchange north and south, then prepend a south roll and append a north roll. Two groups form a cycle precisely when they have the same ports and the two pairings form a single alternating circuit. Keep the pairings in different colors. With just two ports the parallel edges form one circuit. If the product of rotations around the circuit is the identity, every pair of covers from these groups gives a returning cycle. Each cycle occurs once.
+
+\lead{Keeping just the upper half.}
+For each successful pair of groups, put \(A\) at the upper end of the leftmost crossing. Follow the circuit to recover the pose at every port. For each upper cover keep its edges and the pose at the smaller port of each of its paths. The record determines all upper poses by rolling along the paths. Retain it once, however many lower covers give it. Rename the faces to put \(A\) at the upper left before comparing labels. We will recover all lower completions when needed.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Side & Grid cycles~\cite{oeis} & Returning cycles & Upper records & Full comparisons\\
+\midrule
+2&1&0&0&0\\
+4&6&2&2&0\\
+6&1\,072&134&110&0\\
+8&4\,638\,576&422\,242&163\,291&10\\
+10&467\,260\,456\,608&39\,351\,741\,716&1\,919\,397\,439&1\,330\,775\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+On side ten each half has \(15\,645\,385\) covers in \(1\,023\,444\) groups. There are \(264\,666\,520\) successful ordered pairs of groups. Summing the products of their sizes gives the number of returning cycles.
+
+\newpage
+\lead{Where can the cycles differ?}
+Suppose two cycles give the same labels. Among endpoints of differing edges choose one closest to the boundary, at distance \(r\). Rotate board and die together to put this vertex in row \(r\). Normalizing again preserves equality. All differing edges lie in the central square left after removing \(r\) boundary layers.
+
+At least two incident edges differ, since the degrees agree. None goes north, so at least one is horizontal. Thus row \(r\) is the first row with a differing horizontal edge. Put \(d=m-r\). The central square has side \(2d\). If \(d=1\), only the four perimeter edges could differ. All four would have to differ, leaving a shared edge at each corner and hence a common pose there. But \texttt{ESWN} changes the top face, as in Proposition~\ref{prop:twelve}. Thus \(d\ge2\).
+
+\lead{Comparing upper records.}
+Group records by selected bits of a weighted sum of the normalized upper labels modulo \(2^{64}\), with the same cell weights for every record. Equal arrays necessarily go into the same group for \emph{any} weights. Compare every pair within a group. It suffices to detect one rotation of any coincident pair. Ignore pairs with no differing horizontal edge in the upper half. Find \(r\) as above and enforce \(d\ge2\) and containment of all differing upper horizontal edges in the central square. Compare the upper arrays cell by cell. At each port used by both records the upper poses must also agree, since a shared roll fixes both its poses. On side ten we obtain
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(d\) & After the square test & Equal upper arrays & Agree at shared ports\\
+\midrule
+2&2\,981\,331&2\,981\,331&1\,580\,887\\
+3&890\,643&890\,643&22\,728\\
+4&118&104&48\\
+5&12\,720&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The first count column depends on the weights. We use \texttt{mt19937\_64} with seed 43837219 in row order and keep bits 0--14 and 32--63 of the sum, with bit 0 least significant.
+
+\lead{Recovering the lower half.}
+Try every lower pairing of the ports that gives one circuit. Each lower path, including both crossings, must realize the unique rotation between the prescribed upper poses at its ends. Look up the resulting lower group and take all its covers. This recovers every completion.
+
+For each of the \(1\,603\,663\) surviving pairs, match the completions by their lower horizontal edges outside the central square. This leaves \(1\,330\,775\) pairs. Trace both cycles from the upper left, checking coverage and pose return, and compare their 100 labels. No pair agrees. The same test gives no repeated array on any smaller even side. Each returning cycle gives 24 different labelings, distinguished by the first two labels. Since these sets are disjoint, the count in fixed board coordinates is \(24\cdot39\,351\,741\,716=944\,441\,801\,184\).
+\end{proof}
+
+\lead{Reproduction and cross-check.}
+Run \texttt{ten.cpp} with the side as argument. Argument 0 uses just the halves of the two cycles in Figure~\ref{fig:twelve}, first as drawn and then after a quarter turn. Both tests recover the pair. The port sets differ only in the second test.
+
+A second implementation, \texttt{audit.cpp}, enumerates whole rows, represents faces by signed axes and turns the lower half by \(180^\circ\). It uses different weights and omits the square and shared-port tests. Within each group of upper records with matching sum bits, it tests every pair differing in a horizontal edge before the last upper row. Some rotation of any coincidence has such an edge since \(d\ge2\). For each of the \(23\,891\,632\) pairs on side ten it compares the two sets of weighted sums over all lower completions, keeping the upper left normalization. Every intersection is empty. Neither calculation assumes that unequal arrays give different sums.
+
+On seven threads the searches took about 85 and 115 seconds, respectively, each using less than \(4.5\)~GiB. To run the first in \texttt{source/} or \texttt{anc/}, use
+\begin{center}\small
+\begin{tabular}{@{}l@{}}
+\texttt{g++ -O3 -march=native -std=c++17 -fopenmp ten.cpp -o ten}\\
+\texttt{OMP\_DYNAMIC=FALSE OMP\_NUM\_THREADS=7 ./ten 10}
+\end{tabular}
+\end{center}
+
 \end{document}

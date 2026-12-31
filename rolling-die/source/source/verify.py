@@ -2,6 +2,10 @@
 All coordinates in code are (row, column). N,E,S,W are 0,1,2,3.
 No source from the template search or list compiler is imported.
 """
+
+if __name__ == "__main__" and not __debug__:
+    raise SystemExit("Run without -O or -OO.")
+
 from itertools import product
 from collections import Counter
 A=(1,2,3)

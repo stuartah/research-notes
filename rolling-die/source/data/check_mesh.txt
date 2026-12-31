@@ -8,5 +8,5 @@ All 80 final gaps checked at width 640
 (2, 4) {'layouts': 208, 'settings': 832, 'tours': 64}
 Perimeter tests including forced folds {'layouts': 18, 'settings': 18, 'tours': 18}
 Two-tour example {'layouts': 6, 'settings': 96, 'tours': 12}
-Exact full-width closing scan, side 21456 {'layouts': 1, 'settings': 1, 'tours': 1}
+Exact full-width closing scan, side 15720 {'layouts': 1, 'settings': 1, 'tours': 1}
 One- and two-circle fixed cases verified

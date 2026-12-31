@@ -2,6 +2,10 @@
 
 Run with --tex to regenerate the editable TikZ file. Rows increase downwards.
 """
+
+if __name__ == "__main__" and not __debug__:
+    raise SystemExit("Run without -O or -OO.")
+
 import sys
 from pathlib import Path
 

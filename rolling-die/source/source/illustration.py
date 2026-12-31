@@ -1,10 +1,14 @@
-"""A reader's check of Figures 7 and 8. Standard Python with assertions on.
+"""A reader's check of Figures 8 and 9. Standard Python with assertions on.
 
 The first check takes the drawn matching in the cut-open annulus as input.
 It tests adjacency at each removal, the terminal order, and the induced
 connections after physically composing all join templates for both settings.
 The second check rebuilds all eight directed cycles in the three-block chain.
 """
+
+if __name__ == "__main__" and not __debug__:
+    raise SystemExit("Run without -O or -OO.")
+
 from itertools import product
 from mesh import K, DIR, cell, local, compile_list, chain
 from check_mesh import trace

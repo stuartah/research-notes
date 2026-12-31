@@ -1,0 +1,68 @@
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{153B57}
+\definecolor{route}{HTML}{AE4209}
+\begin{document}
+\begin{tikzpicture}[x=15pt,y=-15pt,line cap=round,line join=round]
+\begin{scope}[xshift=0pt]
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (0,0) rectangle ++(1,1);
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (1,0) rectangle ++(1,1);
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (2,0) rectangle ++(1,1);
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (0,1) rectangle ++(1,1);
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (1,1) rectangle ++(1,1);
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (2,1) rectangle ++(1,1);
+\draw[ink,line width=1.4pt] (0,0)--(3,0)--(3,1)--(3,1)--(3,2)--(0,2)--(0,1)--(0,1)--cycle;
+\fill[route] (0,0) circle (2.45pt);
+\draw[route,line width=1.45pt,-{Stealth[length=4.7pt]}] (0,0)--(1.35,0);
+\node[text=ink] at (1.5,2.78) {\texttt{EEESSWWWNN}};
+\node at (1.5,3.67) {\((6,5,3)\)};
+\end{scope}
+\begin{scope}[xshift=84pt]
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (0,0) rectangle ++(1,1);
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (1,0) rectangle ++(1,1);
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (2,0) rectangle ++(1,1);
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (0,1) rectangle ++(1,1);
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (1,1) rectangle ++(1,1);
+\draw[ink,line width=1.4pt] (0,0)--(3,0)--(3,1)--(2,1)--(2,2)--(0,2)--(0,1)--(0,1)--cycle;
+\fill[route] (0,0) circle (2.45pt);
+\draw[route,line width=1.45pt,-{Stealth[length=4.7pt]}] (0,0)--(1.35,0);
+\node[text=ink] at (1.5,2.78) {\texttt{EEESWSWWNN}};
+\node at (1.5,3.67) {\((5,4,1)\)};
+\end{scope}
+\begin{scope}[xshift=168pt]
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (0,0) rectangle ++(1,1);
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (1,0) rectangle ++(1,1);
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (2,0) rectangle ++(1,1);
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (0,1) rectangle ++(1,1);
+\draw[ink,line width=1.4pt] (0,0)--(3,0)--(3,1)--(1,1)--(1,2)--(0,2)--(0,1)--(0,1)--cycle;
+\fill[route] (0,0) circle (2.45pt);
+\draw[route,line width=1.45pt,-{Stealth[length=4.7pt]}] (0,0)--(1.35,0);
+\node[text=ink] at (1.5,2.78) {\texttt{EEESWWSWNN}};
+\node at (1.5,3.67) {\((6,2,4)\)};
+\end{scope}
+\begin{scope}[xshift=252pt]
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (0,0) rectangle ++(1,1);
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (1,0) rectangle ++(1,1);
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (2,0) rectangle ++(1,1);
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (1,1) rectangle ++(1,1);
+\draw[ink,line width=1.4pt] (0,0)--(3,0)--(3,1)--(2,1)--(2,2)--(1,2)--(1,1)--(0,1)--cycle;
+\fill[route] (0,0) circle (2.45pt);
+\draw[route,line width=1.45pt,-{Stealth[length=4.7pt]}] (0,0)--(1.35,0);
+\node[text=ink] at (1.5,2.78) {\texttt{EEESWSWNWN}};
+\node at (1.5,3.67) {\((4,1,5)\)};
+\end{scope}
+\begin{scope}[xshift=336pt]
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (0,0) rectangle ++(1,1);
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (1,0) rectangle ++(1,1);
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (1,1) rectangle ++(1,1);
+\filldraw[fill=ink!7,draw=ink!32,line width=.42pt] (2,1) rectangle ++(1,1);
+\draw[ink,line width=1.4pt] (0,0)--(2,0)--(2,1)--(3,1)--(3,2)--(1,2)--(1,1)--(0,1)--cycle;
+\fill[route] (0,0) circle (2.45pt);
+\draw[route,line width=1.45pt,-{Stealth[length=4.7pt]}] (0,0)--(1.35,0);
+\node[text=ink] at (1.5,2.78) {\texttt{EESESWWNWN}};
+\node at (1.5,3.67) {\((1,5,4)\)};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -2,6 +2,10 @@
 Band entries (lane,kind). A,B,C,D represent J,J^h,J^v,J^hv.
 A vertex tuple as kind indicates its unique switch.
 """
+
+if __name__ == "__main__" and not __debug__:
+    raise SystemExit("Run without -O or -OO.")
+
 from math import isqrt
 K=40
 DIR=((-1,0),(0,1),(1,0),(0,-1))
@@ -113,7 +117,7 @@ def seam(a,b):
     assert n==a+b+8
     ops.extend(t)
     ops.extend(carry(a+4,b+4,g-2,True))
-    assert all(0<=x<=2*K-6 for x,_ in ops)
+    assert all(0<=x and x+6<=K+12 for x,_ in ops)
     return ops
 
 def fold(vertices,arcs,span=None):
@@ -122,7 +126,13 @@ def fold(vertices,arcs,span=None):
     lo=min(y for y,x in vertices);left=min(x for y,x in vertices)
     H=max(y for y,x in vertices)-lo+1;W=max(x for y,x in vertices)-left+1
     h,w=sorted((H,W))
-    L=span or isqrt(h*w-1)+1
+    # Fit at most floor(limit/h) slabs within the row budget. A given
+    # span overrides the default only in the geometry stress tests.
+    limit=isqrt(h*w-1)+1
+    slabs=limit//h
+    L=span if span is not None else (w+slabs-1)//slabs
+    if span is None:
+        assert L<=2*limit and h*((w+L-1)//L)<=limit
     assert L>=1
     def pos(v):
         y,x=v[0]-lo,v[1]-left
@@ -186,28 +196,35 @@ def compile_mesh(vertices,arcs,cut=None,span=None):
     for y in range(r):
         line=[mesh.get((y,j),'....')for j in range(c)]
         assert all(x==(0 if s[0]=='.' else 4)for s,x in zip(line,state))
-        for b in range(3):
-            jobs=[]
-            for j in range(b,c-1,3):
-                assert (line[j][1]=='.')==(line[j+1][3]=='.')
-                if line[j][1]=='.':continue
-                jobs.append((K*j,seam(state[j],state[j+1])))
-                state[j]+=4;state[j+1]+=4
-            programs+=combine(jobs)
+        before=len(programs)
+        # Two seam batches. A seam reaches only 12 lanes into the
+        # second block. Separate programs have at least 28 idle lanes.
         for b in range(2):
             jobs=[]
-            for j in range(b,c,2):
-                v=name.get((y,j))
-                t,seq,d=cell(line[j],v==cut,v)
-                assert t==state[j]
-                if (y,j)==last:
-                    assert d==0 and seq[-1]==('d',0)
-                    seq.pop();d=2
-                n,ops,peak=compile_list(t,seq)
-                assert n==d and peak<=28
-                state[j]=d
+            for j in range(b,c-1,2):
+                assert (line[j][1]=='.')==(line[j+1][3]=='.')
+                if line[j][1]=='.':continue
+                ops=seam(state[j],state[j+1])
+                assert len(ops)<=(378 if b==0 else 642)
                 jobs.append((K*j,ops))
+                state[j]+=4;state[j+1]+=4
             programs+=combine(jobs)
+        # Only the first 34 of 40 lanes can be used. One batch suffices.
+        jobs=[]
+        for j in range(c):
+            v=name.get((y,j))
+            t,seq,d=cell(line[j],v==cut,v)
+            assert t==state[j]
+            if (y,j)==last:
+                assert d==0 and seq[-1]==('d',0)
+                seq.pop();d=2
+            n,ops,peak=compile_list(t,seq)
+            assert n==d and peak<=28 and len(ops)<=1924
+            assert all(0<=x and x+(5 if isinstance(g,tuple) else 6)<=34 for x,g in ops)
+            state[j]=d
+            jobs.append((K*j,ops))
+        programs+=combine(jobs)
+        assert len(programs)-before<=2944
         if y==last[0]:break
     assert state[last[1]]==2 and sum(state)==2
     return K*c,programs
@@ -230,7 +247,12 @@ def plan(vertices,arcs,cut=None):
     if not vertices or seen!=vertices or {u for u,v in arcs}!=vertices or {v for u,v in arcs}!=vertices:
         w,b=small(False)
     else:w,b=compile_mesh(vertices,arcs,cut)
-    return max(w,8*((176+20*len(b)+7)//8)),b
+    n=max(w,8*((176+20*len(b)+7)//8))
+    if vertices:
+        h=max(y for y,x in vertices)-min(y for y,x in vertices)+1
+        width=max(x for y,x in vertices)-min(x for y,x in vertices)+1
+        assert n<=58880*(isqrt(h*width-1)+1)+176
+    return n,b
 
 def chain(k):
     """Oriented, induced six-row family in the lower bound."""

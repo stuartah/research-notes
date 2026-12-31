@@ -1,0 +1,4 @@
+Phase 0 81 covers, two without circuits, pairings L and R, 40 changed edges, poses and counts agree.
+Phase 1 81 covers, two without circuits, pairings L and R, 40 changed edges, poses and counts agree.
+Phase 2 81 covers, two without circuits, pairings L and R, 40 changed edges, poses and counts agree.
+Phase 3 81 covers, two without circuits, pairings L and R, 40 changed edges, poses and counts agree.

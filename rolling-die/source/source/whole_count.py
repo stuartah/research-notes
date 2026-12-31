@@ -1,4 +1,4 @@
-"""Exact global counts on the two 400 x 400 boards in Proposition 3.
+"""Exact global counts on the two 400 x 400 boards in Proposition 8.
 
 Run python3 whole_count.py with assertions enabled. Standard library only.
 

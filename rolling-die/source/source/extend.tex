@@ -1,0 +1,21 @@
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{153B57}
+\definecolor{route}{HTML}{AE4209}
+\begin{document}
+\begin{tikzpicture}[x=4.3mm,y=-4.3mm,font=\small\sffamily, line cap=round]
+\fill[ink!7] (-.5,.5) rectangle (5.5,6.5);
+\draw[black!28,step=1] (-.5,-.5) rectangle (6.5,6.5);
+\foreach \i in {0.5,1.5,...,5.5} {
+\draw[black!23] (\i,-.5)--(\i,6.5) (-.5,\i)--(6.5,\i);}
+\draw[route,line width=1.9pt] (6,6)--(6,0)--(0,0)--(0,1);
+\draw[route,line width=1.6pt,-{Stealth[length=5.5pt]}] (6,4.5)--(6,3.1);
+\draw[route,line width=1.6pt,-{Stealth[length=5.5pt]}] (4.5,0)--(2.7,0);
+\draw[ink,line width=1.5pt,-{Stealth[length=5pt]}] (0,1)--(1.2,1);
+\fill[ink] (0,1) circle (2.2pt);
+\fill[route] (6,6) circle (2.2pt);
+\node[ink,fill=ink!7,inner sep=2pt] at (2.5,3.6) {\(n\times n\)};
+\end{tikzpicture}
+\end{document}

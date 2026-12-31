@@ -5,6 +5,10 @@ Then row(n, bands, y, path) gives row y as a string. The generator rows(...)
 streams the board. Even on small inputs, materializing the square can take
 a lot of space. The per-row interface avoids having to do so.
 """
+
+if __name__ == "__main__" and not __debug__:
+    raise SystemExit("Run without -O or -OO.")
+
 from mesh import plan, final_bands, chain
 from verify import bg, move, roll, S, E, F, C
 from squares import tile, square

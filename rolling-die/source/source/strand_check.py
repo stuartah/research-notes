@@ -3,6 +3,10 @@
 This checks individual connector strand incidence, not the digit solver.
 All side orders are clockwise at disks. Joining facing intervals reverses order.
 """
+
+if __name__ == "__main__" and not __debug__:
+    raise SystemExit("Run without -O or -OO.")
+
 from itertools import product
 from collections import defaultdict, Counter
 from random import Random

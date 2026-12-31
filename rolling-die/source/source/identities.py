@@ -1,6 +1,10 @@
 """Check the identities with disjoint sets, using labels for external ends.
 Independent of the strip compiler. Lowercase x,y,z mean h,v,hv reflections.
 """
+
+if __name__ == "__main__" and not __debug__:
+    raise SystemExit("Run without -O or -OO.")
+
 from itertools import product
 # All pairs use local column indices. Uppers are in the first block.
 trans={

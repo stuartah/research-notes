@@ -1,6 +1,10 @@
 """Checks for the separate small-area construction, using abstract incidence.
 No manuscript verifier imported. Python 3.10+.
 """
+
+if __name__ == "__main__" and not __debug__:
+    raise SystemExit("Run without -O or -OO.")
+
 from itertools import product, combinations
 from collections import Counter
 from mesh import *
@@ -75,7 +79,7 @@ def celltests():
                 assert r==0 and actual==expected,(shape,cut,b)
                 q+=1
     print('Cell cases',q,'maximum active ends',peak,'maximum operations',maxops)
-    assert peak<=28 and maxops<=2050
+    assert peak<=28 and maxops<=1924
     for a,b in product([0,4,8],repeat=2):
         inputs={j:-1-j for j in list(range(a))+list(range(K,K+b))}
         ops=seam(a,b)
@@ -130,11 +134,11 @@ def exam(V,E,cut,stats,span=None,allbits=True,full=False):
         h=max(i for i,j in V)-min(i for i,j in V)+1
         z=max(j for i,j in V)-min(j for i,j in V)+1
         L=isqrt(h*z-1)+1
-        assert len(rows)<=6026*2*L and max(20*len(rows)+176,w)<=241216*L
+        assert len(rows)<=2944*L and max(20*len(rows)+176,w)<=58880*L+176
     ops=[]
     for row in rows+final_bands(w):
-        starts=sorted(j for j,g in row)
-        assert all(b-a>=10 for a,b in zip(starts,starts[1:]))
+        intervals=sorted((j,j+(5 if isinstance(g,tuple) else 6)) for j,g in row)
+        assert all(y-u>=6 for (_,u),(y,_) in zip(intervals,intervals[1:]))
         ops+=row
     assert sorted(g for i,g in ops if type(g)==tuple)==sel
     stats['layouts']+=1

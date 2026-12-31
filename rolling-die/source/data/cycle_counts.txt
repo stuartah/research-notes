@@ -1,0 +1,11 @@
+Ordinary cycles | (top, east, south) = (1,2,3) / (1,2,4)
+Figure 2 2 0
+De Biasi 0 2
+Pálvölgyi posted 0 0
+Pálvölgyi corrected 0 2
+Figure 2, arbitrary spins: 317
+Grid of side 2 unrestricted: 1
+Grid of side 4 unrestricted: 6
+Grid of side 6 unrestricted: 1072
+Grid of side 8 unrestricted: 4638576
+Grid of side 10 unrestricted: 467260456608

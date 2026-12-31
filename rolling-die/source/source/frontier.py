@@ -2,6 +2,10 @@
 Counts fillings on each patch and checks their connectivity by component
 merging. Uses the printed digits and independently computed background colors.
 """
+
+if __name__ == "__main__" and not __debug__:
+    raise SystemExit("Run without -O or -OO.")
+
 from collections import Counter
 from itertools import product
 from verify import J,F,C,patch

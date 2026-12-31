@@ -1,0 +1,3 @@
+Cycle side 15720 labels checked 247118400 SHA-256 dc1ac783ac6817244fa43d3296a3bfe386a72207c88ed73655df57917c9c656a
+Path side 15720 labels checked 247118400 SHA-256 456189b4c3567167b20363867a9105d73174e0e5602102e65756d63b32ee9839
+First lower-bound graph, side 138696 all 16 settings at full width, two tours.

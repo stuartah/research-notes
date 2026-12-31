@@ -6,6 +6,8 @@ https://www.nearly42.org/vdisk/cstheory/rollingcubenpc3.pdf#page=4
 
 D. Pálvölgyi (domotorp), MathOverflow answer 89493, February 2012.
 https://mathoverflow.net/a/89493
+The row 16, column 3 correction is also recorded by gavenren.
+https://github.com/We-Solve/research/issues/60
 
 The move lists are our transcriptions, starting east from the upper
 left and including the closing move. A letter gives a compass direction

@@ -2,6 +2,10 @@
 Test every reflection and horizontal phase of the six-lane block, and
 enumerate all matching sequences of the four cores, including middle rungs.
 """
+
+if __name__ == "__main__" and not __debug__:
+    raise SystemExit("Run without -O or -OO.")
+
 from verify import A,J,F,C,E,S,N,W,move,roll,step,bg,color,patch,product,Counter
 from random import Random
 from functools import lru_cache
