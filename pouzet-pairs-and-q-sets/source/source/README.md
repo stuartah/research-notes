@@ -23,15 +23,15 @@ Run each command from the archive root with Python 3.10 or later and assertions 
 | python3 source/check_bounds.py | data/bound_counts.txt | Examples through degree six and the initial numerical optimization through degree 150 |
 | python3 source/check_links.py | data/link_counts.txt | The table in Section 12.1, the component inequalities, the mixed products, all five-point triple coefficients and both fourteen-point exterior configurations |
 | python3 source/check_stability.py | data/stability_counts.txt | Disjoint omissions, the stability recurrence and row dimensions |
-| python3 source/check_frontier.py | data/frontier_counts.txt | Theorem 27 in degrees 3 through 250, the cost refinement through 140, the quintic table, five crossing coefficients and the retention budgets in the last proposition |
+| python3 source/check_frontier.py | data/frontier_counts.txt | Theorem 23 in degrees 3 through 250, the cost refinement through 140, the quintic table, five crossing coefficients and the retention budgets in the last proposition |
 | python3 source/check_reductions.py | data/reduction_counts.txt | The binomial identity (9), the matching coefficients and the case reductions in Sections 12.4–12.6 and 13 |
-| python3 source/check_coefficients.py | data/coefficient_counts.txt | Exact row lifts, the disconnected reduction in Theorem 27 and the four-point calculation in Proposition 32 |
+| python3 source/check_coefficients.py | data/coefficient_counts.txt | Exact row lifts, the disconnected reduction in Theorem 23 and the four-point calculation in Proposition 32 |
 | python3 source/check_block_maps.py | data/block_maps_counts.txt | Row and multiplication kernels on one and two blocks, including the tensor step in Section 12.3 |
 | python3 source/check_cost_three.py | data/cost_three_counts.txt | Exact cost and row-witness tests on two ten-vertex families and sharp twelve-vertex controls |
 
 Run `python3 source/verify.py` to execute all twelve checks and compare their output with the reference files.
 
-The checks in check_coefficients.py use rational kernel bases on up to ten vertices and the Eisenstein integer arithmetic in check_examples.py. Theorem 27 is proved for all degrees in its range independently of Sections 10, 12 and 13 and of these tests.
+The checks in check_coefficients.py use rational kernel bases on up to ten vertices and the Eisenstein integer arithmetic in check_examples.py. Theorem 23 is proved for all degrees in its range independently of Sections 11–13 and of these tests.
 
 Full column rank modulo 1009 implies full rational column rank in the tested matching examples. The row check uses ranks modulo 101 as lower bounds for rational ranks. The degree cutoff in each finite test does not limit the corresponding theorem.
 

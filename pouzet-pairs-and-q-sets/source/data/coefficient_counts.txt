@@ -1,8 +1,8 @@
 Theorem 20. Cost 1 terms checked by starting degree {0: 1, 1: 1}
-Theorem 27. (c,q,n) = (1, 3, 9) basis size 18 nonzero extractions 9 families with empty support 13 internal sizes on edge-free exteriors [2] cover tests 2564
+Theorem 23. (c,q,n) = (1, 3, 9) basis size 18 nonzero extractions 9 families with empty support 13 internal sizes on edge-free exteriors [2] cover tests 2564
 Theorem 20. Cost 2 terms checked by starting degree {0: 1, 1: 5, 2: 10}
-Theorem 27. (c,q,n) = (2, 4, 10) basis size 42 nonzero extractions 15 families with empty support 37 internal sizes on edge-free exteriors [2] cover tests 3656
+Theorem 23. (c,q,n) = (2, 4, 10) basis size 42 nonzero extractions 15 families with empty support 37 internal sizes on edge-free exteriors [2] cover tests 3656
 Theorem 20. Cost 2 terms checked by starting degree {0: 1, 1: 5, 2: 10}
-Theorem 27. (c,q,n) = (2, 5, 10) basis size 132 nonzero extractions 50 families with empty support 110 internal sizes on edge-free exteriors [2, 3] cover tests 11573
+Theorem 23. (c,q,n) = (2, 5, 10) basis size 132 nonzero extractions 50 families with empty support 110 internal sizes on edge-free exteriors [2, 3] cover tests 11573
 Theorem 20. Cost 3 terms checked by starting degree {0: 1, 1: 7, 2: 20, 3: 30}
 Proposition 32. All four signed extensions gave the nonzero cubic term.

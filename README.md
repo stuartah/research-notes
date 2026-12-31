@@ -12,7 +12,7 @@ My original research papers and preprints are listed under [Publications](https:
 | --- | --- | --- |
 | [Finding and counting routes for a rolling die](rolling-die/) | [PDF](rolling-die/Rolling_Die_Research_Note.pdf) · [Source ZIP](rolling-die/Rolling_Die_Research_Note_Source.zip) | 1.6 |
 | [Pouzet’s transversal problem for pairs](pouzet-pairs/) | [PDF](pouzet-pairs/Pouzet_Pairs_Research_Note.pdf) · [Source ZIP](pouzet-pairs/Pouzet_Pairs_Research_Note_Source.zip) · [Hexagon 2612.10967v1](https://hexagonmath.org/2612.10967v1) | 1.0 |
-| [Pouzet’s transversal problem for pairs and *q*-sets](pouzet-pairs-and-q-sets/) | [PDF](pouzet-pairs-and-q-sets/Pouzet_Pairs_and_q_Sets.pdf) · [Source ZIP](pouzet-pairs-and-q-sets/Pouzet_Pairs_and_q_Sets_Source.zip) | 1.0 |
+| [Pouzet’s transversal problem for pairs and *q*-sets](pouzet-pairs-and-q-sets/) | [PDF](pouzet-pairs-and-q-sets/Pouzet_Pairs_and_q_Sets.pdf) · [Source ZIP](pouzet-pairs-and-q-sets/Pouzet_Pairs_and_q_Sets_Source.zip) | 1.1 |
 
 ## Exposition and proof variants
 

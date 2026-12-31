@@ -42,7 +42,7 @@ def joint():
                     assert 5*s+4*d-z<t and 4*q+d-z+1<t
                 boundary+=1
     assert exceptional==[(3,13,1,2,5,7,7)]
-    print("Theorem 27 through q = 250:",pairs,"component budgets and",cases,"triples (q,j,d).")
+    print("Theorem 23 through q = 250:",pairs,"component budgets and",cases,"triples (q,j,d).")
     print("Endpoint (q,t,s,d,r,k_min,k_max):",exceptional[0])
     print("Other boundary triples requiring the structural argument:",boundary)
     print("General upper bounds in degrees 3 through 15:",[(24*q-9)//5 for q in range(3,16)])

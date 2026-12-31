@@ -147,11 +147,11 @@ For the sharp joint bound it would suffice to prove $w(P)\le2q$ whenever $PQ=0$ 
 \para{Guide to the paper.}
 For the matching theorem, read the finite restriction argument and Lemma~\ref{lin} in Section~\ref{prelim}, then Section~\ref{matching}. For the general upper bound, Sections~\ref{powers}--\ref{bounds} give the row estimate, pass from graph covers to joint covers and prove a first bound. Corollary~\ref{gap} gives $4q$ whenever the graph cover number exceeds the fractional matching number by at most $(q+1)/2$.
 
-Section~\ref{components} introduces the cost $c$ of a quadratic. From there one can go directly to Proposition~\ref{longstring} and Theorem~\ref{rounding} for the improved general bound. Sections~\ref{stab} and~\ref{rate} treat stability and the limiting ratios.
+Section~\ref{components} introduces the cost $c$ of a quadratic. Sections~\ref{stab} and~\ref{rate} treat stability and the limiting ratios. For the improved general bound, one can go directly from Section~\ref{components} to Proposition~\ref{longstring} at the end of Section~\ref{rate} and then to Theorem~\ref{rounding} in Section~\ref{improved}.
 
-For the small degrees, start with the induction table in Section~\ref{small}. Section~\ref{triples} gives the proof for triples, four-sets and five-sets. Its first table lists the cases that can arise in each degree. Section~\ref{costfive} studies what a pair requiring twenty-one points would have to look like.
+For triples, four-sets and five-sets, start with the induction table in Section~\ref{small}. Section~\ref{triples} gives a common proof, with the cases for each degree listed in Section~\ref{reductions}. Section~\ref{costfive} asks when twenty-one points could be necessary.
 
-The table collects the notation used across sections. Letters for individual terms in a decomposition are local to the argument.
+The table below collects notation used throughout the paper. Letters for individual terms in a decomposition are local to the argument.
 \[
 \begin{array}{@{}lll@{}}
  \text{Quantity}&\text{Meaning}&\text{Section}\\ \hline
@@ -752,103 +752,9 @@ Suppose $t(G)>4c$. The last exponent is $r=c+j$ with $j>0$. Repeat the minimum-i
 \]
 If $u=0$ averaging gives $4c$. Otherwise save one in the second bound by marking the deleted rows as in \eqref{budget}. Averaging now gives $t(G)\le4c+a+2j-3d-1\le4c+a-j-1$ after rounding. We also have $t(G)\le4r-1$, since equality in the power bound requires $r$ blocks of cost one each. Taking the smaller estimate proves the claim.
 \end{proof}
-\section{Component bounds and induction on \texorpdfstring{$q$}{q}}\label{small}
-We now relate the graph bounds at small cost to the joint bounds in Section~\ref{triples}. The graph and joint bounds depend on each other. The table gives the induction order. In each row prove the graph estimate first. Then apply the argument of Section~\ref{triples} \emph{only for the indicated degree} before passing to the next row.
-\[
-\begin{array}{c|l|l}
- q & \text{Graph bounds needed before this step} & \text{Joint bound proved in Section~\ref{triples}}\\ \hline
- 3 & c\le2\ \text{by Lemma~\ref{smallcost}} & t(P,Q)\le11\\
- 4 & c=3\ \text{by Lemma~\ref{smallcost} and the triples case} & t(P,Q)\le16\\
- 5 & c=4\ \text{by Lemma~\ref{costfour} and the four-set case} & t(P,Q)\le21
-\end{array}
-\]
-For example, the four-set proof may use the joint bound for triples, but it does not use Lemma~\ref{costfour}. That lemma is needed only for five-sets. The disconnected case in each row uses the argument for $e=0$ in Proposition~\ref{componentbound} on components of strictly smaller cost. The proof of Theorem~\ref{rounding} is independent of this induction.
-
-\begin{lemma}\label{smallcost}
-If $c(G)\le2$, or $c(G)=3$ with a minimizing witness having $h>0$, then $t(G)\le4c(G)$. For a nonzero connected quadratic equality requires a five-point block.
-\end{lemma}
-\begin{proof}
-By additivity it suffices to treat a connected active graph, since in the disconnected case every component has $c\le2$. Write $c=c(G)$ and choose a minimizing witness $Z$, with $h>0$ if $c=3$. For $h=0$ use Lemma~\ref{lin} or Corollary~\ref{main}. Suppose $h>0$. Theorem~\ref{power} suffices unless the last exponent is $r=c+j$ with $j>0$, so $1\le a\le2$.
-
-Apply the minimum-intersection argument of Section~\ref{bounds} to $G^{h+1}Z=0$. Here $W$ is a term of $G^r$ and $T$ a term of $Z$. Extracting $T$ raises the exponent to $h+1+a=c+1$, so $d\ge j$. We delete $a-d$ points and obtain $F^r=x^IB\ne0$, $F^{c-d+1}H=0$ and $D^{c-d+1}=0$. By Theorem~\ref{power} and Lemma~\ref{rows},
-\[
- t(G)\le a-d+\min\{k+4(c-d),4r-k\}.
-\]
-When $a>d$ we can save one point in the second estimate by marking the deleted rows as in \eqref{budget}.
-
-If $d=2$, then $c=3$ and $a=2$. The average gives at most twelve, with equality only for $r=5$, $k=8$ and $D$ a five-point block up to isolates. Write $C$ for the crossing part between $I$ and $Y$. Then $CDH=0$ by the part of $F^2H=0$ of degree three on $Y$. Since $D$ has no linear annihilator, every row from $Y$ to $I$ kills $H$. Their union of supports has size at most four by Lemma~\ref{lin}. Omit any other point of $I$ and take four points of the block, costing eleven.
-
-If $d=1$, then $j=1$. For $k\ge5$ the second estimate, with the saving when $a=2$, gives at most $4c-1$. For $k\le4$ we have $HF^c=0$ with $H$ linear. Retaining any $\lceil k/2\rceil-1$ points of $I$ and all of $Y$ kills the $c$th power, by the half-support estimate. Thus
-\[
- t(G)\le a-1+\lfloor k/2\rfloor+1+4(c-1).
-\]
-Only $a=2$, $c=3$, $k=4$ could cost $4c$. Every one-point retention would then give two disjoint five-point blocks by Theorem~\ref{power}.
-
-We record why this is impossible. By a \emph{retention} we mean the restriction keeping all of $Y$ and the indicated points of $I$. Whenever each one-point retention gives $b$ disjoint blocks up to isolates, every $y\in Y$ has degree zero or four, changing by at most one on exchanging the retained point. Thus $y$ sees all of $I$ or none. At least $b-1$ blocks in any retention lie in $Y$ and are components of $F$. Each such block $U$ stays detached in the original graph. Write $F=U+G'$ on disjoint variables, so $F^r=rU(G')^{r-1}\ne0$ by additivity of last exponents. Every row from $S$ to its complement kills $F^r$ by $G^{r+1}=0$. Its part on $U$ kills $U$ by comparing degree three on the block and hence vanishes. For $b=2$ this contradicts connectedness.
-\end{proof}
-
-A minimum graph cover need not be common. A row with few neighbors bounds the extra cost in terms of $c(G)$ alone, regardless of the degree of the partner.
-\begin{lemma}\label{shortrow}
-Let $c=c(G)$ and $t(G)>3c$. For every minimum cover $X$ of $G$, some row from $X$ to its complement has at most $2c-1$ active points. Consequently the same $X$ can be extended by at most $c$ points to a common cover.
-\end{lemma}
-\begin{proof}
-Let $G^{h+1}Z=0$ with $\deg Z=a$ and $a+h=c$. Suppose every row $L_i$ across the cut has at least $2c$ active points. Take the least $X$-degree $b$ of $Z$ and write its part of that degree as $\sum_{|A|=b}x^A Z_A$. Since $X$ covers $G$, the part of least possible $X$-degree in the equation is
-\[
-       \biggl(\sum_{i\in X} x_i L_i\biggr)^{h+1}
-                         \sum_{|A|=b}x^A Z_A=0 .
-\]
-Fix $A$ with $Z_A\ne0$ and put $p=b+h$. For any $p+1$ other points $J\subseteq X\setminus A$ we claim
-\begin{equation}\label{manyrows}
-                      Z_A\prod_{i\in J}L_i=0 .
-\end{equation}
-Indeed restrict the indices to $T=A\cup J$. For each $(p+1)$-set $S$ in $T$ multiply the coefficient equation at $S$ by $\prod_{i\in T\setminus S}L_i$. After division by $(h+1)!$ this says the sum of $Z_B\prod_{i\in T\setminus B}L_i$ over all $b$-sets $B\subseteq S$ vanishes. By Lemma~\ref{lin} on $2b+h+1$ variables every summand is zero.
-
-For $p=0$ the annihilator $Z$ survives off $X$. The supports of all crossing rows then have union of size at most $2c$ by Lemma~\ref{lin}, hence exactly $2c$ by assumption. The middle-degree argument in Lemma~\ref{complete} gives $t(G)\le2c$. Otherwise for every $p$-set $J'$ outside $A$ in $X$, the form $W=Z_A\prod_{i\in J'}L_i$ has degree $c$ and is nonzero by successive injectivity. By \eqref{manyrows} all rows outside $A\cup J'$ kill $W$. Their span has dimension at most $c$. Indeed restriction to any one term of $W$ is injective on its linear annihilators, since multiplying that term by a variable outside it gives a unique contribution if the linear form vanishes on the term.
-
-There are at least $c+1$ such rows, since $|X|>3c$ and $|A|+p=2b+h\le2c$, so one is a linear combination of the others. Exchange it with one of the $p$ chosen rows. After this exchange the new product is still nonzero and is killed by the exchanged-in row, since its linear combination remained outside. But the new product already contains that row as a factor, contradicting injectivity of its square in degree $c-1$. This proves the row bound. Taking any $\lfloor|\supp L_i|/2\rfloor+1$ of its neighbors gives the common cover by the half-support estimate.
-\end{proof}
-
-The four-set case of Section~\ref{triples} gives the graph estimate needed for the next step of the induction.
-\begin{lemma}\label{costfour}
-If $c(G)=4$ and the active graph is connected, then $t(G)\le16$.
-\end{lemma}
-\begin{proof}
-For an ordinary quartic annihilator use the result proved in Section~\ref{triples}. Otherwise take a minimizing witness as in Lemma~\ref{smallcost}, with $h>0$, $a\le3$. Suppose $t(G)\ge17$. Then $r>4$ and $1\le d\le a$. With $u=a-d$, the same two estimates give
-\[
-             17\le u+k+4(4-d),\qquad
-             17\le4(4+d)-k+\max(0,u-1).
-\]
-For $d\ge2$ these are incompatible. For $d=1$ they force $u=2,k=3$ or $4$. Retaining any one point of $I$ with $Y$ kills the fourth power since $HF^4=0$. Thus $17\le u+k-1+12$, requiring $k=4$ and three disjoint blocks at every choice. The exchange argument of Lemma~\ref{smallcost} again contradicts connectedness.
-\end{proof}
-
-To interpret the component condition on an infinite set, $c(G)\le b$ means that a witness with $a+h\le b$ exists in the same set algebra. The condition passes to finite restrictions by taking a nonzero coefficient of least degree in the discarded variables. Comparing this monomial in the witness equation shows that the restricted power kills the coefficient. By additivity the condition passes to each resulting component.
-
-\begin{proposition}\label{componentbound}
-Let $P,Q$ be nonzero forms of degrees $2,q$ with $q\ge2$ and $PQ=0$. Suppose every active component $G$ of $P$ has at most twenty-one vertices or satisfies $c(G)\le4$. Then $t(P,Q)\le4q$. If every component has at most sixteen vertices or satisfies $c(G)\le3$, equality requires $q$ disjoint five-point blocks.
-\end{proposition}
-\begin{proof}
-Work on a finite set. Put $e=q-\sum_G c(G)\ge0$. This is the degree left over after allowing $c(G)$ points for each active component $G$. Each component satisfies $t(G)\le4c(G)$ by its order, Lemmas~\ref{smallcost} and~\ref{costfour}, or the triples bound of Section~\ref{triples}. A component of cost at most three saves a point unless it is a block. The disconnected reduction in Section~\ref{reductions} uses only the argument below for $e=0$ on components of strictly smaller cost, so the cases can be read in increasing order of $q$.
-
-If a term of $Q$ avoids a union of component covers, fix its monomial outside one component $G$. The corresponding coefficient is a nonzero annihilator of $G$, since the fixed monomial contains no exterior edge. Thus the term uses at least $c(G)$ points in each component. If a block occurs, minimum covers already suffice since it has no linear annihilator. Under the stronger hypothesis, equality in the graph bounds then requires all components to be blocks. Similarly, a component with $c(G)\ge5$ can be covered by taking all but one vertex, at cost at most twenty. Taking minimum covers elsewhere suffices jointly. This also works at cost four under the stronger hypothesis, saving a point.
-
-It remains to treat components of cost at most four, none a block. If $e=0$, a missed term must use exactly $c(G)$ points of every component. On one component cover the graph with all its degree-$c(G)$ annihilators by taking a generic linear combination of a basis, or a minimum graph cover if there are none. This costs at most $4c(G)$ by the pairs, triples and four-set bounds. For degree one use the union of all linear supports if nonempty, of size at most four by Lemma~\ref{lin}. Take minimum covers elsewhere. Under the stronger hypothesis every cost here is at most three and we save at least one point, either on a component of cost two or three or, when all costs are one, on a second component since $q\ge2$.
-
-For $e\ge1$ take a minimum cover on every component. On one of them, of cost $c$, use Lemma~\ref{shortrow} if $t(G)>3c$. This gives a common cover there of size at most $5c$. Otherwise a missed term uses at most $c+e$ points there. A fixed nonzero row across its minimum cover kills all surviving coefficients, so at most $c+e+1$ extra points suffice by the half-support estimate. The total in this component is at most $4c+e+1$. Both estimates are at most $4c+4e$, strictly so for $c\le3$.
-\end{proof}
-
-\para{It suffices to study connected graphs.}
-Suppose $t(P,Q)\le4q$ holds in every degree $q\ge2$ when the active graph of $P$ is connected, allowing isolates. Then it holds without the connectivity assumption.
-
-Work on a finite set as in Section~\ref{prelim}. First $t(G)\le4c(G)$ for every connected quadratic. Use the construction \eqref{double}. Take $m$ such pairs of copies. Sum all their quadratics and connect them through a fresh vertex $v$ by adding one edge from $v$ to each copy. Multiplying the product of the $m$ forms in \eqref{double} by $x_v$ gives a nonzero annihilator. Thus
-\[
-             2m\,t(G)\le4(2m\,c(G)+1).
-\]
-Already $m=3$ suffices by integrality.
-
-Now choose one component $G$ of $P$ and put $b=c(G)+e$, with $e$ as in Proposition~\ref{componentbound}. We can cover $G$ and all its nonzero annihilators of degrees at most $b$ on its active set with $4b$ points. For $b=1$ use the generic linear combination as before. For $b\ge2$, take a basis of annihilators in each degree. Multiply each basis vector of degree below $b$ by each of $4b+1$ monomials of complementary degree on mutually disjoint fresh variables. Take a generic combination of all resulting forms and the degree-$b$ basis. By hypothesis there is a joint cover of size at most $4b$ if this family is nonempty. It must hit every original term, since it cannot hit all its added monomials. Discard the fresh vertices from the cover. If the family is empty the graph bound suffices. Minimum graph covers on the other components now give the result, by the missed-term argument of Proposition~\ref{componentbound}.
 \section{Improving the general upper bound}\label{improved}
 
-We improve the estimate $\lfloor24q/5\rfloor-1$ by one point except when $q\equiv1\pmod5$. The improvement comes from the equality case of the marked row bound, together with a second deletion when the coefficient $H$ has a linear annihilator.
+We now improve the estimate $\lfloor24q/5\rfloor-1$ of Section~\ref{bounds} by one point except when $q\equiv1\pmod5$. The improvement comes from the equality case of the marked row bound, together with a second deletion when the coefficient $H$ has a linear annihilator.
 
 \begin{theorem}\label{rounding}
 For $q\ge3$,
@@ -859,7 +765,7 @@ For $q\ge3$,
 \begin{proof}
 Suppose $t=t(P,Q)>(24q-9)/5$. We may work on a finite set. As $q\ge3$, we have $t>4q$.
 
-\para{Reducing to a connected graph.}
+\para{The disconnected case.}
 If there are several active components, choose one, $G$, of least cost $c$. Put $P'=P-G$ and $b=q-c$. By additivity $c(P')\le b$ and $2c\le q$, so $b\ge2$. Take a minimum cover $X$ of $G$. Proposition~\ref{longstring} gives $|X|\le24c/5-4/5$, with $|X|\le4$ when $c=1$. It suffices to cover $P'$ and the terms of $Q$ missing $X$ with at most $\lfloor24b/5\rfloor-1$ more points, since the two bounds sum to at most $(24q-9)/5$.
 
 Since $P_{-X}=P'$, we have $P'Q_{-X}=0$. For each $c$-set $T$ of vertices of $G$ outside $X$, take the coefficient of $x^T$ in $Q_{-X}$ in the $T$ variables alone. This removes $T$ from each term containing it. The resulting form has degree $b$ and is killed by $P'$, which uses no variable of $T$. Section~\ref{bounds} gives the required cover for $P'$ and a generic combination of these forms. If they all vanish, Proposition~\ref{longstring} gives $t(P')\le 4b+\lfloor4b/5\rfloor-1$ since $b\ge2$.
@@ -936,8 +842,98 @@ With $Z,b,J$ from Theorem~\ref{stability}, we have $c(J)\le c-b$ by \eqref{costd
 \]
 Thus if $24c/5-t(G)$ stays bounded along a family of connected graphs, a bounded number of deletions followed by removal of isolates leaves graphs of bounded independence number. The argument leaves open the possibility of dense examples.
 
+\section{Component bounds and induction on \texorpdfstring{$q$}{q}}\label{small}
+The general bound gives $12,17,22$ for $q=3,4,5$. To save one point in each case we alternate between graph covers and joint covers. Read the table one row at a time. First prove the graph bound in the middle column, then apply Section~\ref{triples} for that value of $q$ alone.
+\[
+\begin{array}{c|l|l}
+ q & \text{Graph bounds needed before this step} & \text{Joint bound proved in Section~\ref{triples}}\\ \hline
+ 3 & c\le2\ \text{by Lemma~\ref{smallcost}} & t(P,Q)\le11\\
+ 4 & c=3\ \text{by Lemma~\ref{smallcost} and the triples case} & t(P,Q)\le16\\
+ 5 & c=4\ \text{by Lemma~\ref{costfour} using the four-set case} & t(P,Q)\le21
+\end{array}
+\]
+The four-set case uses the triples bound and in turn gives Lemma~\ref{costfour}. We need this lemma only for five-sets. At each step we handle disconnected graphs by the $e=0$ argument of Proposition~\ref{componentbound}, applied to components of cost less than $q$.
+
+\begin{lemma}\label{smallcost}
+If $c(G)\le2$, or $c(G)=3$ with a minimizing witness having $h>0$, then $t(G)\le4c(G)$. For a nonzero connected quadratic equality requires a five-point block.
+\end{lemma}
+\begin{proof}
+By additivity it suffices to treat a connected active graph, since in the disconnected case every component has $c\le2$. Write $c=c(G)$ and choose a minimizing witness $Z$, with $h>0$ if $c=3$. For $h=0$ use Lemma~\ref{lin} or Corollary~\ref{main}. Suppose $h>0$. Theorem~\ref{power} suffices unless the last exponent is $r=c+j$ with $j>0$, so $1\le a\le2$.
+
+Apply the minimum-intersection argument of Section~\ref{bounds} to $G^{h+1}Z=0$. Here $W$ is a term of $G^r$ and $T$ a term of $Z$. Extracting $T$ raises the exponent to $h+1+a=c+1$, so $d\ge j$. We delete $a-d$ points and obtain $F^r=x^IB\ne0$, $F^{c-d+1}H=0$ and $D^{c-d+1}=0$. By Theorem~\ref{power} and Lemma~\ref{rows},
+\[
+ t(G)\le a-d+\min\{k+4(c-d),4r-k\}.
+\]
+When $a>d$ we can save one point in the second estimate by marking the deleted rows as in \eqref{budget}.
+
+If $d=2$, then $c=3$ and $a=2$. The average gives at most twelve, with equality only for $r=5$, $k=8$ and $D$ a five-point block up to isolates. Write $C$ for the crossing part between $I$ and $Y$. Then $CDH=0$ by the part of $F^2H=0$ of degree three on $Y$. Since $D$ has no linear annihilator, every row from $Y$ to $I$ kills $H$. Their union of supports has size at most four by Lemma~\ref{lin}. Omit any other point of $I$ and take four points of the block, costing eleven.
+
+If $d=1$, then $j=1$. For $k\ge5$ the second estimate, with the saving when $a=2$, gives at most $4c-1$. For $k\le4$ we have $HF^c=0$ with $H$ linear. Retaining any $\lceil k/2\rceil-1$ points of $I$ and all of $Y$ kills the $c$th power, by the half-support estimate. Thus
+\[
+ t(G)\le a-1+\lfloor k/2\rfloor+1+4(c-1).
+\]
+Only $a=2$, $c=3$, $k=4$ could cost $4c$. Every one-point retention would then give two disjoint five-point blocks by Theorem~\ref{power}.
+
+We record why this is impossible. By a \emph{retention} we mean the restriction keeping all of $Y$ and the indicated points of $I$. Whenever each one-point retention gives $b$ disjoint blocks up to isolates, every $y\in Y$ has degree zero or four, changing by at most one on exchanging the retained point. Thus $y$ sees all of $I$ or none. At least $b-1$ blocks in any retention lie in $Y$ and are components of $F$. Each such block $U$ stays detached in the original graph. Write $F=U+G'$ on disjoint variables, so $F^r=rU(G')^{r-1}\ne0$ by additivity of last exponents. Every row from $S$ to its complement kills $F^r$ by $G^{r+1}=0$. Its part on $U$ kills $U$ by comparing degree three on the block and hence vanishes. For $b=2$ this contradicts connectedness.
+\end{proof}
+
+A minimum graph cover need not be common. A row with few neighbors bounds the extra cost in terms of $c(G)$ alone, regardless of the degree of the partner.
+\begin{lemma}\label{shortrow}
+Let $c=c(G)$ and $t(G)>3c$. For every minimum cover $X$ of $G$, some row from $X$ to its complement has at most $2c-1$ active points. Consequently the same $X$ can be extended by at most $c$ points to a common cover.
+\end{lemma}
+\begin{proof}
+Let $G^{h+1}Z=0$ with $\deg Z=a$ and $a+h=c$. Suppose every row $L_i$ across the cut has at least $2c$ active points. Take the least $X$-degree $b$ of $Z$ and write its part of that degree as $\sum_{|A|=b}x^A Z_A$. Since $X$ covers $G$, the part of least possible $X$-degree in the equation is
+\[
+       \biggl(\sum_{i\in X} x_i L_i\biggr)^{h+1}
+                         \sum_{|A|=b}x^A Z_A=0 .
+\]
+Fix $A$ with $Z_A\ne0$ and put $p=b+h$. For any $p+1$ other points $J\subseteq X\setminus A$ we claim
+\begin{equation}\label{manyrows}
+                      Z_A\prod_{i\in J}L_i=0 .
+\end{equation}
+Indeed restrict the indices to $T=A\cup J$. For each $(p+1)$-set $S$ in $T$ multiply the coefficient equation at $S$ by $\prod_{i\in T\setminus S}L_i$. After division by $(h+1)!$ this says the sum of $Z_B\prod_{i\in T\setminus B}L_i$ over all $b$-sets $B\subseteq S$ vanishes. By Lemma~\ref{lin} on $2b+h+1$ variables every summand is zero.
+
+For $p=0$ the annihilator $Z$ survives off $X$. The supports of all crossing rows then have union of size at most $2c$ by Lemma~\ref{lin}, hence exactly $2c$ by assumption. The middle-degree argument in Lemma~\ref{complete} gives $t(G)\le2c$. Otherwise for every $p$-set $J'$ outside $A$ in $X$, the form $W=Z_A\prod_{i\in J'}L_i$ has degree $c$ and is nonzero by successive injectivity. By \eqref{manyrows} all rows outside $A\cup J'$ kill $W$. Their span has dimension at most $c$. Indeed restriction to any one term of $W$ is injective on its linear annihilators, since multiplying that term by a variable outside it gives a unique contribution if the linear form vanishes on the term.
+
+There are at least $c+1$ such rows, since $|X|>3c$ and $|A|+p=2b+h\le2c$, so one is a linear combination of the others. Exchange it with one of the $p$ chosen rows. After this exchange the new product is still nonzero and is killed by the exchanged-in row, since its linear combination remained outside. But the new product already contains that row as a factor, contradicting injectivity of its square in degree $c-1$. This proves the row bound. Taking any $\lfloor|\supp L_i|/2\rfloor+1$ of its neighbors gives the common cover by the half-support estimate.
+\end{proof}
+
+We now pass from the joint bound for four-sets to the graph bound needed for five-sets.
+\begin{lemma}\label{costfour}
+If $c(G)=4$ and the active graph is connected, then $t(G)\le16$.
+\end{lemma}
+\begin{proof}
+Discard isolates, which affect neither $c(G)$ nor $t(G)$. Take a minimizing witness $Z$ of degree $a$, so $G^{h+1}Z=0$ and $a+h=4$. If $a\le3$, Corollary~\ref{refinedcost} gives $t(G)\le4c(G)=16$. If $a=4$, then $h=0$ and $GZ=0$. The preceding induction step (four-sets in Section~\ref{triples}) gives $t(G)\le t(G,Z)\le16$.
+\end{proof}
+
+To interpret the component condition on an infinite set, $c(G)\le b$ means that a witness with $a+h\le b$ exists in the same set algebra. The condition passes to finite restrictions by taking a nonzero coefficient of least degree in the discarded variables. Comparing this monomial in the witness equation shows that the restricted power kills the coefficient. By additivity the condition passes to each resulting component.
+
+\begin{proposition}\label{componentbound}
+Let $P,Q$ be nonzero forms of degrees $2,q$ with $q\ge2$ and $PQ=0$. Suppose every active component $G$ of $P$ has at most twenty-one vertices or satisfies $c(G)\le4$. Then $t(P,Q)\le4q$. If every component has at most sixteen vertices or satisfies $c(G)\le3$, equality requires $q$ disjoint five-point blocks.
+\end{proposition}
+\begin{proof}
+Work on a finite set. Put $e=q-\sum_G c(G)\ge0$. This is the degree left over after allowing $c(G)$ points for each active component $G$. Each component satisfies $t(G)\le4c(G)$ by its order, Lemmas~\ref{smallcost} and~\ref{costfour}, or the triples bound of Section~\ref{triples}. A component of cost at most three saves a point unless it is a block. The disconnected reduction in Section~\ref{reductions} uses only the argument below for $e=0$ on components of strictly smaller cost, so the cases can be read in increasing order of $q$.
+
+If a term of $Q$ avoids a union of component covers, fix its monomial outside one component $G$. The corresponding coefficient is a nonzero annihilator of $G$, since the fixed monomial contains no exterior edge. Thus the term uses at least $c(G)$ points in each component. If a block occurs, minimum covers already suffice since it has no linear annihilator. Under the stronger hypothesis, equality in the graph bounds then requires all components to be blocks. Similarly, a component with $c(G)\ge5$ can be covered by taking all but one vertex, at cost at most twenty. Taking minimum covers elsewhere suffices jointly. This also works at cost four under the stronger hypothesis, saving a point.
+
+It remains to treat components of cost at most four, none a block. If $e=0$, a missed term must use exactly $c(G)$ points of every component. On one component cover the graph with all its degree-$c(G)$ annihilators by taking a generic linear combination of a basis, or a minimum graph cover if there are none. This costs at most $4c(G)$ by the pairs, triples and four-set bounds. For degree one use the union of all linear supports if nonempty, of size at most four by Lemma~\ref{lin}. Take minimum covers elsewhere. Under the stronger hypothesis every cost here is at most three and we save at least one point, either on a component of cost two or three or, when all costs are one, on a second component since $q\ge2$.
+
+For $e\ge1$ take a minimum cover on every component. On one of them, of cost $c$, use Lemma~\ref{shortrow} if $t(G)>3c$. This gives a common cover there of size at most $5c$. Otherwise a missed term uses at most $c+e$ points there. A fixed nonzero row across its minimum cover kills all surviving coefficients, so at most $c+e+1$ extra points suffice by the half-support estimate. The total in this component is at most $4c+e+1$. Both estimates are at most $4c+4e$, strictly so for $c\le3$.
+\end{proof}
+
+\para{Reducing the $4q$ conjecture to connected graphs.}
+Suppose $t(P,Q)\le4q$ holds in every degree $q\ge2$ when the active graph of $P$ is connected, allowing isolates. Then it holds without the connectivity assumption.
+
+Work on a finite set as in Section~\ref{prelim}. First $t(G)\le4c(G)$ for every connected quadratic. Use the construction \eqref{double}. Take $m$ such pairs of copies. Sum all their quadratics and connect them through a fresh vertex $v$ by adding one edge from $v$ to each copy. Multiplying the product of the $m$ forms in \eqref{double} by $x_v$ gives a nonzero annihilator. Thus
+\[
+             2m\,t(G)\le4(2m\,c(G)+1).
+\]
+Already $m=3$ suffices by integrality.
+
+Now choose one component $G$ of $P$ and put $b=c(G)+e$, with $e$ as in Proposition~\ref{componentbound}. We can cover $G$ and all its nonzero annihilators of degrees at most $b$ on its active set with $4b$ points. For $b=1$ use the generic linear combination as before. For $b\ge2$, take a basis of annihilators in each degree. Multiply each basis vector of degree below $b$ by each of $4b+1$ monomials of complementary degree on mutually disjoint fresh variables. Take a generic combination of all resulting forms and the degree-$b$ basis. By hypothesis there is a joint cover of size at most $4b$ if this family is nonempty. It must hit every original term, since it cannot hit all its added monomials. Discard the fresh vertices from the cover. If the family is empty the graph bound suffices. Minimum graph covers on the other components now give the result, by the missed-term argument of Proposition~\ref{componentbound}.
+
 \section{Triples, four-sets and five-sets}\label{triples}
-The three upper bounds have a common form, $t(P,Q)\le5q-4$ for $q=3,4,5$. The lower examples are in Section~\ref{sec:problem}. We reduce the problem to a coefficient $H$ of $Q$ on a smaller ground set. When $H$ is linear on two or three active points, an appropriate restriction splits into disjoint blocks. With four or five active points the whole graph has small order. We handle the largest remaining orders in Sections~\ref{mixedapp} and~\ref{cliques}. Use the induction order in Section~\ref{small}. Assume for a contradiction that $P,Q$ are nonzero of degrees $2,q$, with
+The three upper bounds have a common form, $t(P,Q)\le5q-4$ for $q=3,4,5$. The lower examples are in Section~\ref{sec:problem}. We reduce the problem to a coefficient $H$ of $Q$ on a smaller ground set. When $H$ is linear on two or three active points, an appropriate restriction splits into disjoint blocks. With four or five active points the whole graph has small order. We handle the largest remaining orders in Sections~\ref{mixedapp} and~\ref{cliques}. Proceed in the order of Section~\ref{small}. For the current value of $q$, suppose for a contradiction that $P,Q$ are nonzero of degrees $2,q$, with
 \begin{equation}\label{bad}
               PQ=0,\qquad q\in\{3,4,5\},\qquad t(P,Q)\ge5q-3 .
 \end{equation}

@@ -1,4 +1,4 @@
-"""Exact small checks for Theorems 20, 27 and Proposition 32.
+"""Exact small checks for Theorems 20, 23 and Proposition 32.
 
 Terms are bit masks with rational coefficients. For Proposition 32 we use
 the arithmetic in check_examples over the Eisenstein integers instead.
@@ -123,7 +123,7 @@ def components(m,g,c,q,isolates):
                     continue
                 assert all(i&y for i in surviving)
                 tests+=1
-    print("Theorem 27. (c,q,n) =", (c,q,n), "basis size",len(basis),
+    print("Theorem 23. (c,q,n) =", (c,q,n), "basis size",len(basis),
           "nonzero extractions",extractions,"families with empty support",empty,
           "internal sizes on edge-free exteriors",sorted(missed),"cover tests",tests)
     assert extractions and empty and tests and missed

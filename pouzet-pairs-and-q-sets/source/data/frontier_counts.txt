@@ -1,4 +1,4 @@
-Theorem 27 through q = 250: 15624 component budgets and 2604124 triples (q,j,d).
+Theorem 23 through q = 250: 15624 component budgets and 2604124 triples (q,j,d).
 Endpoint (q,t,s,d,r,k_min,k_max): (3, 13, 1, 2, 5, 7, 7)
 Other boundary triples requiring the structural argument: 199
 General upper bounds in degrees 3 through 15: [12, 17, 22, 27, 31, 36, 41, 46, 51, 55, 60, 65, 70]

@@ -2,7 +2,7 @@
 
 Stuart Hadfield
 
-Version 1.0 · 30 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
+Version 1.1 · 30 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
 
 **[Read the PDF](Pouzet_Pairs_and_q_Sets.pdf)** · [Download PDF](https://github.com/stuartah/research-notes/blob/main/pouzet-pairs-and-q-sets/Pouzet_Pairs_and_q_Sets.pdf?raw=1) · [Download source](https://github.com/stuartah/research-notes/blob/main/pouzet-pairs-and-q-sets/Pouzet_Pairs_and_q_Sets_Source.zip?raw=1) · [Browse source](source/) · [Website](https://stuarthadfield.me/research-notes/#pouzet-pairs-and-q-sets)
 
