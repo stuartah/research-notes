@@ -43,7 +43,7 @@
 
 \begin{abstract}
 \setlength{\leftskip}{-1.5pc}\setlength{\rightskip}{-1.5pc}
-Roll a die across a labeled board, visiting each cell once with the indicated face on top. \href{https://github.com/luljaj/rolling-die-np/blob/e66bec0db4b21567cfb6b5411a1b718ccc0cec54/paper/paper.pdf}{Uljaj} proved that deciding whether such a path exists on a fully labeled rectangle is NP-complete, answering the path question in \href{https://topp.openproblem.net/p68}{TOPP~68}. For every \(n\ge6\) we give an \(n\times n\) board with two paths sharing endpoints and turn counts in each row and column. For ordinary rolls with return to the initial orientation, an exhaustive search shows that the smallest square with two cycles has side 12. Our two cycles differ on twelve edges, the minimum on any fully labeled rectangle.
+Roll a die across a labeled board, visiting each cell once with the indicated face on top. \href{https://github.com/luljaj/rolling-die-np/blob/e66bec0db4b21567cfb6b5411a1b718ccc0cec54/paper/paper.pdf}{Uljaj} proved that deciding whether such a path exists on a fully labeled rectangle is NP-complete, answering the path question in \href{https://topp.openproblem.net/p68}{Problem~68 of The Open Problems Project (TOPP)}. For every \(n\ge6\) we give an \(n\times n\) board with two paths sharing endpoints and turn counts in each row and column. For ordinary rolls with return to the initial orientation, an exhaustive search shows that the smallest square with two cycles has side 12. Our two cycles differ on twelve edges, the minimum on any fully labeled rectangle.
 
 How hard is it to find a second route? Fix either paths or cycles. From any NP search instance we construct a fully labeled square and one route in polynomial time. The other routes of that type correspond one for one to the solutions, with polynomial-time maps both ways. Finding a first route and finding another given one are both \(\ASP\)-complete. Deciding whether another exists is NP-complete, testing uniqueness of the supplied route is coNP-complete and counting routes is \(\shP\)-complete. For oriented grid graphs of maximum degree three in an \(h\times w\) rectangle, we encode Hamiltonian cycles using \(O(hw)\) cells, optimal for a one-to-one encoding in the worst case. All routes of the chosen type agree on the die's orientation at each cell and on all row and column turn counts. Even arbitrary spins add no routes.
 \end{abstract}
@@ -111,10 +111,11 @@ Can a rectangle with fewer than 144 cells admit two such cycles? Both 2012 examp
 De~Biasi's two cycles show why it matters \emph{where} the turns occur. Each has 48 maximal horizontal runs with a turn at each end, hence 96 turns. Yet the first row has two turns in one cycle and four in the other. Row and column turn counts serve as an answer key in route puzzles~\cite[p.~6]{hiking}. We call them \emph{line counts}.
 
 \lead{Does a solution exist?}
+O'Rourke's original question at CCCG 2005~\cite[p.~79]{cccg05} allowed the die to cross unlabeled cells. Buchin et al.~\cite{cube} studied several variants, including fully labeled rectangles.
 De~Biasi~\cite{biasi} proved hardness for cycles with blocked cells. Uljaj~\cite{uljaj} proved NP-completeness for paths on fully labeled rectangles. The 11 December 2026 revision of TOPP~\cite{topp} lists cycles as open. Two subsequent manuscripts~\cite{nobody,huang} replace Uljaj's endpoint frame by background rows to prove NP-completeness for cycles with full return. A variant~\cite{sirafy} requires only the top face to agree on return. A \(4\times6\) board of \texttt{Cameron-Lyons} admits a cycle only under this weaker rule.
 
 \lead{Is there a second solution?}
-Given a Boolean formula, we can construct a fully labeled square and exhibit one route without knowing whether the formula is satisfiable. Each satisfying assignment gives exactly one further route, and we can recover the assignment from that route. The supplied route is therefore unique exactly when the formula is unsatisfiable.
+From a Boolean formula we construct a fully labeled square and one route. Each satisfying assignment gives exactly one further route and can be recovered from it. The supplied route is unique exactly when the formula is unsatisfiable.
 
 An NP search problem has solutions of polynomial length checkable in polynomial time. For either paths or cycles we can encode its solutions bijectively as routes on a square, or as all routes except one supplied in advance. Both maps and their inverses take polynomial time. Finding a first route and finding another given one are thus \(\ASP\)-complete. \(\ASP\) stands for \emph{Another Solution Problem}. We use Yato and Seta's notion of completeness~\cite{yato} in the bijective form of~\cite[p.~2]{grid}.
 
@@ -123,7 +124,7 @@ Given a valid route, deciding whether another exists is \(\NP\)-complete and tes
 \lead{What changes if the die can spin?}
 Much of the ordinary-roll argument is implicit in Uljaj's construction~\cite[Sections~6--9]{uljaj}. Each successful choice of switch settings fixes the route and the orientations. Changing a switch preserves the line counts. Together with the grid graph theorem~\cite[Theorem~19]{grid}, this already gives search and counting hardness for paths on rectangles.
 
-Allowing spins between rolls breaks this correspondence. A board made from Uljaj's pieces has one ordinary path and 1,484 with free spins (Section~\ref{sec:strip}). We replace both the connections between switches and the endpoint frame. On the resulting squares even arbitrary spins add no routes. The same square works for every limit on consecutive spins. Section~\ref{sec:many} gives \(400\times400\) examples with \(2^{80}\) routes sharing all the clues.
+Spins break this correspondence. One board built from Uljaj's pieces has one ordinary path and 1,484 with free spins (Section~\ref{sec:strip}). We replace the joins and endpoint frame so that the same square works for every spin limit. Even arbitrary spins add no routes. Section~\ref{sec:many} gives \(400\times400\) examples with \(2^{80}\) routes sharing all the clues.
 
 \newpage
 \section{One board for every rotation rule}\label{sec:main}
@@ -606,7 +607,7 @@ OpenAI ChatGPT and Codex assisted with the constructions, proofs, literature sea
 
 \newpage
 
-\begin{thebibliography}{15}
+\begin{thebibliography}{17}
 \setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
 \bibitem{lake}
 J.~Lake, presenter. \href{https://dwest.web.illinois.edu/regs/UL2010.pdf\#page=20}{Rolling cube problem}. University of Louisville Open Problems in Discrete Mathematics Workshop, 2010, Problem~15, p.~20. Problem attributed there to J.~O'Rourke.
@@ -616,6 +617,8 @@ E.~D. Demaine, J.~S.~B. Mitchell and J.~O'Rourke, eds.
 \bibitem{cube}
 K.~Buchin, M.~Buchin, E.~D. Demaine, M.~L. Demaine, D.~El-Khechen, S.~Fekete, C.~Knauer, A.~Schulz and P.~Taslakian.
 \href{https://erikdemaine.org/papers/DiceRolling_CCCG2007/paper.pdf\#page=18}{On rolling cube puzzles}. CCCG 2007, full version, Fact~1, p.~14, and Section~4.2, pp.~17--18. \href{https://erikdemaine.org/papers/DiceRolling_CCCG2007/short.pdf}{Short version}, 141--144.
+\bibitem{cccg05}
+E.~D. Demaine and J.~O'Rourke. \href{https://erikdemaine.org/papers/CCCG2005Open/paper.pdf\#page=5}{Open problems from CCCG 2005}. CCCG 2006, 75--80.
 \bibitem{pal}
 D.~P\'alv\"olgyi (domotorp). \href{https://mathoverflow.net/a/89493}{Answer to \emph{Die-rolling Hamiltonian cycles}}. MathOverflow, answer 89493, 25 February 2012, edited 27 February. See correction~\cite{fix}.
 \bibitem{biasi}
