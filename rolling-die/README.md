@@ -2,7 +2,7 @@
 
 Stuart Hadfield
 
-Version 1.6 · 30 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
+Version 1.1 · 30 December 2026 · [shadfield@usra.edu](mailto:shadfield@usra.edu)
 
 **[Read the PDF](Rolling_Die_Research_Note.pdf)** · [Download PDF](https://github.com/stuartah/research-notes/blob/main/rolling-die/Rolling_Die_Research_Note.pdf?raw=1) · [Download source](https://github.com/stuartah/research-notes/blob/main/rolling-die/Rolling_Die_Research_Note_Source.zip?raw=1) · [Browse source](source/) · [Website](https://stuarthadfield.me/research-notes/#rolling-die)
 
