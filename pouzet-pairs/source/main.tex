@@ -329,13 +329,13 @@ To recover the graph, observe that the two square-zero forms have the same union
 \end{proof}
 
 \par\medskip\noindent\textbf{Pairs and triples.}\enspace
-Combining the examples in Section~\ref{sec:problem} gives $\tau(2,3)\ge11$. Over $\mathbb C$ take disjoint five-point blocks $D,E$. On four new vertices let $R$ have opposite-edge weights $1,1,-2$ and let $s$ be the sum of their variables. As in Pouzet's example, $Rs=0$. The nonzero quadratic $D+E+R$ and cubic $(D-E)s$ therefore have zero product. The quadratic alone requires $4+4+3=11$ cover vertices. These vertices also meet every triple of the cubic, since each triple contains an edge of $D$ or $E$. Adding the four-vertex block raises the minimum cover size from eight to eleven, while Pouzet's general lower bound rises from seven to ten. In the companion paper \cite{follow} we show that eleven suffice and that the sharp bound for pairs and four-sets is sixteen.
+Combining the examples in Section~\ref{sec:problem} gives $\tau(2,3)\ge11$. Over $\mathbb C$ take disjoint five-point blocks $D,E$. On four new vertices let $R$ have opposite-edge weights $1,1,-2$ and let $s$ be the sum of their variables. As in Pouzet's example, $Rs=0$. The nonzero quadratic $D+E+R$ and cubic $(D-E)s$ therefore have zero product. The quadratic alone requires $4+4+3=11$ cover vertices. Each triple contains an edge of $D$ or $E$, so the same cover works for both forms. In follow-up work \cite[Theorem~1]{follow} we prove that eleven points always suffice for pairs and triples and sixteen for pairs and four-sets. Both bounds are sharp over $\mathbb C$. We also improve the general bounds for pairs and $q$-sets.
 
 \para{Concurrent work.}
-Cai's preprint \cite{cai} appeared concurrently with the first version of this note. In characteristic zero they prove $\tau(2,q)\le6q+1$ and the sharp bound $4r$ on the cover number of a quadratic whose $(r+1)$st power vanishes. Their construction uses the same five-point block \cite[Eq.~(5)]{cai}. Its coefficient matrix also appears in Di\c{t}\u{a} \cite[Eq.~(18), $b=1$]{dita}.
+Cai's preprint \cite{cai} appeared concurrently with the first version of this note. In characteristic zero Cai proves $\tau(2,q)\le6q+1$ and the sharp cover bound $4r$ for quadratics $P$ with $P^{r+1}=0$. Cai uses the same five-point block \cite[Eq.~(5)]{cai} and reports that it also appears in an unpublished companion manuscript on two quadratics and degree doubling \cite[p.~2]{cai}. We have not seen that manuscript. The block's matrix also appears in Di\c{t}\u{a} \cite[Eq.~(18), $b=1$]{dita}.
 
-\par\medskip\noindent
-The accompanying source archive contains exact checks of the examples and finite-field rank tests for the first equation in \eqref{eq:gram}. See \texttt{source/README.md} for the scripts and expected outputs. The proofs require no computation.
+\par\smallskip\noindent
+For exact checks of the examples and finite-field rank tests for the first equation in \eqref{eq:gram}, see \texttt{source/README.md}. The proofs require no computation.
 
 \bibliographystyle{amsplain}
 \makeatletter
