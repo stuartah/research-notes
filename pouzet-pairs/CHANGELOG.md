@@ -13,3 +13,5 @@ Initial manuscript. Includes the eleven-page note, LaTeX sources, three optional
 30 December 2026 · Clarified the characteristic assumption in the abstract and the zero-product condition in the definition. Added a note on [Cai’s concurrent preprint](https://hexagonmath.org/2612.10949v1), a reference to Diţă’s matrix and a pointer to a companion manuscript. The theorems and proofs are unchanged. The [Hexagon version](https://hexagonmath.org/2612.10967v1) remains v1.
 
 30 December 2026 · Linked the [follow-up paper](../pouzet-pairs-and-q-sets/) and clarified that its bounds of eleven and sixteen are sharp over the complex numbers. Added Cai’s account of an unpublished companion manuscript. The proofs are unchanged. Hexagon v1 remains available separately.
+
+31 December 2026 · Updated reference [4] and the source documentation to link the follow-up paper on [Hexagon 2612.12887v1](https://hexagonmath.org/2612.12887v1). The mathematical content is unchanged.

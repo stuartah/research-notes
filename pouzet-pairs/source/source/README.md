@@ -4,7 +4,7 @@ Stuart Hadfield · 28 December 2026, revised 30 December 2026
 
 ## Build
 
-From the extracted root run `pdflatex main.tex`, `bibtex main`, then `pdflatex main.tex` twice. Use pdfLaTeX with a standard TeX Live installation. The companion paper is available at https://stuarthadfield.me/research-notes/#pouzet-pairs-and-q-sets. No companion files are needed to build this note. No shell escape is needed. The paper has no figures, so fig/ is empty.
+From the extracted root run `pdflatex main.tex`, `bibtex main`, then `pdflatex main.tex` twice. Use pdfLaTeX with a standard TeX Live installation. The companion paper is available at https://hexagonmath.org/2612.12887v1. No companion files are needed to build this note. No shell escape is needed. The paper has no figures, so fig/ is empty.
 
 ## Optional check of the linear equation on eight variables
 
